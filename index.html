@@ -1626,6 +1626,13 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
 }
 /* === [/WEB & DESKTOP MODE] === */
 </style>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#059669">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PAB RSUD SL">
+  <link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
 
@@ -2557,32 +2564,74 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
       .replace(/\[\d{1,2}[\/\-.]\d{1,2}(?:[\/\-.]\d{2,4})?,?\s*\d{1,2}[:.]\d{2}\]\s*[^:]+:/g, '')
       .replace(/^(?:forwarded|diteruskan|pesan diteruskan)\s*/gim, '')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+      .replace(/\*/g, '')
       .replace(/\r/g, '').trim();
   }
-  function parseDateFromText(txt) {
-    const tLow = txt.toLowerCase();
-    if (/\bhari\s*ini\b/.test(tLow)) return AppCore.todayISO();
-    let m = txt.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/);
+  function cleanExtractedVal(v) {
+    const s = String(v || '').replace(/\s*[|;,]\s*$/, '').replace(/^\s*[:=\-\t]+\s*/, '').trim();
+    if (!s) return '';
+    if (/^[\s\-–—_().,/\\]+$/.test(s)) return '';
+    if (/^(?:n\/a|na|nihil|kosong|none|-+)$/i.test(s)) return '';
+    return s;
+  }
+  function parseDateToISO(str) {
+    const s = String(str || '').trim();
+    const tLow = s.toLowerCase();
+    let m = s.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/);
     if (m) return m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
-    m = txt.match(/\b(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b/);
+    m = s.match(/\b(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b/);
     if (m) return m[1] + '-' + m[2].padStart(2,'0') + '-' + m[3].padStart(2,'0');
     m = tLow.match(/\b(\d{1,2})\s+(januari|jan|februari|feb|maret|mar|april|apr|mei|may|juni|jun|juli|jul|agustus|agu|agt|aug|september|sep|oktober|okt|oct|november|nov|desember|des|dec)\s+(\d{4})\b/);
     if (m) return m[3] + '-' + MONTH_MAP[m[2]] + '-' + m[1].padStart(2,'0');
-    return AppCore.todayISO();
+    return '';
+  }
+  function parseDateFromText(txt) {
+    const tLow = txt.toLowerCase();
+    const opDateM = txt.match(/(?:tgl\.?|tanggal)\s*(?:op(?:erasi)?|tindakan|laporan)?\s*[:=\t]\s*([^\n]{6,25})/i);
+    if (opDateM) {
+      const iso = parseDateToISO(opDateM[1]);
+      if (iso) return iso;
+    }
+    if (/\bhari\s*ini\b/.test(tLow)) return AppCore.todayISO();
+    // Avoid picking DOB lines as operation date
+    const stripped = txt.replace(/(?:tgl\.?|tanggal)\s*lahir[^\n]*/gi, '').replace(/\bttl\b[^\n]*/gi, '').replace(/\bdob\b[^\n]*/gi, '');
+    return parseDateToISO(stripped) || AppCore.todayISO();
+  }
+  function hasPatientIdentity(txt) {
+    return /(?:^|\n)\s*(?:\d+[\.\)]\s*)?(?:nama(?:\s+(?:pasien|lengkap|px))?|no\.?\s*(?:rm|cm)|nrm|medrec|mr|rm)\s*[:=\t]/i.test(txt)
+      || /\b(?:tn|ny|nn|an|by|sdr|sdri|bp|bpk|ibu)\.?\s+[A-Za-z]{2,}/i.test(txt);
   }
   function parseSingleBlock(block) {
     const corrections = [];
-    let fixed = block;
+    let fixed = String(block || '');
     TERM_FIXES.forEach(([re, rep]) => {
       fixed = fixed.replace(re, match => {
         if (match.toLowerCase() !== rep.toLowerCase()) corrections.push({ from: match, to: rep });
         return rep;
       });
     });
-    const rec = { tanggal: parseDateFromText(fixed), jam:'', norm:'', nama:'', tglLahir:'', umur:'', sifat:'Elektif', penjamin:'BPJS', diagnosis:'', tindakan:'', anestesi:'', asa:'', dpjp:'', asisten:'', instrumen:'', sirkuler:'', dpjpAnes:'', penata:'', ruang:'', catatan:'' };
-    if (/\b(?:emergency|cito)\b/i.test(fixed)) rec.sifat = 'Emergency';
+    const rec = {
+      tanggal: parseDateFromText(fixed), jam:'', norm:'', nama:'', jk:'',
+      tglLahir:'', umur:'', sifat:'Elektif', penjamin:'BPJS',
+      diagnosis:'', tindakan:'', anestesi:'', asa:'',
+      dpjp:'', asisten:'', instrumen:'', sirkuler:'',
+      dpjpAnes:'', penata:'', ruang:'', catatan:''
+    };
+    const pick = re => {
+      const m = fixed.match(re);
+      return m ? cleanExtractedVal(m[1]) : '';
+    };
+
+    if (/\b(?:emergency|cito|segera|darurat)\b/i.test(fixed)) rec.sifat = 'Emergency';
     if (/\b(?:umum|pribadi|mandiri|swasta|non[\s\-]*bpjs)\b/i.test(fixed)) rec.penjamin = 'Umum';
+    else if (/\b(?:jasa\s*raharja|jr)\b/i.test(fixed)) rec.penjamin = 'Jasa Raharja';
+    else if (/\basuransi\b/i.test(fixed)) rec.penjamin = 'Asuransi';
     else if (/\b(?:bpjs|jkn|kis|pbi)\b/i.test(fixed)) rec.penjamin = 'BPJS';
+    else {
+      const pjLbl = pick(/(?:^|\n|\|)\s*(?:penjamin|jaminan|cara\s*bayar|status\s*bayar)\s*[:=\t]\s*([^\n\/|]+)/i);
+      if (pjLbl) rec.penjamin = pjLbl;
+    }
+
     for (const rule of ANES_RULES) {
       const m = fixed.match(rule.re);
       if (m) {
@@ -2591,52 +2640,115 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
         break;
       }
     }
-    const rmM = fixed.match(/(?:no\.?\s*rm|nrm|mr|rm)\s*[:=#\-]?\s*([0-9][0-9\-.]{2,11})/i);
+
+    // No. RM (supports spaces, dots, hyphens, No.CM, Medrec)
+    const rmM = fixed.match(/(?:^|[\s,;|(\[])(?:no\.?\s*(?:rm|cm)|nrm|medrec|mr|rm)\.?\s*[:=#\-\t]?\s*([0-9][0-9\-\.\s]{2,14})/i);
     if (rmM) rec.norm = rmM[1].replace(/[^\d]/g, '');
-    const pick = re => { const m = fixed.match(re); return m ? m[1].replace(/\s*[|;,]\s*$/,'').trim() : ''; };
-    rec.nama = pick(/(?:nama(?:\s+pasien)?|pasien|px)\s*[:=]\s*([^\n\/|]+)/i);
+
+    // Nama Pasien (label first, then honorific fallback)
+    rec.nama = pick(/(?:^|\n|\|)\s*(?:\d+[\.\)]\s*)?(?:nama(?:\s+(?:pasien|lengkap|px))?|pasien|px|a\/n|nm)\s*[:=\t]\s*([^\n\/|]+)/i);
     if (!rec.nama) {
-      const hon = fixed.match(/\b((?:Tn|Ny|Nn|An|By)\.?\s+[A-Za-z][A-Za-z\s\.]{1,36}?)(?=\s*(?:[\/|,\n]|rm\b|no\b|dx\b|tind|\d{2}[\/\-]|$))/i);
-      if (hon) rec.nama = hon[1].trim();
+      const hon = fixed.match(/(?:^|[\s,;|\n])(?:\d+[\.\)]\s*)?((?:Tn|Ny|Nn|An|By|Sdr|Sdri|Bp|Bpk|Ibu)\.?\s+[A-Za-z][A-Za-z\s\.'\-]{1,48}?)(?=\s*(?:[\/|,\n]|(?:no\.?\s*)?(?:rm|cm)\b|nrm\b|dx\b|diagnos|tind|umur\b|\d{1,3}\s*(?:thn?|tahun)|\d{2}[\/\-]|$))/i);
+      if (hon) rec.nama = cleanExtractedVal(hon[1]);
     }
-    rec.diagnosis = pick(/(?:diagnos[ia]s|dx(?:\s*pra)?|pre\s*op)\s*[:=]\s*([^\n\/|,]+)/i);
-    rec.tindakan = pick(/(?:tindakan(?:\s+op(?:erasi)?)?|operasi|op|tx|rencana)\s*[:=]\s*([^\n\/|,]+)/i);
-    rec.dpjp = pick(/(?:dpjp(?:\s*bedah)?|operator|dokter)\s*[:=]\s*([^\n\/|,]+)/i);
+    if (rec.nama) {
+      rec.nama = rec.nama.replace(/^\d+[\.\)]\s*/, '').trim();
+    }
+
+    // Jenis Kelamin (label or honorific inference)
+    const jkLbl = pick(/(?:^|\n|\|)\s*(?:jk|jenis\s*kelamin|kelamin|gender|sex)\s*[:=\t]\s*([^\n\/|,]+)/i);
+    if (/^(?:l|lk|laki|pria|m|male)/i.test(jkLbl)) rec.jk = 'Pria';
+    else if (/^(?:p|pr|perempuan|wanita|f|female)/i.test(jkLbl)) rec.jk = 'Wanita';
+    else if (/^(?:tn|bp|bpk|sdr)\.?\b/i.test(rec.nama)) rec.jk = 'Pria';
+    else if (/^(?:ny|nn|sdri|ibu)\.?\b/i.test(rec.nama)) rec.jk = 'Wanita';
+
+    // Tanggal Lahir
+    const dobLbl = pick(/(?:^|\n|\|)\s*(?:tgl\.?\s*lahir|tanggal\s*lahir|ttl|dob)\s*[:=\t]\s*([^\n|]+)/i);
+    if (dobLbl) {
+      const dobIso = parseDateToISO(dobLbl);
+      if (dobIso) rec.tglLahir = dobIso;
+    }
+
+    // Diagnosis & Tindakan (word-bounded so random 'op'/'tx' substrings never capture '(-)')
+    rec.diagnosis = pick(/(?:^|\n|\|)\s*(?:diagnos(?:is|a)(?:\s*(?:pra|pre)\s*op)?|dx(?:\s*(?:pra|pre)\s*op)?|pre[\s\-]*op)\s*[:=\t]\s*([^\n\/|]+)/i);
+    rec.tindakan = pick(/(?:^|\n|\|)\s*(?:tindakan(?:\s+(?:op(?:erasi)?|bedah))?|rencana\s*(?:op(?:erasi)?|tindakan)?|jenis\s*(?:op(?:erasi)?|tindakan)|operasi|op|tx)\s*[:=\t]\s*([^\n\/|]+)/i);
+    if (!rec.tindakan) {
+      const renM = fixed.match(/\brencana\s+([A-Za-z][A-Za-z0-9\s\-\+\/]{1,36}?)(?=\s*(?:\b(?:elektif|cito|emergency|tgl|tanggal|setelah|jam|pukul|besok|hari|ruang)\b|[\/|,\n]|$))/i);
+      if (renM) {
+        const rv = cleanExtractedVal(renM[1]);
+        if (/^sc$/i.test(rv)) rec.tindakan = 'Sectio Caesarea';
+        else if (rv) rec.tindakan = rv;
+      }
+    }
+
+    // Team Operasi
+    rec.dpjp = pick(/(?:^|\n|\|)\s*(?:dpjp\s*bedah|operator(?:\s*\/\s*dpjp)?|ahli\s*bedah|dr\.?\s*bedah|dr\.?\s*operator|dpjp)\s*[:=\t]\s*([^\n\/|]+)/i);
     if (!rec.dpjp) {
-      const dr = fixed.match(/\b(dr\.?\s+[A-Za-z][A-Za-z\s\.,]{1,30}?)(?=\s*(?:[\/|,\n]|cito|elektif|anes|$))/i);
-      if (dr) rec.dpjp = dr[1].trim();
+      const dr = fixed.match(/\b(dr\.?\s+[A-Za-z][A-Za-z\s\.,]{1,35}?)(?=\s*(?:[\/|,\n]|cito|elektif|anes|$))/i);
+      if (dr) rec.dpjp = cleanExtractedVal(dr[1]);
     }
-        const jm = fixed.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\s*(?:wib|wita|wit)?\b/i);
+    rec.asisten = pick(/(?:^|\n|\|)\s*(?:asisten(?:\s*bedah)?|ass\.?(?:\s*bedah)?)\s*[:=\t]\s*([^\n\/|]+)/i);
+    rec.instrumen = pick(/(?:^|\n|\|)\s*(?:(?:perawat\s*)?instrumen)\s*[:=\t]\s*([^\n\/|]+)/i);
+    rec.sirkuler = pick(/(?:^|\n|\|)\s*(?:(?:perawat\s*)?sirkuler)\s*[:=\t]\s*([^\n\/|]+)/i);
+    rec.dpjpAnes = pick(/(?:^|\n|\|)\s*(?:dpjp\s*anest(?:esi)?|dr\.?\s*anest(?:esi)?|dokter\s*anest(?:esi)?|sp\.?\s*an(?:estesi)?)\s*[:=\t]\s*([^\n\/|]+)/i);
+    if (!rec.dpjpAnes) {
+      const spAnM = fixed.match(/\b(dr\.?\s+[A-Za-z][A-Za-z\s\.,\-]{1,36}?Sp\.?\s*An(?:\-?TI)?)\b/i);
+      if (spAnM) rec.dpjpAnes = cleanExtractedVal(spAnM[1]);
+    }
+    rec.penata = pick(/(?:^|\n|\|)\s*(?:penata(?:\s*anestesi)?|perawat\s*anestesi)\s*[:=\t]\s*([^\n\/|]+)/i);
+
+    // Jam, Umur, ASA, Ruang, Catatan
+    const jamSrc = fixed.replace(/(?:makan(?:\s*terakhir)?|minum(?:\s*terakhir)?|puasa)[^\n]*/gi, '');
+    const jm = jamSrc.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\s*(?:wib|wita|wit)?\b/i);
     if (jm) rec.jam = jm[1].padStart(2,'0') + ':' + jm[2];
-    const um = fixed.match(/\b(\d{1,3})\s*(?:thn?|tahun)\b/i);
+    const um = fixed.match(/\b(\d{1,3})\s*(?:thn?|tahun|yo)\b/i);
     if (um) rec.umur = um[1] + ' thn';
-    const asaM = fixed.match(/\basa\s*(?:i{1,3}|iv|v|[1-5])\b/i);
+    const asaM = fixed.match(/\basa\s*[:=\-]?\s*(?:i{1,3}|iv|v|[1-5])\b/i);
     if (asaM) {
       const rMap = { i:'1', ii:'2', iii:'3', iv:'4', v:'5' };
-      const rawA = asaM[0].replace(/asa\s*/i,'').toLowerCase();
+      const rawA = asaM[0].replace(/asa\s*[:=\-]?\s*/i,'').toLowerCase();
       rec.asa = rMap[rawA] || rawA;
     }
-    rec.ruang = pick(/(?:ruang(?:an)?(?:\s*rawat)?|bangsal|kamar)\s*[:=]\s*([^\n\/|]+)/i);
-    rec.asisten = pick(/(?:asisten)\s*[:=]\s*([^\n\/|]+)/i);
-    rec.instrumen = pick(/(?:instrumen)\s*[:=]\s*([^\n\/|]+)/i);
-    rec.sirkuler = pick(/(?:sirkuler)\s*[:=]\s*([^\n\/|]+)/i);
-    rec.dpjpAnes = pick(/(?:dpjp\s*anest(?:esi)?|dr\.?\s*anest(?:esi)?|dokter\s*anest(?:esi)?)\s*[:=]\s*([^\n\/|]+)/i);
-    rec.penata = pick(/(?:penata(?:\s*anestesi)?)\s*[:=]\s*([^\n\/|]+)/i);
-    if (/\basuransi\b/i.test(fixed)) rec.penjamin = 'Asuransi';
-    rec.catatan = pick(/(?:catatan|ket(?:erangan)?|alergi|nb)\s*[:=]\s*([^\n]+)/i);
-    if (rec.nama) rec.nama = titleCaseSmart(rec.nama.replace(/^\d+[\.\)]\s*/,''));
+    rec.ruang = pick(/(?:^|\n|\|)\s*(?:ruang(?:an)?(?:\s*rawat)?|bangsal|kamar(?:\s*ok)?|poli|asal)\s*[:=\t]\s*([^\n\/|]+)/i);
+    if (!rec.ruang) {
+      const rgM = fixed.match(/\b(?:dari\s+)?ruang(?:an)?\s+([A-Za-z0-9][A-Za-z0-9\s\/\-]{1,22}?)(?=\s*(?:[.,;|\n]|rencana|tgl|tanggal|dpjp|nama|$))/i);
+      if (rgM) rec.ruang = titleCaseSmart(cleanExtractedVal(rgM[1]));
+    }
+    rec.catatan = pick(/(?:^|\n|\|)\s*(?:catatan|ket(?:erangan)?|alergi|nb)\s*[:=\t]\s*([^\n]+)/i);
+
+    if (rec.nama) rec.nama = titleCaseSmart(rec.nama);
     if (rec.diagnosis) rec.diagnosis = titleCaseSmart(rec.diagnosis);
     if (rec.tindakan) rec.tindakan = titleCaseSmart(rec.tindakan);
     if (rec.dpjp) rec.dpjp = titleCaseSmart(rec.dpjp);
+
     const seen = new Set();
-    const uniq = corrections.filter(c => { const k = c.from.toLowerCase()+'->'+c.to.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+    const uniq = corrections.filter(c => {
+      const k = c.from.toLowerCase() + '->' + c.to.toLowerCase();
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
     return { rec, corrections: uniq };
   }
   function splitPatients(cleaned) {
-    const numbered = cleaned.split(/\n(?=\s*\d+[\.\)]\s*(?:nama|tn\.?|ny\.?|an\.?|by\.?|rm|no\.?\s*rm))/i).map(s => s.trim()).filter(Boolean);
-    if (numbered.length > 1) return numbered;
+    // 1. Explicit horizontal separators (--- / === / ___)
+    const bySep = cleaned.split(/\n\s*[-=_]{3,}\s*\n+/).map(s => s.trim()).filter(Boolean);
+    if (bySep.length > 1 && bySep.filter(hasPatientIdentity).length > 1) {
+      return bySep.filter(hasPatientIdentity);
+    }
+    // 2. Numbered patient list starting with honorific / Nama / RM label
+    const numbered = cleaned.split(/\n(?=\s*\d+[\.\)]\s*(?:nama(?:\s+pasien)?\s*[:=\t]|(?:no\.?\s*)?(?:rm|cm)\s*[:=\t]|nrm\s*[:=\t]|(?:tn|ny|nn|an|by|sdr|sdri|bp|bpk|ibu)\.?\s+[A-Za-z]))/i).map(s => s.trim()).filter(Boolean);
+    if (numbered.length > 1 && numbered.filter(hasPatientIdentity).length > 1) {
+      return numbered.filter(hasPatientIdentity);
+    }
+    // 3. Blank-line separated blocks ONLY when MOST blocks carry a true patient identity (not dx/tind/anes paragraphs!)
     const byBlank = cleaned.split(/\n\s*\n+/).map(s => s.trim()).filter(Boolean);
-    if (byBlank.length > 1 && byBlank.filter(b => /(?:rm\b|nama|tn\.?|ny\.?|an\.?|by\.?|dx\b|tind|anes)/i.test(b)).length > 1) return byBlank;
+    if (byBlank.length > 1) {
+      const idBlocks = byBlank.filter(hasPatientIdentity);
+      if (idBlocks.length > 1 && idBlocks.length >= Math.ceil(byBlank.length * 0.6)) {
+        return idBlocks;
+      }
+    }
     return [cleaned];
   }
 
@@ -2881,30 +2993,78 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
     }).join('');
   }
 
-  function runAnalyze() {
-    const raw = document.getElementById('inp_pasteBox').value;
-    if (!raw.trim()) { AppCore.toast('Tempel teks laporan terlebih dahulu'); return; }
-    lastRawText = raw;
-    const parsed = splitPatients(cleanNoise(raw)).map(parseSingleBlock);
-    const allCorr = parsed.flatMap(p => p.corrections);
+  function applyParsedResults(parsed, sourceLabel) {
+    const validParsed = parsed.filter(p => p && p.rec && Object.values(p.rec).some(v => String(v || '').trim() !== ''));
+    const finalParsed = validParsed.length ? validParsed : parsed;
+    const allCorr = finalParsed.flatMap(p => p.corrections || []);
     document.getElementById('inp_aiResult').classList.add('show');
-    if (parsed.length === 1) {
-      multiQueue = []; renderMultiCards(); fillForm(parsed[0].rec, true);
-      document.getElementById('inp_aiResTitle').textContent = 'Analisa Selesai & Formulir Terisi Otomatis';
-      document.getElementById('inp_aiResSummary').textContent = Object.values(parsed[0].rec).filter(Boolean).length + ' kolom terisi dari konteks laporan. Cek sebentar atau klik Simpan Langsung.';
-      const canQuick = Boolean(parsed[0].rec.norm && parsed[0].rec.nama);
+    if (finalParsed.length === 1) {
+      multiQueue = []; renderMultiCards(); fillForm(finalParsed[0].rec, true);
+      const filledCount = Object.entries(finalParsed[0].rec).filter(([k,v]) => k !== 'tanggal' && String(v || '').trim() !== '').length;
+      document.getElementById('inp_aiResTitle').textContent = 'Analisa Selesai (' + sourceLabel + ')';
+      document.getElementById('inp_aiResSummary').textContent = filledCount + ' kolom terisi dari konteks laporan. Cek sebentar atau klik Simpan Langsung.';
+      const canQuick = Boolean(finalParsed[0].rec.norm && finalParsed[0].rec.nama);
       document.getElementById('inp_btnQuickSave').style.display = canQuick ? 'inline-flex' : 'none';
     } else {
-      multiQueue = parsed; renderMultiCards(); fillForm(parsed[0].rec, true);
+      multiQueue = finalParsed; renderMultiCards(); fillForm(finalParsed[0].rec, true);
       document.getElementById('inp_btnQuickSave').style.display = 'none';
-      document.getElementById('inp_aiResTitle').textContent = 'Terdeteksi ' + parsed.length + ' Pasien Sekaligus';
+      document.getElementById('inp_aiResTitle').textContent = 'Terdeteksi ' + finalParsed.length + ' Pasien Sekaligus (' + sourceLabel + ')';
       document.getElementById('inp_aiResSummary').textContent = 'Pasien pertama dimuat ke form. Klik "Simpan Semua" untuk menyimpan sekaligus.';
     }
     document.getElementById('inp_aiCorrChips').innerHTML = allCorr.length
       ? allCorr.map(c => '<span class="corr-chip"><s>' + AppCore.esc(c.from) + '</s> &rarr; <b>' + AppCore.esc(c.to) + '</b></span>').join('')
       : '<span class="corr-chip">Tidak ditemukan typo istilah medis</span>';
     document.getElementById('inp_pasteBox').value = '';
-    AppCore.toast('Analisa selesai' + (allCorr.length ? ' (' + allCorr.length + ' typo diperbaiki)' : ''));
+    AppCore.toast('Analisa selesai (' + sourceLabel + ')' + (allCorr.length ? ' • ' + allCorr.length + ' typo diperbaiki' : ''));
+  }
+
+  async function tryRemoteAI(rawText, aiUrl) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const resp = await fetch(aiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'analyze_pab', text: rawText }),
+        signal: ctrl.signal
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      const rows = Array.isArray(data) ? data : (data.records || data.patients || data.data || (data.rec ? [data.rec] : null));
+      if (!Array.isArray(rows) || !rows.length) throw new Error('Format JSON kosong');
+      return rows.map(r => ({ rec: Object.assign({ tanggal: AppCore.todayISO(), sifat: 'Elektif', penjamin: 'BPJS' }, r), corrections: [] }));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function runAnalyze() {
+    const raw = document.getElementById('inp_pasteBox').value;
+    if (!raw.trim()) { AppCore.toast('Tempel teks laporan terlebih dahulu'); return; }
+    lastRawText = raw;
+    const btn = document.getElementById('inp_btnAnalyze');
+    const origBtnHtml = btn.innerHTML;
+    const aiUrl = String(safeStorage.get('pab_v1_ai_url', '') || '').trim();
+    if (aiUrl && navigator.onLine) {
+      btn.disabled = true;
+      btn.textContent = 'Menganalisa AI...';
+      try {
+        const aiParsed = await tryRemoteAI(raw, aiUrl);
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+        applyParsedResults(aiParsed, 'AI Online');
+        return;
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+        const localParsed = splitPatients(cleanNoise(raw)).map(parseSingleBlock);
+        applyParsedResults(localParsed, 'Mode Offline / Cadangan');
+        AppCore.toast('Endpoint AI gagal dihubungi, beralih ke analisa lokal otomatis');
+        return;
+      }
+    }
+    const localParsed = splitPatients(cleanNoise(raw)).map(parseSingleBlock);
+    applyParsedResults(localParsed, aiUrl ? 'Mode Offline' : 'Analisa Lokal');
   }
 
   let feedLimit = 50;
@@ -3038,13 +3198,21 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
   document.getElementById('inp_btnSaveAllMulti').onclick = () => {
     if (!multiQueue.length) return;
     const arr = loadAll();
+    let savedCount = 0;
+    let skippedCount = 0;
     multiQueue.forEach(item => {
-      if (item.rec.nama || item.rec.norm) { const mOpt = getOptimalMutu(); if (item.rec.anestesi === 'Konversi RA - GA') mOpt.a4 = 1; arr.push(Object.assign({ id: 'lap_' + Date.now() + '_' + Math.random().toString(36).slice(2,6), mutu: mOpt }, item.rec)); }
+      if (item.rec.nama || item.rec.norm) {
+        const mOpt = getOptimalMutu();
+        if (item.rec.anestesi === 'Konversi RA - GA') mOpt.a4 = 1;
+        arr.push(Object.assign({ id: 'lap_' + Date.now() + '_' + Math.random().toString(36).slice(2,6), mutu: mOpt }, item.rec));
+        savedCount++;
+      } else {
+        skippedCount++;
+      }
     });
-    saveAll(arr);
-    const n = multiQueue.length;
+    if (savedCount > 0) saveAll(arr);
     multiQueue = []; renderMultiCards(); renderFeed();
-    AppCore.toast(n + ' pasien disimpan sekaligus!');
+    AppCore.toast(savedCount + ' pasien disimpan' + (skippedCount ? ' (' + skippedCount + ' tanpa nama/RM dilewati)' : '!'));
   };
   document.getElementById('inp_form').addEventListener('submit', e => { e.preventDefault(); saveCurrentForm(); });
   document.getElementById('inp_btnQuickSave').onclick = () => {
