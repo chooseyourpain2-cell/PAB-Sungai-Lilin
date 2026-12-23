@@ -1625,14 +1625,1811 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
   }
 }
 /* === [/WEB & DESKTOP MODE] === */
+
+/* === LIQUID JUMPING TAB BAR (METABALL LONCAT) === */
+@media screen {
+  /* Ensure zero clipping on ancestors so the liquid ball leaps freely above the bar */
+  .topbar, .topbar-inner-card {
+    overflow: visible !important;
+  }
+
+  /* =========================================================
+     DESKTOP TOP NAV: Exact Liquid Jumping Pill / Circle Bar
+     ========================================================= */
+  .top-nav-pills {
+    position: relative !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #E2E8F0 !important;
+    box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.16) !important;
+    padding: 5px 8px !important;
+    gap: 6px !important;
+  }
+  .top-nav-pills .nav-pill {
+    position: relative !important;
+    z-index: 3 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #64748B !important;
+    font-weight: 700 !important;
+    transition: color 0.22s ease, transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  }
+  .top-nav-pills .nav-pill.active {
+    color: #1E1B4B !important;
+    font-weight: 800 !important;
+    transform: translateY(-2px) !important;
+  }
+  .top-nav-pills .nav-pill.nav-pill-plus {
+    min-width: 40px !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    color: #6D28D9 !important;
+  }
+  .top-nav-pills .nav-pill.nav-pill-plus.active {
+    color: #1E1B4B !important;
+  }
+
+  /* =========================================================
+     MOBILE BOTTOM DOCK: Faithful to liquid_tab_bar.dart video
+     ========================================================= */
+  .bottom-dock {
+    overflow: visible !important;
+    width: calc(100% - 16px) !important;
+    max-width: 440px !important;
+    height: 74px !important;
+    padding: 6px 8px !important;
+    gap: 0 !important;
+    border-radius: 26px !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #E2E8F0 !important;
+    box-shadow: 0 12px 34px -8px rgba(15, 23, 42, 0.20), 0 -2px 12px rgba(15, 23, 42, 0.04) !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+  }
+  body.preview-mobile .bottom-dock {
+    width: calc(100% - 14px) !important;
+    max-width: 376px !important;
+    height: 72px !important;
+    bottom: 8px !important;
+  }
+  .bottom-dock .dock-btn {
+    position: relative !important;
+    z-index: 3 !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 6px 2px 6px !important;
+    border: none !important;
+    border-radius: 16px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #94A3B8 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    transition: color 0.22s ease !important;
+  }
+  .bottom-dock .dock-btn svg {
+    position: relative !important;
+    z-index: 4 !important;
+    width: 21px !important;
+    height: 21px !important;
+    stroke-width: 2.1 !important;
+    color: #94A3B8 !important;
+    stroke: #94A3B8 !important;
+    margin-bottom: 4px !important;
+    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease, stroke 0.2s ease !important;
+  }
+  .bottom-dock .dock-btn.dock-btn-plus {
+    width: auto !important;
+    height: 100% !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .bottom-dock .dock-btn.dock-btn-plus svg {
+    width: 24px !important;
+    height: 24px !important;
+    stroke-width: 2.6 !important;
+    color: #6D28D9 !important;
+    stroke: #6D28D9 !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Active tab: Crisp white icon floating inside the bright green liquid circle + green label */
+  .bottom-dock .dock-btn.active {
+    color: #6D28D9 !important;
+    font-weight: 800 !important;
+  }
+  .bottom-dock .dock-btn.active svg {
+    color: #1E1B4B !important;
+    stroke: #1E1B4B !important;
+    transform: translateY(-6px) scale(1.14) !important;
+  }
+
+  /* Landing hop animation on active icon */
+  @keyframes lqIconLand {
+    0%   { transform: translateY(2px) scale(0.80); }
+    45%  { transform: translateY(-11px) scale(1.24); }
+    75%  { transform: translateY(-4px) scale(0.95); }
+    100% { transform: translateY(-6px) scale(1.14); }
+  }
+  .bottom-dock .dock-btn.lq-land svg {
+    animation: lqIconLand 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+  }
+  @keyframes lqTopLand {
+    0%   { transform: translateY(0) scale(0.90); }
+    45%  { transform: translateY(-6px) scale(1.08); }
+    100% { transform: translateY(-2px) scale(1.02); }
+  }
+  .top-nav-pills .nav-pill.lq-land {
+    animation: lqTopLand 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+  }
+
+  /* Liquid SVG Canvas Overlay */
+  .lq-svg-stage {
+    position: absolute;
+    left: -24px;
+    top: -78px;
+    width: calc(100% + 48px);
+    height: calc(100% + 96px);
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+  }
+}
+
+@media print {
+  .lq-svg-stage { display: none !important; }
+}
+/* === [/LIQUID JUMPING TAB BAR] === */
+
+/* === VISUAL POLISH 5-IN-1 (PASTEL RAINBOW HARMONY) === */
+:root {
+  --vp-rainbow: linear-gradient(110deg, #C4B5FD 0%, #F9A8D4 28%, #FDE68A 55%, #93C5FD 80%, #6EE7B7 100%);
+  --vp-rainbow-soft: linear-gradient(110deg, rgba(196,181,253,0.18) 0%, rgba(249,168,212,0.16) 35%, rgba(253,230,138,0.16) 65%, rgba(147,197,253,0.18) 100%);
+  --vp-card-shadow: 0 10px 26px -14px rgba(76, 29, 149, 0.14), 0 2px 6px rgba(15, 23, 42, 0.035);
+  --vp-card-shadow-hover: 0 16px 32px -14px rgba(76, 29, 149, 0.20), 0 4px 10px rgba(15, 23, 42, 0.05);
+  --vp-glass-bg: rgba(255, 255, 255, 0.93);
+  --vp-glass-border: rgba(196, 181, 253, 0.36);
+}
+
+/* 1. Hierarki Kartu & Kaca Lembut (Soft Elevation) di Semua Menu */
+.card,
+.bk-card,
+.bc-card,
+.dm-drug-card,
+.feed-card {
+  background: var(--vp-glass-bg);
+  border-radius: 18px;
+  border-color: var(--vp-glass-border);
+  box-shadow: var(--vp-card-shadow);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease,
+              background-color 0.22s ease;
+}
+
+.card:hover,
+.bc-card:hover,
+.dm-drug-card:hover {
+  box-shadow: var(--vp-card-shadow-hover);
+  border-color: rgba(167, 139, 250, 0.50);
+}
+
+/* Data Pasien: Garis Aksen Kiri Halus (Emergency vs Elektif) */
+.feed-card {
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid #C4B5FD;
+  padding-left: 16px;
+}
+
+.feed-card:has(.b-pink),
+.feed-card.vp-feed-cito {
+  border-left: 4.5px solid #FB7185;
+  background: linear-gradient(90deg, rgba(251, 113, 133, 0.06) 0%, rgba(255, 255, 255, 0.96) 22%);
+}
+.feed-card:has(.b-pink):hover,
+.feed-card.vp-feed-cito:hover {
+  border-color: rgba(251, 113, 133, 0.45);
+  border-left-color: #F43F5E;
+  box-shadow: 0 12px 26px -12px rgba(244, 63, 94, 0.22), 0 3px 8px rgba(15, 23, 42, 0.04);
+  transform: translateY(-1.5px);
+}
+
+.feed-card:has(.b-mint),
+.feed-card.vp-feed-elektif {
+  border-left: 4.5px solid #34D399;
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.065) 0%, rgba(255, 255, 255, 0.96) 22%);
+}
+.feed-card:has(.b-mint):hover,
+.feed-card.vp-feed-elektif:hover {
+  border-color: rgba(52, 211, 153, 0.48);
+  border-left-color: #10B981;
+  box-shadow: 0 12px 26px -12px rgba(16, 185, 129, 0.20), 0 3px 8px rgba(15, 23, 42, 0.04);
+  transform: translateY(-1.5px);
+}
+
+/* 2. Pemisahan Grup Form di Menu Input (Visual Grouping) & Focus Glow */
+#pane-input .card-hdr {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(196, 181, 253, 0.28);
+  margin-bottom: 14px;
+}
+
+#pane-input .form-sec-title {
+  margin-top: 10px;
+  margin-bottom: 2px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: var(--vp-rainbow-soft);
+  border: 1px solid rgba(196, 181, 253, 0.42);
+  border-left: 4px solid #A78BFA;
+  color: #312E81;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+#pane-input input:not([type="checkbox"]):not([type="radio"]),
+#pane-input select,
+#pane-input textarea,
+.modal-box input:not([type="checkbox"]):not([type="radio"]),
+.modal-box select,
+.modal-box textarea {
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.16s ease;
+}
+
+#pane-input input:not([type="checkbox"]):not([type="radio"]):focus,
+#pane-input select:focus,
+#pane-input textarea:focus,
+.modal-box input:not([type="checkbox"]):not([type="radio"]):focus,
+.modal-box select:focus,
+.modal-box textarea:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: #A78BFA;
+  box-shadow: 0 0 0 3.5px rgba(196, 181, 253, 0.36), 0 4px 14px -4px rgba(249, 168, 212, 0.28);
+}
+
+/* 3. Peningkatan Visual Grafik, KPI & Tabel DPJP di Beranda */
+#pane-beranda .bk-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+#pane-beranda .bk-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--vp-rainbow);
+  opacity: 0.85;
+}
+
+#pane-beranda .bk-card:hover {
+  transform: translateY(-2.5px);
+  box-shadow: var(--vp-card-shadow-hover);
+  border-color: rgba(167, 139, 250, 0.55);
+}
+
+#pane-beranda .bc-card {
+  border-radius: 20px;
+}
+
+#pane-beranda .bm-tbl-wrap {
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+#pane-beranda .bm-tbl thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #F5F3FF;
+  color: #312E81;
+  border-bottom: 1.5px solid rgba(196, 181, 253, 0.45);
+}
+
+#pane-beranda .bm-tbl tbody tr {
+  transition: background-color 0.16s ease;
+}
+
+#pane-beranda .bm-tbl tbody tr:nth-child(even) {
+  background-color: rgba(248, 250, 252, 0.72);
+}
+
+#pane-beranda .bm-tbl tbody tr:hover,
+#pane-beranda .bm-tbl tbody tr:active {
+  background-color: rgba(237, 233, 254, 0.58);
+}
+
+/* Badge persentase & status lebih tajam */
+.badge {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  letter-spacing: 0.015em;
+}
+
+/* 4. Keterbacaan Tabel Dosis Obat di HP (Sticky First Column + Scroll Cue) */
+.dm-dose-scroll {
+  position: relative;
+  border-radius: 10px;
+}
+
+.dm-dose-scroll .dm-dose-tbl {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.dm-dose-scroll .dm-dose-tbl th,
+.dm-dose-scroll .dm-dose-tbl td {
+  border-right: 1px solid var(--dm-border, #E2E8F0);
+  border-bottom: 1px solid var(--dm-border, #E2E8F0);
+}
+
+.dm-dose-scroll .dm-dose-tbl thead tr:first-child th {
+  border-top: 1px solid var(--dm-border, #E2E8F0);
+}
+
+.dm-dose-scroll .dm-dose-tbl th:first-child,
+.dm-dose-scroll .dm-dose-tbl td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  border-left: 1px solid var(--dm-border, #E2E8F0);
+  box-shadow: 3px 0 8px -4px rgba(30, 27, 75, 0.18);
+}
+
+.dm-dose-scroll .dm-dose-tbl th:first-child {
+  background: #F5F3FF;
+  color: #312E81;
+  z-index: 4;
+}
+
+.dm-dose-scroll .dm-dose-tbl td:first-child {
+  background: #FFFFFF;
+  font-weight: 700;
+}
+
+.dm-dose-scroll .dm-dose-tbl tbody tr:hover td:first-child {
+  background: #FAF5FF;
+}
+
+/* Indikator Geser Kanan pada Tabel Dosis yang Melebar */
+.vp-scroll-wrap {
+  position: relative;
+}
+
+.vp-scroll-cue {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 5;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #312E81;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(196, 181, 253, 0.65);
+  box-shadow: 0 3px 10px rgba(76, 29, 149, 0.12);
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.vp-scroll-wrap.vp-can-scroll-r::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 4px;
+  width: 24px;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.92) 100%);
+  border-radius: 0 10px 10px 0;
+}
+
+.vp-scroll-wrap.vp-can-scroll-r .vp-scroll-cue {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 5. Notifikasi Toast Pastel Pelangi Melayang Atas & Modal Spring Halus */
+#toastBox.toast {
+  top: 16px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%) translateY(-18px) scale(0.95);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.96)) padding-box,
+    var(--vp-rainbow) border-box;
+  border: 2px solid transparent;
+  color: #1E1B4B;
+  padding: 10px 18px 10px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  max-width: min(92vw, 440px);
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 14px 32px -8px rgba(76, 29, 149, 0.22), 0 4px 12px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 9999;
+  transition: opacity 0.28s ease, transform 0.36s cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+#toastBox.toast::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--vp-rainbow);
+  box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.28);
+}
+
+#toastBox.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+@keyframes vpBackdropFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes vpModalPop {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-backdrop.open {
+  animation: vpBackdropFade 0.2s ease both;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-backdrop.open .modal-box {
+  border-radius: 22px;
+  border: 1.5px solid rgba(196, 181, 253, 0.55);
+  box-shadow: 0 28px 64px -16px rgba(30, 27, 75, 0.30), 0 6px 18px rgba(15, 23, 42, 0.08);
+  animation: vpModalPop 0.32s cubic-bezier(0.22, 1.22, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop.open,
+  .modal-backdrop.open .modal-box { animation: none !important; }
+  #toastBox.toast { transition: opacity 0.15s ease !important; }
+}
+
+@media print {
+  #toastBox.toast,
+  .vp-scroll-cue,
+  .vp-scroll-wrap::after { display: none !important; }
+  .card, .bk-card, .bc-card, .dm-drug-card, .feed-card {
+    box-shadow: none !important;
+    transform: none !important;
+    background: #fff !important;
+  }
+  .dm-dose-scroll .dm-dose-tbl th:first-child,
+  .dm-dose-scroll .dm-dose-tbl td:first-child {
+    position: static !important;
+    box-shadow: none !important;
+  }
+}
+/* === END VISUAL POLISH 5-IN-1 === */
+
+
+
+
+
+
+/* === INTRO ANIMATION & LOGIN GATE (PAB IBS) === */
+body.pab-auth-locked {
+  overflow: hidden !important;
+}
+
+#pabAuthOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: #F4F5F8;
+  font-family: inherit;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#pabAuthOverlay.pab-auth-exit {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+#pabAuthOverlay.pab-auth-hidden {
+  display: none !important;
+}
+
+.pab-auth-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #F5F6FA;
+}
+
+/* 1. SPLASH LAYER */
+.pab-splash {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(145deg, #C4B5FD 0%, #F9A8D4 30%, #FDE68A 60%, #93C5FD 85%, #6EE7B7 100%);
+  background-size: 160% 160%;
+  animation: pabSplashGrad 4s ease infinite;
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pabSplashGrad {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.pab-splash.pab-out {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.pab-splash-pin {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg) scale(0.35);
+  background: #1E1B4B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 22px 44px -10px rgba(30, 27, 75, 0.35), 0 0 0 8px rgba(255, 255, 255, 0.38);
+  opacity: 0;
+  animation: pabPinPop 0.78s cubic-bezier(0.22, 1.35, 0.36, 1) 0.15s forwards;
+}
+
+.pab-splash-pin-inner {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.pab-splash-pin-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes pabPinPop {
+  0%   { opacity: 0; transform: rotate(-45deg) scale(0.35) translateY(24px); }
+  70%  { opacity: 1; transform: rotate(-45deg) scale(1.08) translateY(-4px); }
+  100% { opacity: 1; transform: rotate(-45deg) scale(1) translateY(0); }
+}
+
+.pab-splash-sub {
+  margin-top: 26px;
+  max-width: min(86vw, 320px);
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  color: #1E1B4B;
+  background: rgba(255, 255, 255, 0.76);
+  padding: 9px 18px;
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px -8px rgba(30, 27, 75, 0.16);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: pabFadeUp 0.55s ease 0.42s forwards;
+  line-height: 1.35;
+}
+
+.pab-splash-sub small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6D28D9;
+  margin-top: 3px;
+}
+
+@keyframes pabFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. ANIMATED VECTOR MAP LAYER */
+.pab-map-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #ECEEF3;
+  overflow: hidden;
+}
+
+.pab-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Brand Lockup Over Map */
+.pab-map-brand {
+  position: absolute;
+  left: 50%;
+  top: 21%;
+  transform: translate(-50%, -50%) scale(0.84);
+  z-index: 16;
+  max-width: min(calc(100vw - 32px), 340px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px 9px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(196, 181, 253, 0.58);
+  box-shadow: 0 16px 36px -12px rgba(30, 27, 75, 0.22), 0 4px 12px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1.28, 0.36, 1), top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pab-map-brand.pab-show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.pab-map-brand.pab-top-mode {
+  top: 10.5%;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.pab-map-brand.pab-hide {
+  opacity: 0;
+  transform: translate(-50%, -65%) scale(0.86);
+}
+
+.pab-brand-logo-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #EDE9FE, #FCE7F3);
+  border: 1px solid rgba(196, 181, 253, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.pab-brand-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pab-brand-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.pab-brand-title {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  color: #1E1B4B;
+}
+
+.pab-brand-sub {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #6D28D9;
+  margin-top: 2px;
+}
+
+/* 3. WELCOME SHEET — OPSI 1: MINIMALIS TERPUSAT (BERSIH & LAPANG) */
+.pab-welcome-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background-color: #FFFFFF;
+  background-image: radial-gradient(circle at 50% 10%, #F5F3FF 0%, #FDF2F8 30%, #FFFFFF 68%);
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pab-welcome-sheet.pab-active {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pab-welcome-inner {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 20px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.pab-wel-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.pab-replay-btn {
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  background: rgba(255, 255, 255, 0.8);
+  color: #6D28D9;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+.pab-replay-btn:hover { background: #F5F3FF; }
+.pab-replay-btn:active { transform: scale(0.95); }
+
+.pab-wel-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: auto 0;
+  padding: 12px 0;
+}
+
+.pab-wel-logo-halo {
+  width: 78px;
+  height: 78px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(196, 181, 253, 0.55);
+  box-shadow: 0 18px 38px -12px rgba(124, 58, 237, 0.24), 0 0 0 8px rgba(245, 243, 255, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin-bottom: 24px;
+}
+
+.pab-wel-logo-halo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pab-wel-l1 {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #7C3AED;
+  margin-bottom: 6px;
+}
+
+.pab-wel-l2 {
+  font-size: 24px;
+  font-weight: 900;
+  color: #1E1B4B;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  margin: 0 0 6px;
+}
+
+.pab-wel-l3 {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.pab-wel-divider {
+  width: 52px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #C4B5FD 0%, #F9A8D4 35%, #FDE68A 68%, #6EE7B7 100%);
+  margin: 22px auto 20px;
+}
+
+/* Clean Borderless Editorial Quote */
+.pab-wel-quote-main {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1E1B4B;
+  line-height: 1.5;
+  margin: 0 0 8px;
+  max-width: 330px;
+}
+
+.pab-wel-quote-sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748B;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 320px;
+}
+
+/* Bottom Anchor: Minimal Dot-Separated Feature Line + CTA */
+.pab-wel-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.pab-feat-rotator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 6px 0 2px;
+}
+
+.pab-feat-rotator.pab-typing .pab-feat-pill.pab-fp-active {
+  border-color: #A78BFA;
+  box-shadow: 0 6px 18px -6px rgba(124, 58, 237, 0.28), 0 0 0 2.5px rgba(196, 181, 253, 0.26);
+}
+
+.pab-feat-pill-stage {
+  position: relative;
+  height: 40px;
+  min-height: 40px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pab-feat-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #F5F3FF, #FDF2F8, #EFF6FF);
+  border: 1px solid rgba(196, 181, 253, 0.58);
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #312E81;
+  box-shadow: 0 4px 12px -6px rgba(76, 29, 149, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(-50% + 12px)) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s ease;
+  white-space: nowrap;
+}
+
+.pab-feat-pill.pab-fp-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.pab-feat-pill.pab-fp-out {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(-50% - 12px)) scale(0.96);
+}
+
+.pab-feat-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pab-feat-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  transition: width 0.28s ease, background-color 0.28s ease;
+}
+
+.pab-feat-dots i.pab-fd-on {
+  width: 16px;
+  background: linear-gradient(90deg, #A78BFA, #F472B6);
+}
+
+/* Primary Pastel Rainbow Button */
+.pab-auth-btn-primary {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1E1B4B;
+  background: linear-gradient(110deg, #C4B5FD 0%, #F9A8D4 28%, #FDE68A 55%, #93C5FD 80%, #6EE7B7 100%);
+  box-shadow: 0 12px 26px -10px rgba(124, 58, 237, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  transition: transform 0.18s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.2s ease, filter 0.18s ease;
+}
+
+.pab-auth-btn-primary:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 16px 32px -10px rgba(124, 58, 237, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.pab-auth-btn-primary:active {
+  transform: scale(0.975);
+}
+
+.pab-auth-btn-primary:disabled {
+  cursor: wait;
+}
+
+/* 4. LOGIN BOTTOM-SHEET OVER MAP */
+.pab-login-sheet-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+}
+
+.pab-login-sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 30px 30px 0 0;
+  border-top: 1.5px solid rgba(196, 181, 253, 0.55);
+  box-shadow: 0 -20px 56px -14px rgba(30, 27, 75, 0.22);
+  padding: 14px 24px 26px;
+  box-sizing: border-box;
+  transform: translateY(108%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+}
+
+.pab-login-sheet.pab-active {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+  .pab-login-sheet-wrap {
+    justify-content: flex-end;
+    padding-bottom: 24px;
+  }
+  .pab-login-sheet {
+    border-radius: 28px;
+    border: 1.5px solid rgba(196, 181, 253, 0.55);
+    box-shadow: 0 28px 64px -18px rgba(30, 27, 75, 0.25);
+  }
+}
+
+.pab-sheet-handle {
+  width: 42px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  margin: 0 auto 14px;
+}
+
+.pab-login-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.pab-login-eyebrow {
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7C3AED;
+}
+
+.pab-back-mini {
+  border: none;
+  background: #F5F3FF;
+  color: #4C1D95;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pab-back-mini:hover { background: #EDE9FE; }
+
+.pab-login-title {
+  font-size: 25px;
+  font-weight: 900;
+  color: #1E1B4B;
+  letter-spacing: -0.025em;
+  margin: 0 0 4px;
+}
+
+.pab-login-sub {
+  font-size: 13px;
+  color: #64748B;
+  margin: 0 0 18px;
+}
+
+.pab-field {
+  margin-bottom: 14px;
+}
+
+.pab-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.pab-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pab-input-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 44px 13px 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0F172A;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.pab-input-wrap input:focus {
+  background: #FFFFFF;
+  border-color: #A78BFA;
+  box-shadow: 0 0 0 3.5px rgba(196, 181, 253, 0.36), 0 4px 14px -4px rgba(249, 168, 212, 0.26);
+}
+
+.pab-eye-btn {
+  position: absolute;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+.pab-eye-btn:hover { background: #F1F5F9; color: #1E1B4B; }
+
+.pab-login-err {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #BE123C;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pab-login-err.pab-show {
+  display: flex;
+  animation: pabShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes pabShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+
+.pab-login-footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 11.2px;
+  color: #94A3B8;
+  font-weight: 600;
+}
+
+/* 3-Dot Bouncing Loader inside Login Button */
+.pab-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+}
+
+.pab-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1E1B4B;
+  animation: pabDotBounce 0.72s ease-in-out infinite;
+}
+.pab-dots span:nth-child(2) { animation-delay: 0.14s; }
+.pab-dots span:nth-child(3) { animation-delay: 0.28s; }
+
+@keyframes pabDotBounce {
+  0%, 80%, 100% { transform: translateY(0) scale(0.78); opacity: 0.45; }
+  40% { transform: translateY(-6px) scale(1.1); opacity: 1; }
+}
+
+/* Discreet Lock/Logout Button injected into Topbar */
+#btnPabLock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  background: rgba(255, 255, 255, 0.85);
+  color: #4C1D95;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.16s ease;
+}
+#btnPabLock:hover { background: #EDE9FE; }
+#btnPabLock:active { transform: scale(0.95); }
+
+@media print {
+  #pabAuthOverlay,
+  #btnPabLock { display: none !important; }
+  body.pab-auth-locked { overflow: visible !important; }
+}
+/* === END INTRO ANIMATION & LOGIN GATE === */
+
+
+
+
+/* === LIQUID SWIPE ANTAR MENU (WAVE CURTAIN) === */
+.tab-pane.lq-swipe-incoming {
+  display: block !important;
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 28 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  background: var(--bg, #F8FAFC) !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  animation: none !important;
+  will-change: clip-path;
+  contain: layout paint style;
+}
+
+.tab-pane.lq-swipe-outgoing {
+  display: block !important;
+  animation: none !important;
+}
+
+.tab-pane.lq-swipe-noanim {
+  animation: none !important;
+}
+
+#lqSwipeOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+  contain: layout paint;
+}
+
+#lqSwipeOverlay.lq-sw-on {
+  display: block;
+}
+
+#lqSwipeRimSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#lqSwipeHandle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid rgba(167, 139, 250, 0.78);
+  box-shadow: 0 12px 28px -6px rgba(76, 29, 149, 0.34), 0 0 0 5px rgba(196, 181, 253, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #312E81;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  will-change: transform, opacity;
+  transform: translate3d(-100px, -100px, 0);
+}
+
+#lqSwipeBadge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(30, 27, 75, 0.9);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -6px rgba(30, 27, 75, 0.38);
+  will-change: transform, opacity;
+  transform: translate3d(-100px, -100px, 0);
+}
+
+@media print {
+  #lqSwipeOverlay,
+  #lqSwipeClipSvg { display: none !important; }
+  .tab-pane.lq-swipe-incoming {
+    position: static !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+  }
+}
+/* === END LIQUID SWIPE ANTAR MENU === */
+
+
+/* === PER-TAB PASTEL THEME BACKGROUND === */
+:root {
+  --pt-beranda-solid: #E0F2FE;
+  --pt-beranda-bg: radial-gradient(circle at 85% 12%, rgba(186,230,253,0.92) 0%, rgba(224,242,254,0.85) 38%, #EFF6FF 100%);
+  --pt-beranda-accent: #38BDF8;
+
+  --pt-pasien-solid: #FCE7F3;
+  --pt-pasien-bg: radial-gradient(circle at 18% 14%, rgba(251,207,232,0.90) 0%, rgba(255,228,230,0.85) 42%, #FFF1F2 100%);
+  --pt-pasien-accent: #F472B6;
+
+  --pt-input-solid: #EDE9FE;
+  --pt-input-bg: radial-gradient(circle at 82% 16%, rgba(221,214,254,0.92) 0%, rgba(237,233,254,0.85) 42%, #F5F3FF 100%);
+  --pt-input-accent: #A78BFA;
+
+  --pt-dosis-solid: #D1FAE5;
+  --pt-dosis-bg: radial-gradient(circle at 16% 18%, rgba(167,243,208,0.88) 0%, rgba(209,250,229,0.85) 44%, #ECFDF5 100%);
+  --pt-dosis-accent: #34D399;
+
+  --pt-mutu-solid: #FEF3C7;
+  --pt-mutu-bg: radial-gradient(circle at 84% 16%, rgba(253,230,138,0.84) 0%, rgba(254,243,199,0.86) 44%, #FFFBEB 100%);
+  --pt-mutu-accent: #FBBF24;
+}
+
+/* Full viewport smooth background transitions per active tab */
+html, body {
+  transition: background-color 0.46s ease;
+}
+
+body[data-active-tab="beranda"] {
+  background-color: var(--pt-beranda-solid) !important;
+  background-image: var(--pt-beranda-bg) !important;
+  background-attachment: fixed !important;
+}
+body[data-active-tab="pasien"] {
+  background-color: var(--pt-pasien-solid) !important;
+  background-image: var(--pt-pasien-bg) !important;
+  background-attachment: fixed !important;
+}
+body[data-active-tab="input"] {
+  background-color: var(--pt-input-solid) !important;
+  background-image: var(--pt-input-bg) !important;
+  background-attachment: fixed !important;
+}
+body[data-active-tab="dosis"] {
+  background-color: var(--pt-dosis-solid) !important;
+  background-image: var(--pt-dosis-bg) !important;
+  background-attachment: fixed !important;
+}
+body[data-active-tab="mutu"] {
+  background-color: var(--pt-mutu-solid) !important;
+  background-image: var(--pt-mutu-bg) !important;
+  background-attachment: fixed !important;
+}
+
+/* Keep the Liquid Swipe incoming wave curtain painted with THAT menu's unique color! */
+#pane-beranda.lq-swipe-incoming {
+  background-color: var(--pt-beranda-solid) !important;
+  background-image: var(--pt-beranda-bg) !important;
+}
+#pane-pasien.lq-swipe-incoming {
+  background-color: var(--pt-pasien-solid) !important;
+  background-image: var(--pt-pasien-bg) !important;
+}
+#pane-input.lq-swipe-incoming {
+  background-color: var(--pt-input-solid) !important;
+  background-image: var(--pt-input-bg) !important;
+}
+#pane-dosis.lq-swipe-incoming {
+  background-color: var(--pt-dosis-solid) !important;
+  background-image: var(--pt-dosis-bg) !important;
+}
+#pane-mutu.lq-swipe-incoming {
+  background-color: var(--pt-mutu-solid) !important;
+  background-image: var(--pt-mutu-bg) !important;
+}
+
+/* Harmonize subtle topbar tint smoothly with each active menu */
+body[data-active-tab="beranda"] .topbar { background: linear-gradient(120deg, #BAE6FD 0%, #E0F2FE 55%, #DBEAFE 100%) !important; }
+body[data-active-tab="pasien"] .topbar  { background: linear-gradient(120deg, #FBCFE8 0%, #FCE7F3 55%, #FFE4E6 100%) !important; }
+body[data-active-tab="input"] .topbar   { background: linear-gradient(120deg, #DDD6FE 0%, #EDE9FE 55%, #F3E8FF 100%) !important; }
+body[data-active-tab="dosis"] .topbar   { background: linear-gradient(120deg, #A7F3D0 0%, #D1FAE5 55%, #DCFCE7 100%) !important; }
+body[data-active-tab="mutu"] .topbar    { background: linear-gradient(120deg, #FDE68A 0%, #FEF3C7 55%, #FFEDD5 100%) !important; }
+.topbar {
+  transition: background 0.45s ease !important;
+}
+
+@media print {
+  body[data-active-tab] {
+    background: #FFFFFF !important;
+    background-image: none !important;
+  }
+  .topbar { background: #FFFFFF !important; }
+}
+
+/* Smooth cross-fade & soft rise when switching menus via Menu Bar tap */
+@keyframes pabPaneSmoothIn {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.992); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tab-pane.active:not(.lq-swipe-noanim):not(.lq-swipe-incoming) {
+  animation: pabPaneSmoothIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-pane.active:not(.lq-swipe-noanim):not(.lq-swipe-incoming) {
+    animation: none !important;
+  }
+}
+/* === END PER-TAB PASTEL THEME BACKGROUND === */
+
+
+/* === FLOATING GLASS PILL TOPBAR === */
+@media screen {
+  .topbar {
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    padding: 10px 12px 6px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 45 !important;
+  }
+
+  /* Override per-tab full-width topbar slabs so topbar stays a sleek transparent floating container */
+  body[data-active-tab="beranda"] .topbar,
+  body[data-active-tab="pasien"] .topbar,
+  body[data-active-tab="input"] .topbar,
+  body[data-active-tab="dosis"] .topbar,
+  body[data-active-tab="mutu"] .topbar {
+    background: transparent !important;
+  }
+
+  .topbar-inner-card {
+    background: rgba(255, 255, 255, 0.80) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border-radius: 999px !important;
+    padding: 7px 14px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 12px 30px -14px rgba(30, 27, 75, 0.18), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease !important;
+    min-height: 50px !important;
+  }
+
+  /* Subtle floating pill border/glow tint synchronized with active menu pastel color */
+  body[data-active-tab="beranda"] .topbar-inner-card {
+    border-color: rgba(125, 211, 252, 0.65) !important;
+    box-shadow: 0 12px 28px -12px rgba(56, 189, 248, 0.24), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+  body[data-active-tab="pasien"] .topbar-inner-card {
+    border-color: rgba(249, 168, 212, 0.68) !important;
+    box-shadow: 0 12px 28px -12px rgba(244, 114, 182, 0.24), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+  body[data-active-tab="input"] .topbar-inner-card {
+    border-color: rgba(196, 181, 253, 0.72) !important;
+    box-shadow: 0 12px 28px -12px rgba(139, 92, 246, 0.24), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+  body[data-active-tab="dosis"] .topbar-inner-card {
+    border-color: rgba(110, 231, 183, 0.68) !important;
+    box-shadow: 0 12px 28px -12px rgba(16, 185, 129, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+  body[data-active-tab="mutu"] .topbar-inner-card {
+    border-color: rgba(252, 211, 77, 0.72) !important;
+    box-shadow: 0 12px 28px -12px rgba(245, 158, 11, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  /* Slimmer inner brand pill so header feels airy and compact on mobile */
+  .topbar-inner-card .brand-pill {
+    padding: 2px 6px 2px 2px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .topbar-inner-card .brand-logo-wrap {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 11px !important;
+  }
+
+  @media (max-width: 640px) {
+    .topbar {
+      padding: 8px 10px 4px !important;
+    }
+    .topbar-inner-card {
+      padding: 6px 10px !important;
+      min-height: 46px !important;
+    }
+    .topbar-inner-card .brand-logo-wrap {
+      width: 30px !important;
+      height: 30px !important;
+    }
+  }
+}
+
+@media print {
+  .topbar-inner-card {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    border: none !important;
+  }
+}
+/* === END FLOATING GLASS PILL TOPBAR === */
+
+
+
+
+/* === COMPACT TITLE STRIP (OPSI 2) === */
+@media screen {
+  .beranda-hero,
+  .cmd-hero,
+  .dm-hero {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 4px 2px 6px !important;
+    margin: 0 0 10px !important;
+    min-height: 0 !important;
+    text-align: left !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px 12px !important;
+  }
+
+  .beranda-hero h1,
+  .cmd-hero h1,
+  .dm-hero h1 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.015em !important;
+    color: #1E1B4B !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  /* Subtle pastel indicator dot matching each tab's active color */
+  .beranda-hero h1::before,
+  .cmd-hero h1::before,
+  .dm-hero h1::before {
+    content: "" !important;
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    flex-shrink: 0 !important;
+    background: #A78BFA !important;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.22) !important;
+  }
+
+  body[data-active-tab="beranda"] .beranda-hero h1::before {
+    background: #38BDF8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24) !important;
+  }
+  body[data-active-tab="pasien"] .beranda-hero h1::before {
+    background: #F472B6 !important;
+    box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.24) !important;
+  }
+  body[data-active-tab="input"] .cmd-hero h1::before {
+    background: #A78BFA !important;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.24) !important;
+  }
+  body[data-active-tab="dosis"] .dm-hero h1::before {
+    background: #34D399 !important;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24) !important;
+  }
+  body[data-active-tab="mutu"] .cmd-hero h1::before {
+    background: #F59E0B !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24) !important;
+  }
+
+  /* Hide long multi-line subtitles so header stays strictly 1 slim row */
+  .beranda-hero .bh-sub,
+  .beranda-hero p,
+  .cmd-hero p,
+  .dm-hero p {
+    display: none !important;
+  }
+
+  .beranda-period-bar,
+  .beranda-print-bar {
+    margin: 0 !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+  }
+
+  main.content {
+    padding-top: 8px !important;
+  }
+
+  @media (max-width: 640px) {
+    .beranda-hero h1,
+    .cmd-hero h1,
+    .dm-hero h1 {
+      font-size: 15px !important;
+    }
+    .beranda-hero,
+    .cmd-hero,
+    .dm-hero {
+      margin-bottom: 8px !important;
+      gap: 6px 8px !important;
+    }
+  }
+}
+/* === END COMPACT TITLE STRIP === */
+
+
+/* === HIGH-SPECIFICITY BANNER OVERRIDE === */
+@media screen {
+  /* Kill old ::after rainbow bottom strip inside header card */
+  html body header.topbar .topbar-inner-card::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Truly override header.topbar .topbar-inner-card & body:not(.preview-mobile) rules */
+  html body header.topbar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 8px 10px 4px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 45 !important;
+  }
+
+  html body header.topbar .topbar-inner-card,
+  html body:not(.preview-mobile) header.topbar .topbar-inner-card {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 6px 10px !important;
+    min-height: 48px !important;
+    padding: 6px 12px !important;
+    border-radius: 22px !important;
+    background: rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border: 1.5px solid rgba(196, 181, 253, 0.55) !important;
+    box-shadow: 0 10px 26px -14px rgba(30, 27, 75, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+    overflow: visible !important;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease !important;
+  }
+
+  /* Sync floating pill border tint with active tab color */
+  html body[data-active-tab="beranda"] header.topbar .topbar-inner-card { border-color: rgba(125, 211, 252, 0.72) !important; }
+  html body[data-active-tab="pasien"] header.topbar .topbar-inner-card  { border-color: rgba(249, 168, 212, 0.75) !important; }
+  html body[data-active-tab="input"] header.topbar .topbar-inner-card   { border-color: rgba(196, 181, 253, 0.78) !important; }
+  html body[data-active-tab="dosis"] header.topbar .topbar-inner-card   { border-color: rgba(110, 231, 183, 0.75) !important; }
+  html body[data-active-tab="mutu"] header.topbar .topbar-inner-card    { border-color: rgba(252, 211, 77, 0.78) !important; }
+
+  /* Slim logo from 56px down to 32px */
+  html body header.topbar .topbar-inner-card .brand-logo-wrap,
+  html body:not(.preview-mobile) header.topbar .topbar-inner-card .brand-logo-wrap {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Slim giant 20-31px banner title lines down to calm 13-14px */
+  html body header.topbar .topbar-inner-card .brand-text-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 0 !important;
+    line-height: 1.16 !important;
+  }
+
+  html body header.topbar .topbar-inner-card .brand-text-wrap .brand-title-l1 {
+    display: block !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.015em !important;
+    color: #1E1B4B !important;
+    background: none !important;
+    -webkit-text-fill-color: #1E1B4B !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+
+  html body header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
+    display: block !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.18 !important;
+    letter-spacing: 0.02em !important;
+    color: #64748B !important;
+    background: none !important;
+    -webkit-text-fill-color: #64748B !important;
+    margin-top: 1px !important;
+  }
+
+  html body header.topbar .topbar-inner-card .topbar-actions {
+    gap: 4px !important;
+    padding: 3px 5px 3px 8px !important;
+    background: rgba(248, 250, 252, 0.9) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 999px !important;
+  }
+
+  @media (min-width: 960px) {
+    html body:not(.preview-mobile) header.topbar .topbar-inner-card {
+      padding: 8px 18px 10px !important;
+      gap: 8px 14px !important;
+      border-radius: 26px !important;
+    }
+    html body:not(.preview-mobile) header.topbar .topbar-inner-card .brand-text-wrap .brand-title-l1 {
+      font-size: 14.5px !important;
+    }
+    html body:not(.preview-mobile) header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
+      font-size: 11px !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    html body header.topbar .topbar-inner-card {
+      grid-template-columns: 28px minmax(0, 1fr) auto !important;
+      padding: 5px 9px !important;
+      min-height: 44px !important;
+      border-radius: 999px !important;
+    }
+    html body header.topbar .topbar-inner-card .brand-logo-wrap {
+      width: 28px !important;
+      height: 28px !important;
+      min-width: 28px !important;
+    }
+    html body header.topbar .topbar-inner-card .brand-text-wrap .brand-title-l1 {
+      font-size: 11.5px !important;
+    }
+    html body header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
+      font-size: 9.5px !important;
+    }
+  }
+}
+/* === END HIGH-SPECIFICITY BANNER OVERRIDE === */
+
 </style>
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#059669">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="PAB RSUD SL">
-  <link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body>
 
@@ -2662,15 +4459,23 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
     else if (/^(?:tn|bp|bpk|sdr)\.?\b/i.test(rec.nama)) rec.jk = 'Pria';
     else if (/^(?:ny|nn|sdri|ibu)\.?\b/i.test(rec.nama)) rec.jk = 'Wanita';
 
-    // Tanggal Lahir
+    // Tanggal Lahir (and handle "TTL: 5 thn" -> umur)
     const dobLbl = pick(/(?:^|\n|\|)\s*(?:tgl\.?\s*lahir|tanggal\s*lahir|ttl|dob)\s*[:=\t]\s*([^\n|]+)/i);
     if (dobLbl) {
       const dobIso = parseDateToISO(dobLbl);
       if (dobIso) rec.tglLahir = dobIso;
+      else {
+        const ageInTtl = dobLbl.match(/\b(\d{1,3})\s*(?:thn?|tahun|yo|bln|bulan|hr|hari)\b/i);
+        if (ageInTtl) rec.umur = ageInTtl[0].replace(/\btahun\b/i, 'thn').trim();
+      }
     }
 
     // Diagnosis & Tindakan (word-bounded so random 'op'/'tx' substrings never capture '(-)')
-    rec.diagnosis = pick(/(?:^|\n|\|)\s*(?:diagnos(?:is|a)(?:\s*(?:pra|pre)\s*op)?|dx(?:\s*(?:pra|pre)\s*op)?|pre[\s\-]*op)\s*[:=\t]\s*([^\n\/|]+)/i);
+    rec.diagnosis = pick(/(?:^|\n|\|)\s*(?:diagnos(?:is|a)(?:\s*(?:pra|pre)\s*op)?|d\s*\/\s*[gx]|diag\.?|dx(?:\s*(?:pra|pre)\s*op)?|kesan|imp(?:ression)?|asses?ment?|pre[\s\-]*op)\s*[:=\t]\s*([^\n\/|]+)/i);
+    if (!rec.diagnosis) {
+      const dgObsM = fixed.match(/(?:^|\n|\|)\s*(?:d\s*\/\s*(?=g\s*\d+\s*p\s*\d+)|dx\.?\s+|diagnos(?:is|a)\s+)([^\n\/|]+)/i);
+      if (dgObsM) rec.diagnosis = cleanExtractedVal(dgObsM[1]);
+    }
     rec.tindakan = pick(/(?:^|\n|\|)\s*(?:tindakan(?:\s+(?:op(?:erasi)?|bedah))?|rencana\s*(?:op(?:erasi)?|tindakan)?|jenis\s*(?:op(?:erasi)?|tindakan)|operasi|op|tx)\s*[:=\t]\s*([^\n\/|]+)/i);
     if (!rec.tindakan) {
       const renM = fixed.match(/\brencana\s+([A-Za-z][A-Za-z0-9\s\-\+\/]{1,36}?)(?=\s*(?:\b(?:elektif|cito|emergency|tgl|tanggal|setelah|jam|pukul|besok|hari|ruang)\b|[\/|,\n]|$))/i);
@@ -2682,7 +4487,7 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
     }
 
     // Team Operasi
-    rec.dpjp = pick(/(?:^|\n|\|)\s*(?:dpjp\s*bedah|operator(?:\s*\/\s*dpjp)?|ahli\s*bedah|dr\.?\s*bedah|dr\.?\s*operator|dpjp)\s*[:=\t]\s*([^\n\/|]+)/i);
+    rec.dpjp = pick(/(?:^|\n|\|)\s*(?:dpjp\s*bedah|operator(?:\s*\/\s*dpjp)?|ahli\s*bedah|dr\.?\s*bedah|dr\.?\s*operator|dpjp)\s*[:=\t]?\s+(dr\.?\s*[^\n\/|]+|[^\n\/|]+)/i);
     if (!rec.dpjp) {
       const dr = fixed.match(/\b(dr\.?\s+[A-Za-z][A-Za-z\s\.,]{1,35}?)(?=\s*(?:[\/|,\n]|cito|elektif|anes|$))/i);
       if (dr) rec.dpjp = cleanExtractedVal(dr[1]);
@@ -2694,11 +4499,15 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
     if (!rec.dpjpAnes) {
       const spAnM = fixed.match(/\b(dr\.?\s+[A-Za-z][A-Za-z\s\.,\-]{1,36}?Sp\.?\s*An(?:\-?TI)?)\b/i);
       if (spAnM) rec.dpjpAnes = cleanExtractedVal(spAnM[1]);
+      else {
+        const accAnM = fixed.match(/\bacc\s+(?:dr\.?\s+[A-Za-z][A-Za-z\s\.,\-]{1,28}?)(?=\s*(?:[.,;|\n]|$))/i);
+        if (accAnM) rec.dpjpAnes = cleanExtractedVal(accAnM[0].replace(/^acc\s+/i, ''));
+      }
     }
     rec.penata = pick(/(?:^|\n|\|)\s*(?:penata(?:\s*anestesi)?|perawat\s*anestesi)\s*[:=\t]\s*([^\n\/|]+)/i);
 
     // Jam, Umur, ASA, Ruang, Catatan
-    const jamSrc = fixed.replace(/(?:makan(?:\s*terakhir)?|minum(?:\s*terakhir)?|puasa)[^\n]*/gi, '');
+    const jamSrc = fixed.replace(/(?:terakhir\s+)?(?:makan|minum|puasa)(?:\s*terakhir)?[^\n]*/gi, '');
     const jm = jamSrc.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\s*(?:wib|wita|wit)?\b/i);
     if (jm) rec.jam = jm[1].padStart(2,'0') + ':' + jm[2];
     const um = fixed.match(/\b(\d{1,3})\s*(?:thn?|tahun|yo)\b/i);
@@ -2718,7 +4527,11 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
 
     if (rec.nama) rec.nama = titleCaseSmart(rec.nama);
     if (rec.diagnosis) rec.diagnosis = titleCaseSmart(rec.diagnosis);
-    if (rec.tindakan) rec.tindakan = titleCaseSmart(rec.tindakan);
+    if (rec.tindakan) {
+      let tNorm = rec.tindakan.replace(/\bdebridemend\b/gi, 'debridement').replace(/\s*\+\s*/g, ' + ');
+      if (/^(?:sc|sectio\s+caesarea)(?:\s+(?:elektif|cito|emergency))?$/i.test(tNorm.trim())) tNorm = 'Sectio Caesarea';
+      rec.tindakan = titleCaseSmart(tNorm);
+    }
     if (rec.dpjp) rec.dpjp = titleCaseSmart(rec.dpjp);
 
     const seen = new Set();
@@ -4620,13 +6433,1668 @@ window.DosisMod = (function(){
   };
 })();
 
+</script><script id="lqTabBarScript">
+(function() {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const PAD_X = 24;
+  const PAD_Y = 78;
+
+  const TAB_PALETTES = {
+    beranda: { stops: ['#BAE6FD', '#7DD3FC', '#C4B5FD', '#93C5FD', '#6EE7B7'], shadow: [56, 189, 248] },
+    pasien:  { stops: ['#FBCFE8', '#F9A8D4', '#FECDD3', '#DDD6FE', '#FDA4AF'], shadow: [244, 114, 182] },
+    input:   { stops: ['#DDD6FE', '#C4B5FD', '#F9A8D4', '#A78BFA', '#BAE6FD'], shadow: [167, 139, 250] },
+    dosis:   { stops: ['#A7F3D0', '#6EE7B7', '#99F6E4', '#BAE6FD', '#FDE68A'], shadow: [52, 211, 153] },
+    mutu:    { stops: ['#FDE68A', '#FCD34D', '#FED7AA', '#F9A8D4', '#C4B5FD'], shadow: [251, 191, 36] }
+  };
+  const RAINBOW_BRIDGE = ['#C4B5FD', '#F9A8D4', '#FDE68A', '#93C5FD', '#6EE7B7'];
+  const OFFSETS = ['0%', '24%', '50%', '76%', '100%'];
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  }
+  function mixRgb(a, b, t) {
+    const r = Math.round(a[0] + (b[0] - a[0]) * t);
+    const g = Math.round(a[1] + (b[1] - a[1]) * t);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+  function getPalette(tab) {
+    return TAB_PALETTES[tab] || TAB_PALETTES.input;
+  }
+
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  // Never use offsetParent === null because position:fixed elements ALWAYS have offsetParent === null!
+  function isVisibleEl(el) {
+    if (!el) return false;
+    const cs = window.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 10 && r.height > 10;
+  }
+
+  function attachLiquidBar(navEl, mode) {
+    if (!navEl || navEl._lqV4) return;
+    navEl._lqV4 = true;
+
+    const fltId = 'lqMetaball_' + mode;
+    const svg = svgEl('svg', { class: 'lq-svg-stage', 'aria-hidden': 'true' });
+    const defs = svgEl('defs', {});
+
+    const flt = svgEl('filter', {
+      id: fltId,
+      filterUnits: 'userSpaceOnUse',
+      x: '-40', y: '-40', width: '1600', height: '320'
+    });
+    flt.appendChild(svgEl('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: mode === 'dock' ? '7.5' : '6.5', result: 'blur' }));
+    flt.appendChild(svgEl('feColorMatrix', {
+      in: 'blur', mode: 'matrix',
+      values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9',
+      result: 'goo'
+    }));
+    defs.appendChild(flt);
+
+    const gradId = 'lqRainbow_' + mode;
+    const grad = svgEl('linearGradient', {
+      id: gradId,
+      gradientUnits: 'userSpaceOnUse',
+      x1: '0', y1: '0', x2: '420', y2: '0'
+    });
+    const stopEls = OFFSETS.map((off, idx) => {
+      const s = svgEl('stop', { offset: off, 'stop-color': RAINBOW_BRIDGE[idx] });
+      grad.appendChild(s);
+      return s;
+    });
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    const shadow = svgEl('ellipse', {
+      cx: -300, cy: -300,
+      rx: mode === 'dock' ? 19 : 32,
+      ry: 6.5,
+      fill: 'rgba(167, 139, 250, 0.36)'
+    });
+    svg.appendChild(shadow);
+
+    const gooGroup = svgEl('g', { filter: 'url(#' + fltId + ')' });
+    const TRAIL_N = 18;
+    const trails = [];
+    for (let i = 0; i < TRAIL_N; i++) {
+      const c = svgEl('circle', { cx: -300, cy: -300, r: 0, fill: 'url(#' + gradId + ')' });
+      gooGroup.appendChild(c);
+      trails.push(c);
+    }
+
+    const mainBlob = mode === 'dock'
+      ? svgEl('ellipse', { cx: -300, cy: -300, rx: 22, ry: 22, fill: 'url(#' + gradId + ')' })
+      : svgEl('rect', { x: -300, y: -300, width: 84, height: 34, rx: 17, ry: 17, fill: 'url(#' + gradId + ')' });
+    gooGroup.appendChild(mainBlob);
+    svg.appendChild(gooGroup);
+
+    navEl.insertBefore(svg, navEl.firstChild);
+
+    let cur = null;
+    let curTabName = 'input';
+    let rafId = null;
+    let history = [];
+    const bridgeRgb = RAINBOW_BRIDGE.map(hexToRgb);
+
+    function applyGradient(fromTab, toTab, t, arcNorm) {
+      const pA = getPalette(fromTab);
+      const pB = getPalette(toTab);
+      const aRgb = pA.stops.map(hexToRgb);
+      const bRgb = pB.stops.map(hexToRgb);
+      const shimmer = Math.min(0.45, (arcNorm || 0) * 0.42);
+
+      for (let i = 0; i < stopEls.length; i++) {
+        const baseR = aRgb[i][0] + (bRgb[i][0] - aRgb[i][0]) * t;
+        const baseG = aRgb[i][1] + (bRgb[i][1] - aRgb[i][1]) * t;
+        const baseB = aRgb[i][2] + (bRgb[i][2] - aRgb[i][2]) * t;
+        const r = Math.round(baseR + (bridgeRgb[i][0] - baseR) * shimmer);
+        const g = Math.round(baseG + (bridgeRgb[i][1] - baseG) * shimmer);
+        const b = Math.round(baseB + (bridgeRgb[i][2] - baseB) * shimmer);
+        stopEls[i].setAttribute('stop-color', 'rgb(' + r + ',' + g + ',' + b + ')');
+      }
+
+      const sr = Math.round(pA.shadow[0] + (pB.shadow[0] - pA.shadow[0]) * t);
+      const sg = Math.round(pA.shadow[1] + (pB.shadow[1] - pA.shadow[1]) * t);
+      const sb = Math.round(pA.shadow[2] + (pB.shadow[2] - pA.shadow[2]) * t);
+      shadow.setAttribute('fill', 'rgba(' + sr + ',' + sg + ',' + sb + ', 0.38)');
+    }
+
+    function syncSvgViewport() {
+      const nr = navEl.getBoundingClientRect();
+      const sw = Math.max(100, Math.round(nr.width + PAD_X * 2));
+      const sh = Math.max(100, Math.round(nr.height + PAD_Y + 18));
+      svg.setAttribute('width', sw);
+      svg.setAttribute('height', sh);
+      svg.setAttribute('viewBox', '0 0 ' + sw + ' ' + sh);
+      grad.setAttribute('x1', String(PAD_X));
+      grad.setAttribute('x2', String(Math.max(PAD_X + 120, sw - PAD_X)));
+    }
+
+    function measureBtn(btn) {
+      if (!btn || !isVisibleEl(navEl)) return null;
+      syncSvgViewport();
+      const nr = navEl.getBoundingClientRect();
+      const br = btn.getBoundingClientRect();
+      if (br.width < 4) return null;
+      const cx = (br.left - nr.left) + br.width / 2 + PAD_X;
+      if (mode === 'dock') {
+        const cy = PAD_Y + 26;
+        return { cx, cy, w: 44, h: 44 };
+      } else {
+        const cy = (br.top - nr.top) + br.height / 2 + PAD_Y - 2;
+        return { cx, cy, w: Math.max(46, br.width + 6), h: Math.max(34, br.height) };
+      }
+    }
+
+    function renderMain(x, y, w, h, sx, sy) {
+      if (mode === 'dock') {
+        const rx = (w / 2) * sx;
+        const ry = (h / 2) * sy;
+        mainBlob.setAttribute('cx', x.toFixed(1));
+        mainBlob.setAttribute('cy', y.toFixed(1));
+        mainBlob.setAttribute('rx', rx.toFixed(1));
+        mainBlob.setAttribute('ry', ry.toFixed(1));
+      } else {
+        const rw = w * sx;
+        const rh = h * sy;
+        mainBlob.setAttribute('x', (x - rw / 2).toFixed(1));
+        mainBlob.setAttribute('y', (y - rh / 2).toFixed(1));
+        mainBlob.setAttribute('width', rw.toFixed(1));
+        mainBlob.setAttribute('height', rh.toFixed(1));
+        mainBlob.setAttribute('rx', (rh / 2).toFixed(1));
+        mainBlob.setAttribute('ry', (rh / 2).toFixed(1));
+      }
+    }
+
+    function clearTrail() {
+      history = [];
+      for (let i = 0; i < TRAIL_N; i++) trails[i].setAttribute('r', '0');
+    }
+
+    function placeShadow(x, y, scale, opacity) {
+      shadow.setAttribute('cx', x.toFixed(1));
+      shadow.setAttribute('cy', (y + (mode === 'dock' ? 21 : 17)).toFixed(1));
+      shadow.setAttribute('rx', ((mode === 'dock' ? 18 : 30) * scale).toFixed(1));
+      shadow.setAttribute('opacity', opacity.toFixed(2));
+    }
+
+    function snapToActive() {
+      const act = navEl.querySelector('.active[data-tab]');
+      const g = measureBtn(act);
+      if (!g) { svg.style.opacity = '0'; cur = null; return; }
+      curTabName = act.getAttribute('data-tab') || 'input';
+      svg.style.opacity = '1';
+      cur = g;
+      clearTrail();
+      applyGradient(curTabName, curTabName, 1, 0);
+      renderMain(cur.cx, cur.cy, cur.w, cur.h, 1, 1);
+      placeShadow(cur.cx, cur.cy, 1, 1);
+    }
+
+    function jumpTo(btn) {
+      const target = measureBtn(btn);
+      if (!target) return;
+      const toTabName = btn.getAttribute('data-tab') || 'input';
+      const fromTabName = curTabName || toTabName;
+
+      svg.style.opacity = '1';
+      if (!cur) {
+        cur = target;
+        curTabName = toTabName;
+        snapToActive();
+        return;
+      }
+
+      const from = Object.assign({}, cur);
+      const dist = Math.abs(target.cx - from.cx);
+      const jumpH = dist < 4
+        ? 24
+        : Math.min(mode === 'dock' ? 56 : 44, (mode === 'dock' ? 36 : 28) + dist * 0.09);
+
+      if (rafId) cancelAnimationFrame(rafId);
+      clearTrail();
+      const startTime = performance.now();
+      const flightMs = dist < 4 ? 320 : 440;
+      const bounceMs = 260;
+      const totalMs = flightMs + bounceMs;
+      let landed = false;
+
+      function tick(now) {
+        const elapsed = now - startTime;
+
+        if (elapsed <= flightMs) {
+          const t = Math.min(1, elapsed / flightMs);
+          const easeX = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const x = from.cx + (target.cx - from.cx) * easeX;
+          const arcNorm = 4 * t * (1 - t);
+          const y = from.cy + (target.cy - from.cy) * easeX - arcNorm * jumpH;
+          const w = from.w + (target.w - from.w) * easeX;
+          const h = from.h + (target.h - from.h) * easeX;
+
+          // Smoothly morph rainbow gradient into the destination menu's pastel theme!
+          applyGradient(fromTabName, toTabName, easeX, arcNorm);
+
+          const sx = 1 + arcNorm * 0.16;
+          const sy = 1 - arcNorm * 0.12;
+          renderMain(x, y, w, h, sx, sy);
+
+          history.unshift({ x, y });
+          if (history.length > TRAIL_N) history.pop();
+
+          const maxR = mode === 'dock' ? 19 : 16;
+          for (let i = 0; i < TRAIL_N; i++) {
+            if (i < history.length) {
+              const frac = 1 - (i / TRAIL_N);
+              const endFade = t > 0.82 ? Math.max(0, 1 - (t - 0.82) / 0.18) : 1;
+              const r = maxR * Math.pow(frac, 0.85) * endFade;
+              trails[i].setAttribute('cx', history[i].x.toFixed(1));
+              trails[i].setAttribute('cy', history[i].y.toFixed(1));
+              trails[i].setAttribute('r', r.toFixed(1));
+            } else {
+              trails[i].setAttribute('r', '0');
+            }
+          }
+
+          placeShadow(x, from.cy, 1 - arcNorm * 0.45, 1 - arcNorm * 0.55);
+          cur = { cx: x, cy: y, w, h };
+        } else {
+          if (!landed) {
+            landed = true;
+            btn.classList.remove('lq-land');
+            void btn.offsetWidth;
+            btn.classList.add('lq-land');
+            try {
+              if (navigator && typeof navigator.vibrate === 'function') {
+                navigator.vibrate(10);
+              }
+            } catch (e) {}
+          }
+          const bt = Math.min(1, (elapsed - flightMs) / bounceMs);
+          const damp = Math.exp(-bt * 4.8);
+          const wave = Math.sin(bt * Math.PI * 2.5) * damp;
+          const sx = 1 + wave * 0.28;
+          const sy = 1 - wave * 0.24;
+          applyGradient(fromTabName, toTabName, 1, 0);
+          renderMain(target.cx, target.cy + wave * 3.5, target.w, target.h, sx, sy);
+          placeShadow(target.cx, target.cy, 1 + wave * 0.18, 1);
+
+          const fadeOut = Math.max(0, 1 - bt * 3.5);
+          for (let i = 0; i < TRAIL_N; i++) {
+            if (i < history.length && fadeOut > 0.02) {
+              const r = (mode === 'dock' ? 14 : 12) * (1 - i / TRAIL_N) * fadeOut;
+              trails[i].setAttribute('r', r.toFixed(1));
+            } else {
+              trails[i].setAttribute('r', '0');
+            }
+          }
+          cur = target;
+        }
+
+        if (elapsed < totalMs) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          cur = target;
+          curTabName = toTabName;
+          clearTrail();
+          applyGradient(toTabName, toTabName, 1, 0);
+          renderMain(target.cx, target.cy, target.w, target.h, 1, 1);
+          placeShadow(target.cx, target.cy, 1, 1);
+          rafId = null;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    navEl._lqSnap = snapToActive;
+    navEl._lqJumpTo = jumpTo;
+    setTimeout(snapToActive, 60);
+    setTimeout(snapToActive, 260);
+  }
+
+  function bootLiquidTabBars() {
+    const topNav = document.querySelector('.top-nav-pills');
+    const botDock = document.querySelector('.bottom-dock');
+    attachLiquidBar(topNav, 'top');
+    attachLiquidBar(botDock, 'dock');
+
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      const tab = btn.getAttribute('data-tab');
+      requestAnimationFrame(function() {
+        if (topNav && topNav._lqJumpTo) {
+          const tb = topNav.querySelector('[data-tab="' + tab + '"]');
+          if (tb) topNav._lqJumpTo(tb);
+        }
+        if (botDock && botDock._lqJumpTo) {
+          const db = botDock.querySelector('[data-tab="' + tab + '"]');
+          if (db) botDock._lqJumpTo(db);
+        }
+      });
+    });
+
+    const resync = () => setTimeout(() => {
+      if (topNav && topNav._lqSnap) topNav._lqSnap();
+      if (botDock && botDock._lqSnap) botDock._lqSnap();
+    }, 90);
+    window.addEventListener('resize', resync);
+    window.addEventListener('load', resync);
+    const mobBtn = document.getElementById('btnToggleMobile');
+    if (mobBtn) mobBtn.addEventListener('click', resync);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootLiquidTabBars);
+  else bootLiquidTabBars();
+})();
 </script>
-<script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').catch(function() {});
-  });
-}
+
+<script id="vp5PolishScript">
+(function () {
+  'use strict';
+
+  function tagFeedCards() {
+    var cards = document.querySelectorAll('.feed-card');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.querySelector('.b-pink')) {
+        c.classList.add('vp-feed-cito');
+        c.classList.remove('vp-feed-elektif');
+      } else if (c.querySelector('.b-mint')) {
+        c.classList.add('vp-feed-elektif');
+        c.classList.remove('vp-feed-cito');
+      }
+    }
+  }
+
+  function updateScrollCue(scroller, wrap) {
+    if (!scroller || !wrap) return;
+    var maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    var canRight = maxScroll > 8 && (scroller.scrollLeft < maxScroll - 6);
+    wrap.classList.toggle('vp-can-scroll-r', canRight);
+  }
+
+  function enhanceDoseScrollers() {
+    var scrollers = document.querySelectorAll('.dm-dose-scroll');
+    for (var i = 0; i < scrollers.length; i++) {
+      var sc = scrollers[i];
+      var wrap = sc.parentElement;
+      if (!wrap || !wrap.classList.contains('vp-scroll-wrap')) {
+        wrap = document.createElement('div');
+        wrap.className = 'vp-scroll-wrap';
+        sc.parentNode.insertBefore(wrap, sc);
+        wrap.appendChild(sc);
+        var cue = document.createElement('span');
+        cue.className = 'vp-scroll-cue';
+        cue.setAttribute('aria-hidden', 'true');
+        cue.textContent = 'Geser \u203A';
+        wrap.appendChild(cue);
+        (function (sEl, wEl) {
+          sEl.addEventListener('scroll', function () {
+            updateScrollCue(sEl, wEl);
+          }, { passive: true });
+        })(sc, wrap);
+      }
+      updateScrollCue(sc, wrap);
+    }
+  }
+
+  var pendingTimer = null;
+  function scheduleRefresh() {
+    if (pendingTimer) return;
+    pendingTimer = setTimeout(function () {
+      pendingTimer = null;
+      tagFeedCards();
+      enhanceDoseScrollers();
+    }, 80);
+  }
+
+  function initVP5() {
+    tagFeedCards();
+    enhanceDoseScrollers();
+
+    var pasienPane = document.getElementById('pane-pasien');
+    var dosisPane = document.getElementById('pane-dosis');
+    if (typeof MutationObserver !== 'undefined') {
+      var obs = new MutationObserver(scheduleRefresh);
+      if (pasienPane) obs.observe(pasienPane, { childList: true, subtree: true });
+      if (dosisPane) obs.observe(dosisPane, { childList: true, subtree: true });
+    }
+
+    window.addEventListener('resize', scheduleRefresh, { passive: true });
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.tab-btn, .dm-cat-btn, .dm-sub-btn, .chip')) {
+        setTimeout(scheduleRefresh, 120);
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVP5);
+  } else {
+    initVP5();
+  }
+})();
 </script>
+
+
+
+
+
+
+<script id="pabIntroLoginScript">
+(function () {
+  'use strict';
+
+  var AUTH_SESSION_KEY = 'pab_rsud_auth_v1';
+  var VALID_ID = 'FsB';
+  var VALID_PW = 'PAB2027';
+
+  var animRaf = null;
+  var introTimers = [];
+  var featTimer = null;
+  var featIdx = 0;
+
+  function stopFeatRotator() {
+    if (featTimer) { clearInterval(featTimer); featTimer = null; }
+  }
+
+  function startFeatRotator(overlay) {
+    stopFeatRotator();
+    var pills = overlay.querySelectorAll('.pab-feat-pill');
+    var dots = overlay.querySelectorAll('.pab-feat-dots i');
+    if (!pills.length) return;
+    featIdx = 0;
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.remove('pab-fp-active', 'pab-fp-out');
+      if (dots[i]) dots[i].classList.remove('pab-fd-on');
+    }
+    pills[0].classList.add('pab-fp-active');
+    if (dots[0]) dots[0].classList.add('pab-fd-on');
+
+    featTimer = setInterval(function () {
+      var prev = featIdx;
+      featIdx = (featIdx + 1) % pills.length;
+      pills[prev].classList.remove('pab-fp-active');
+      pills[prev].classList.add('pab-fp-out');
+      if (dots[prev]) dots[prev].classList.remove('pab-fd-on');
+
+      pills[featIdx].classList.remove('pab-fp-out');
+      pills[featIdx].classList.add('pab-fp-active');
+      if (dots[featIdx]) dots[featIdx].classList.add('pab-fd-on');
+
+      (function (pEl) {
+        setTimeout(function () { pEl.classList.remove('pab-fp-out'); }, 460);
+      })(pills[prev]);
+    }, 2200);
+  }
+
+  function clearIntroTimers() {
+    while (introTimers.length) clearTimeout(introTimers.pop());
+    if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
+    stopFeatRotator();
+  }
+
+  function getLogoSrc() {
+    var img = document.querySelector('.topbar img, header img, img[src^="data:image/png"]');
+    return img ? img.src : '';
+  }
+
+  function buildOverlay() {
+    if (document.getElementById('pabAuthOverlay')) return document.getElementById('pabAuthOverlay');
+    var logoSrc = getLogoSrc();
+    var logoImgHtml = logoSrc ? '<img src="' + logoSrc + '" alt="RSUD Sungai Lilin">' : '<span style="font-size:20px;font-weight:900;color:#4C1D95;">RS</span>';
+
+    var wrap = document.createElement('div');
+    wrap.id = 'pabAuthOverlay';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-label', 'Login Pelayanan Anestesi dan Bedah RSUD Sungai Lilin');
+
+    wrap.innerHTML = ''
+      + '<div class="pab-auth-stage">'
+      +   '<!-- 1. SPLASH SCREEN -->'
+      +   '<div class="pab-splash" id="pabSplash">'
+      +     '<div class="pab-splash-pin"><div class="pab-splash-pin-inner">' + logoImgHtml + '</div></div>'
+      +     '<div class="pab-splash-sub">Pelayanan Anestesi dan Bedah<small>RSUD Sungai Lilin</small></div>'
+      +   '</div>'
+
+      +   '<!-- 2. ANIMATED VECTOR MAP + DRIVING AMBULANCE -->'
+      +   '<div class="pab-map-layer" id="pabMapLayer">'
+      +     '<svg class="pab-map-svg" viewBox="0 0 420 840" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+      +       '<defs>'
+      +         '<linearGradient id="pabRouteGrad" x1="0%" y1="100%" x2="100%" y2="0%">'
+      +           '<stop offset="0%" stop-color="#C4B5FD"/>'
+      +           '<stop offset="45%" stop-color="#F472B6"/>'
+      +           '<stop offset="100%" stop-color="#60A5FA"/>'
+      +         '</linearGradient>'
+      +         '<filter id="pabAmbShadow" x="-40%" y="-40%" width="180%" height="180%">'
+      +           '<feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1E1B4B" flood-opacity="0.24"/>'
+      +         '</filter>'
+      +       '</defs>'
+      +       '<rect width="420" height="840" fill="#EAEDF3"/>'
+      +       '<g fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1">'
+      +         '<rect x="14" y="20" width="96" height="92" rx="10"/>'
+      +         '<rect x="132" y="20" width="60" height="92" rx="10"/>'
+      +         '<rect x="234" y="20" width="76" height="92" rx="10"/>'
+      +         '<rect x="330" y="20" width="76" height="92" rx="10"/>'
+      +         '<rect x="14" y="136" width="96" height="58" rx="10"/>'
+      +         '<rect x="132" y="136" width="60" height="58" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>'
+      +         '<rect x="234" y="136" width="76" height="58" rx="10"/>'
+      +         '<rect x="330" y="136" width="76" height="58" rx="10"/>'
+      +         '<rect x="14" y="266" width="96" height="114" rx="10"/>'
+      +         '<rect x="132" y="266" width="60" height="114" rx="10"/>'
+      +         '<rect x="234" y="220" width="166" height="110" rx="14" fill="#F5F3FF" stroke="#A78BFA" stroke-width="2"/>'
+      +         '<rect x="242" y="228" width="150" height="94" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1"/>'
+      +         '<rect x="14" y="404" width="96" height="108" rx="10"/>'
+      +         '<rect x="132" y="404" width="60" height="108" rx="10"/>'
+      +         '<rect x="234" y="404" width="76" height="108" rx="10"/>'
+      +         '<rect x="330" y="404" width="76" height="108" rx="10"/>'
+      +         '<rect x="14" y="536" width="96" height="122" rx="10" fill="#FFF1F2" stroke="#FECDD3"/>'
+      +         '<rect x="132" y="536" width="60" height="122" rx="10"/>'
+      +         '<rect x="234" y="536" width="76" height="122" rx="10"/>'
+      +         '<rect x="330" y="536" width="76" height="122" rx="10"/>'
+      +         '<rect x="14" y="682" width="96" height="136" rx="10"/>'
+      +         '<rect x="132" y="682" width="60" height="136" rx="10"/>'
+      +         '<rect x="234" y="682" width="76" height="136" rx="10"/>'
+      +         '<rect x="330" y="682" width="76" height="136" rx="10"/>'
+      +       '</g>'
+      +       '<g stroke="#FFFFFF" stroke-linecap="round">'
+      +         '<line x1="213" y1="0" x2="213" y2="840" stroke-width="26"/>'
+      +         '<line x1="0" y1="124" x2="420" y2="124" stroke-width="14"/>'
+      +         '<line x1="0" y1="206" x2="420" y2="206" stroke-width="14"/>'
+      +         '<line x1="0" y1="392" x2="420" y2="392" stroke-width="14"/>'
+      +         '<line x1="0" y1="524" x2="420" y2="524" stroke-width="16"/>'
+      +         '<line x1="0" y1="670" x2="420" y2="670" stroke-width="14"/>'
+      +         '<line x1="121" y1="0" x2="121" y2="840" stroke-width="14"/>'
+      +         '<line x1="320" y1="0" x2="320" y2="840" stroke-width="14"/>'
+      +       '</g>'
+      +       '<g font-family="sans-serif">'
+      +         '<text x="24" y="209" fill="#94A3B8" font-size="8.5" font-weight="700" letter-spacing="0.06em">JL. LINTAS TIMUR</text>'
+      +         '<text x="24" y="527" fill="#94A3B8" font-size="8.5" font-weight="700" letter-spacing="0.06em">IGD &amp; TRIASE</text>'
+      +         '<!-- Landmark: IBS RSUD Sungai Lilin -->'
+      +         '<circle cx="264" cy="256" r="13" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>'
+      +         '<rect x="258" y="253.8" width="12" height="4.4" rx="1.2" fill="#F43F5E"/>'
+      +         '<rect x="261.8" y="250" width="4.4" height="12" rx="1.2" fill="#F43F5E"/>'
+      +         '<text x="283" y="254" fill="#1E1B4B" font-size="11.5" font-weight="900">IBS RSUD</text>'
+      +         '<text x="283" y="269" fill="#6D28D9" font-size="11" font-weight="800">Sungai Lilin</text>'
+      +         '<rect x="252" y="282" width="128" height="24" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>'
+      +         '<text x="316" y="297.5" text-anchor="middle" fill="#4C1D95" font-size="9" font-weight="800" letter-spacing="0.04em">OK 1–3 · ANESTESI</text>'
+      +         '<!-- Drop-off connector line from building to ambulance stop -->'
+      +         '<line x1="226" y1="276" x2="234" y2="276" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>'
+      +       '</g>'
+      +       '<path id="pabIntroPath" d="M 35 670 L 185 670 Q 213 670 213 642 L 213 276" fill="none" stroke="url(#pabRouteGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>'
+      +       '<path id="pabExitPath" d="M 213 276 L 213 -70" fill="none" stroke="none"/>'
+      +       '<circle id="pabDestRing" cx="213" cy="276" r="20" fill="rgba(167,139,250,0.28)" stroke="#A78BFA" stroke-width="1.5" opacity="0"/>'
+      +       '<g id="pabAmbulance" filter="url(#pabAmbShadow)" transform="translate(35,670) rotate(0)">'
+      +         '<rect x="-22" y="-12" width="44" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>'
+      +         '<rect x="-18" y="-10" width="24" height="20" rx="4" fill="#F8FAFC"/>'
+      +         '<path d="M 7 -9 L 15 -7.5 Q 17 0 15 7.5 L 7 9 Z" fill="#1E293B"/>'
+      +         '<path d="M 9 -7 L 13 -6 Q 14.2 0 13 6 L 9 7 Z" fill="#38BDF8" opacity="0.35"/>'
+      +         '<rect x="-10" y="-2.2" width="10" height="4.4" rx="1" fill="#F43F5E"/>'
+      +         '<rect x="-7.2" y="-5" width="4.4" height="10" rx="1" fill="#F43F5E"/>'
+      +         '<rect x="2.5" y="-8.5" width="3.2" height="7" rx="1.4" fill="#38BDF8"/>'
+      +         '<rect x="2.5" y="1.5" width="3.2" height="7" rx="1.4" fill="#FB7185"/>'
+      +         '<rect x="20" y="-8.5" width="2.4" height="4" rx="1" fill="#FDE68A"/>'
+      +         '<rect x="20" y="4.5" width="2.4" height="4" rx="1" fill="#FDE68A"/>'
+      +       '</g>'
+      +     '</svg>'
+
+      +     '<!-- Brand Lockup Over Map -->'
+      +     '<div class="pab-map-brand" id="pabMapBrand">'
+      +       '<div class="pab-brand-logo-wrap">' + logoImgHtml + '</div>'
+      +       '<div class="pab-brand-txt">'
+      +         '<span class="pab-brand-title">Pelayanan Anestesi dan Bedah</span>'
+      +         '<span class="pab-brand-sub">RSUD Sungai Lilin</span>'
+      +       '</div>'
+      +     '</div>'
+      +   '</div>'
+
+      +   '<!-- 3. WELCOME SHEET (OPSI 1: MINIMALIS TERPUSAT) -->'
+      +   '<div class="pab-welcome-sheet" id="pabWelcomeSheet">'
+      +     '<div class="pab-welcome-inner">'
+      +       '<div class="pab-wel-top">'
+      +         '<button type="button" class="pab-replay-btn" id="pabReplayIntroBtn">↻ Putar Intro</button>'
+      +       '</div>'
+
+      +       '<div class="pab-wel-center">'
+      +         '<div class="pab-wel-logo-halo">' + logoImgHtml + '</div>'
+      +         '<div class="pab-wel-l1">Selamat Datang di System</div>'
+      +         '<h1 class="pab-wel-l2">Pelayanan Anestesi dan Bedah</h1>'
+      +         '<div class="pab-wel-l3">RSUD Sungai Lilin</div>'
+      +         '<div class="pab-wel-divider"></div>'
+      +         '<p class="pab-wel-quote-main">&ldquo;Pelayanan yang baik diciptakan oleh sistem yang baik.&rdquo;</p>'
+      +         '<p class="pab-wel-quote-sub">Mari membiasakan yang standar menjadi kebiasaan, bukan yang biasa menjadi standar.</p>'
+      +       '</div>'
+
+      +       '<div class="pab-wel-bottom">'
+      +         '<button type="button" class="pab-auth-btn-primary" id="pabGoLoginBtn">Masuk Aplikasi</button>'
+      +       '</div>'
+      +     '</div>'
+      +   '</div>'
+
+      +   '<!-- 4. LOGIN BOTTOM-SHEET OVER MAP -->'
+      +   '<div class="pab-login-sheet-wrap">'
+      +     '<form class="pab-login-sheet" id="pabLoginForm" autocomplete="off" novalidate>'
+      +       '<div class="pab-sheet-handle"></div>'
+      +       '<div class="pab-login-eyebrow-row">'
+      +         '<span class="pab-login-eyebrow">PELAYANAN ANESTESI DAN BEDAH · RSUD SUNGAI LILIN</span>'
+      +         '<button type="button" class="pab-back-mini" id="pabBackWelcomeBtn">‹ Kembali</button>'
+      +       '</div>'
+      +       '<h2 class="pab-login-title">Siap bertugas?</h2>'
+      +       '<p class="pab-login-sub" style="margin-bottom:10px;">Masuk dengan ID dan kata sandi resmi untuk membuka aplikasi.</p>'
+      +       '<div class="pab-feat-rotator" id="pabFeatRotator">'
+      +         '<div class="pab-feat-pill-stage">'
+      +           '<span class="pab-feat-pill pab-fp-active">📋 Membuat Laporan PAB</span>'
+      +           '<span class="pab-feat-pill">⚡ Input AI Cepat</span>'
+      +           '<span class="pab-feat-pill">📈 Analisa Beban Kerja</span>'
+      +           '<span class="pab-feat-pill">📊 Mutu</span>'
+      +           '<span class="pab-feat-pill">💉 Hitung Dosis</span>'
+      +         '</div>'
+      +         '<div class="pab-feat-dots"><i class="pab-fd-on"></i><i></i><i></i><i></i><i></i></div>'
+      +       '</div>'
+
+      +       '<div class="pab-field">'
+      +         '<label for="pabLoginId">ID Pengguna</label>'
+      +         '<div class="pab-input-wrap">'
+      +           '<input id="pabLoginId" type="text" placeholder="Masukkan ID" autocomplete="username" spellcheck="false" required>'
+      +         '</div>'
+      +       '</div>'
+
+      +       '<div class="pab-field">'
+      +         '<label for="pabLoginPw">Kata Sandi</label>'
+      +         '<div class="pab-input-wrap">'
+      +           '<input id="pabLoginPw" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>'
+      +           '<button type="button" class="pab-eye-btn" id="pabTogglePwBtn" aria-label="Tampilkan kata sandi">'
+      +             '<svg id="pabEyeSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+      +               '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+      +             '</svg>'
+      +           '</button>'
+      +         '</div>'
+      +       '</div>'
+
+      +       '<div class="pab-login-err" id="pabLoginErr" role="alert">⚠️ <span id="pabLoginErrTxt">ID atau Kata Sandi tidak sesuai.</span></div>'
+
+      +       '<button type="submit" class="pab-auth-btn-primary" id="pabLoginBtn">Masuk</button>'
+      +       '<div class="pab-login-footer">Akses Khusus Tim Pelayanan Anestesi dan Bedah RSUD Sungai Lilin</div>'
+      +     '</form>'
+      +   '</div>'
+      + '</div>';
+
+    document.body.appendChild(wrap);
+    return wrap;
+  }
+
+  function animateAlongPath(pathEl, ambEl, durationMs, drawRoute, onDone) {
+    var totalLen = pathEl.getTotalLength();
+    if (drawRoute) {
+      pathEl.style.strokeDasharray = totalLen;
+      pathEl.style.strokeDashoffset = totalLen;
+    }
+    var startTs = null;
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function step(ts) {
+      if (!startTs) startTs = ts;
+      var raw = Math.min(1, (ts - startTs) / durationMs);
+      var eased = drawRoute ? easeInOutCubic(raw) : (raw * raw * raw);
+      var dist = eased * totalLen;
+      var pt = pathEl.getPointAtLength(dist);
+      var ptAhead = pathEl.getPointAtLength(Math.min(totalLen, dist + 2));
+      var angle = Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * (180 / Math.PI);
+      if (raw >= 0.99 && drawRoute) angle = -90;
+      if (!drawRoute) angle = -90;
+
+      ambEl.setAttribute('transform', 'translate(' + pt.x.toFixed(2) + ',' + pt.y.toFixed(2) + ') rotate(' + angle.toFixed(1) + ')');
+      if (drawRoute) {
+        pathEl.style.strokeDashoffset = (totalLen * (1 - eased)).toFixed(2);
+      }
+
+      if (raw < 1) {
+        animRaf = requestAnimationFrame(step);
+      } else {
+        animRaf = null;
+        if (onDone) onDone();
+      }
+    }
+
+    animRaf = requestAnimationFrame(step);
+  }
+
+  function runIntroSequence(overlay) {
+    clearIntroTimers();
+    var splash = overlay.querySelector('#pabSplash');
+    var brand = overlay.querySelector('#pabMapBrand');
+    var welcome = overlay.querySelector('#pabWelcomeSheet');
+    var loginForm = overlay.querySelector('#pabLoginForm');
+    var introPath = overlay.querySelector('#pabIntroPath');
+    var amb = overlay.querySelector('#pabAmbulance');
+    var destRing = overlay.querySelector('#pabDestRing');
+    var errBox = overlay.querySelector('#pabLoginErr');
+    var btn = overlay.querySelector('#pabLoginBtn');
+
+    overlay.classList.remove('pab-auth-hidden', 'pab-auth-exit');
+    document.body.classList.add('pab-auth-locked');
+    splash.classList.remove('pab-out');
+    brand.classList.remove('pab-show', 'pab-top-mode', 'pab-hide');
+    welcome.classList.remove('pab-active');
+    loginForm.classList.remove('pab-active');
+    errBox.classList.remove('pab-show');
+    btn.disabled = false;
+    btn.textContent = 'Masuk';
+    destRing.setAttribute('opacity', '0');
+
+    amb.setAttribute('transform', 'translate(35,670) rotate(0)');
+    var totalLen = introPath.getTotalLength();
+    introPath.style.strokeDasharray = totalLen;
+    introPath.style.strokeDashoffset = totalLen;
+
+    introTimers.push(setTimeout(function () {
+      splash.classList.add('pab-out');
+
+      introTimers.push(setTimeout(function () {
+        animateAlongPath(introPath, amb, 1850, true, function () {
+          destRing.setAttribute('opacity', '1');
+          brand.classList.add('pab-show');
+
+          introTimers.push(setTimeout(function () {
+            brand.classList.add('pab-hide');
+            welcome.classList.add('pab-active');
+          }, 1100));
+        });
+      }, 220));
+    }, 1350));
+  }
+
+  function openLoginSheet(overlay) {
+    var welcome = overlay.querySelector('#pabWelcomeSheet');
+    var loginForm = overlay.querySelector('#pabLoginForm');
+    var brand = overlay.querySelector('#pabMapBrand');
+    var idInput = overlay.querySelector('#pabLoginId');
+
+    welcome.classList.remove('pab-active');
+    brand.classList.remove('pab-hide');
+    brand.classList.add('pab-top-mode');
+
+    setTimeout(function () {
+      loginForm.classList.add('pab-active');
+      startFeatRotator(overlay);
+      setTimeout(function () {
+        try { idInput.focus(); } catch (e) {}
+      }, 360);
+    }, 140);
+  }
+
+  function backToWelcome(overlay) {
+    var welcome = overlay.querySelector('#pabWelcomeSheet');
+    var loginForm = overlay.querySelector('#pabLoginForm');
+    var brand = overlay.querySelector('#pabMapBrand');
+
+    loginForm.classList.remove('pab-active');
+    stopFeatRotator();
+    brand.classList.remove('pab-top-mode');
+    brand.classList.add('pab-hide');
+    setTimeout(function () {
+      welcome.classList.add('pab-active');
+    }, 180);
+  }
+
+  function runLoginSuccessExit(overlay, userId) {
+    var loginForm = overlay.querySelector('#pabLoginForm');
+    var brand = overlay.querySelector('#pabMapBrand');
+    var exitPath = overlay.querySelector('#pabExitPath');
+    var amb = overlay.querySelector('#pabAmbulance');
+    var btn = overlay.querySelector('#pabLoginBtn');
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="pab-dots"><span></span><span></span><span></span></span>';
+
+    introTimers.push(setTimeout(function () {
+      loginForm.classList.remove('pab-active');
+      stopFeatRotator();
+      brand.classList.add('pab-hide');
+
+      introTimers.push(setTimeout(function () {
+        animateAlongPath(exitPath, amb, 680, false, function () {
+          try { sessionStorage.setItem(AUTH_SESSION_KEY, userId); } catch (e) {}
+          overlay.classList.add('pab-auth-exit');
+          document.body.classList.remove('pab-auth-locked');
+
+          introTimers.push(setTimeout(function () {
+            overlay.classList.add('pab-auth-hidden');
+            window.dispatchEvent(new Event('resize'));
+            if (window.AppCore && typeof window.AppCore.toast === 'function') {
+              window.AppCore.toast('Selamat bertugas, ' + userId + '!');
+            }
+          }, 460));
+        });
+      }, 280));
+    }, 850));
+  }
+
+  function injectLockButton(overlay) {
+    if (document.getElementById('btnPabLock')) return;
+    var actions = document.querySelector('.topbar-actions');
+    if (!actions) return;
+    var btn = document.createElement('button');
+    btn.id = 'btnPabLock';
+    btn.type = 'button';
+    btn.title = 'Kunci / Keluar Akun';
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Kunci</span>';
+    btn.addEventListener('click', function () {
+      try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+      var idEl = overlay.querySelector('#pabLoginId');
+      var pwEl = overlay.querySelector('#pabLoginPw');
+      if (idEl) idEl.value = '';
+      if (pwEl) pwEl.value = '';
+      runIntroSequence(overlay);
+    });
+    actions.appendChild(btn);
+  }
+
+  function initAuthGate() {
+    var overlay = buildOverlay();
+    injectLockButton(overlay);
+
+    var goLoginBtn = overlay.querySelector('#pabGoLoginBtn');
+    var backBtn = overlay.querySelector('#pabBackWelcomeBtn');
+    var replayBtn = overlay.querySelector('#pabReplayIntroBtn');
+    var form = overlay.querySelector('#pabLoginForm');
+    var idInput = overlay.querySelector('#pabLoginId');
+    var pwInput = overlay.querySelector('#pabLoginPw');
+    var togglePwBtn = overlay.querySelector('#pabTogglePwBtn');
+    var eyeSvg = overlay.querySelector('#pabEyeSvg');
+    var errBox = overlay.querySelector('#pabLoginErr');
+    var errTxt = overlay.querySelector('#pabLoginErrTxt');
+
+    goLoginBtn.addEventListener('click', function () {
+      openLoginSheet(overlay);
+    });
+
+    backBtn.addEventListener('click', function () {
+      backToWelcome(overlay);
+    });
+
+    replayBtn.addEventListener('click', function () {
+      runIntroSequence(overlay);
+    });
+
+    togglePwBtn.addEventListener('click', function () {
+      var isPw = pwInput.type === 'password';
+      pwInput.type = isPw ? 'text' : 'password';
+      eyeSvg.innerHTML = isPw
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    });
+
+    function clearErr() {
+      errBox.classList.remove('pab-show');
+    }
+    var rotatorEl = overlay.querySelector('#pabFeatRotator');
+    function setTypingGlow(on) {
+      if (rotatorEl) rotatorEl.classList.toggle('pab-typing', !!on);
+    }
+    idInput.addEventListener('focus', function () { setTypingGlow(true); });
+    pwInput.addEventListener('focus', function () { setTypingGlow(true); });
+    idInput.addEventListener('blur', function () { setTypingGlow(false); });
+    pwInput.addEventListener('blur', function () { setTypingGlow(false); });
+    idInput.addEventListener('input', clearErr);
+    pwInput.addEventListener('input', clearErr);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var uid = (idInput.value || '').trim();
+      var upw = (pwInput.value || '').trim();
+
+      if (!uid || !upw) {
+        errTxt.textContent = 'Mohon isi ID Pengguna dan Kata Sandi.';
+        errBox.classList.remove('pab-show');
+        void errBox.offsetWidth;
+        errBox.classList.add('pab-show');
+        return;
+      }
+
+      if (uid === VALID_ID && upw === VALID_PW) {
+        errBox.classList.remove('pab-show');
+        runLoginSuccessExit(overlay, uid);
+      } else {
+        errTxt.textContent = 'ID atau Kata Sandi salah. Periksa huruf besar/kecil.';
+        errBox.classList.remove('pab-show');
+        void errBox.offsetWidth;
+        errBox.classList.add('pab-show');
+        pwInput.focus();
+      }
+    });
+
+    var authed = null;
+    try { authed = sessionStorage.getItem(AUTH_SESSION_KEY); } catch (e) {}
+
+    if (authed === VALID_ID) {
+      overlay.classList.add('pab-auth-hidden');
+      document.body.classList.remove('pab-auth-locked');
+    } else {
+      runIntroSequence(overlay);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAuthGate);
+  } else {
+    initAuthGate();
+  }
+})();
+</script>
+
+
+
+
+<script id="lqLiquidSwipeScript">
+(function () {
+  'use strict';
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var TAB_ORDER = ['beranda', 'pasien', 'input', 'dosis', 'mutu'];
+  var TAB_LABELS = {
+    beranda: 'Beranda',
+    pasien: 'Data Pasien',
+    input: 'Input Laporan',
+    dosis: 'Dosis Obat',
+    mutu: 'Mutu IBS'
+  };
+  var DROP_COLORS = ['#C4B5FD', '#F9A8D4', '#FDE68A', '#93C5FD', '#6EE7B7'];
+
+  var SEGMENTS = 28;
+  var MAX_DROPS = 18;
+  var clipSvg, clipPathEl, rimSvg, rimGlowEl, rimPathEl, dropGroupEl, overlayEl, handleEl, badgeEl;
+  var drops = []; // { el, x, y, vx, vy, r, life, maxLife }
+
+  var st = {
+    active: false,
+    dragging: false,
+    settling: false,
+    commitOnSettle: false,
+    dir: 1,
+    fromTab: 'input',
+    toTab: 'dosis',
+    targetPane: null,
+    topOffset: 0,
+    internalSwitch: false,
+
+    targetTarik: 0,
+    targetY: 320,
+
+    tarik: 0,
+    tarikVel: 0,
+    bulge: 0,
+    bulgeVel: 0,
+    waveY: 320,
+    waveYVel: 0,
+    tilt: 0,
+    tiltVel: 0,
+    rippleEnergy: 0,
+    phase: 0,
+    lastHandleX: 0,
+    lastHandleY: 320,
+    dropCooldown: 0,
+
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    lastTime: 0,
+    vx: 0,
+    vy: 0,
+
+    rafId: null,
+    lastFrameTs: 0
+  };
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(NS, tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  function ensureDom() {
+    if (overlayEl) return;
+
+    clipSvg = svgEl('svg', {
+      id: 'lqSwipeClipSvg',
+      width: '0',
+      height: '0',
+      'aria-hidden': 'true'
+    });
+    clipSvg.style.cssText = 'position:fixed;width:0;height:0;pointer-events:none;z-index:-1;';
+    var defs = svgEl('defs', {});
+    var cp = svgEl('clipPath', { id: 'lqSwipeClipPath', clipPathUnits: 'userSpaceOnUse' });
+    clipPathEl = svgEl('path', { id: 'lqSwipeClipShape', d: '' });
+    cp.appendChild(clipPathEl);
+    defs.appendChild(cp);
+    clipSvg.appendChild(defs);
+    document.body.appendChild(clipSvg);
+
+    overlayEl = document.createElement('div');
+    overlayEl.id = 'lqSwipeOverlay';
+    overlayEl.setAttribute('aria-hidden', 'true');
+
+    rimSvg = svgEl('svg', { id: 'lqSwipeRimSvg' });
+    var rDefs = svgEl('defs', {});
+    var lg = svgEl('linearGradient', { id: 'lqSwipeWaveGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+    var stops = [['0%','#C4B5FD'],['24%','#F9A8D4'],['50%','#FDE68A'],['76%','#93C5FD'],['100%','#6EE7B7']];
+    for (var i = 0; i < stops.length; i++) {
+      lg.appendChild(svgEl('stop', { offset: stops[i][0], 'stop-color': stops[i][1] }));
+    }
+    rDefs.appendChild(lg);
+    rimSvg.appendChild(rDefs);
+
+    rimGlowEl = svgEl('path', {
+      fill: 'none',
+      stroke: 'url(#lqSwipeWaveGrad)',
+      'stroke-width': '14',
+      'stroke-opacity': '0.28',
+      'stroke-linecap': 'round',
+      d: ''
+    });
+    rimPathEl = svgEl('path', {
+      fill: 'none',
+      stroke: 'url(#lqSwipeWaveGrad)',
+      'stroke-width': '4.5',
+      'stroke-linecap': 'round',
+      d: ''
+    });
+    dropGroupEl = svgEl('g', { id: 'lqSwipeDrops' });
+
+    rimSvg.appendChild(rimGlowEl);
+    rimSvg.appendChild(rimPathEl);
+    rimSvg.appendChild(dropGroupEl);
+    overlayEl.appendChild(rimSvg);
+
+    handleEl = document.createElement('div');
+    handleEl.id = 'lqSwipeHandle';
+    overlayEl.appendChild(handleEl);
+
+    badgeEl = document.createElement('div');
+    badgeEl.id = 'lqSwipeBadge';
+    overlayEl.appendChild(badgeEl);
+
+    document.body.appendChild(overlayEl);
+  }
+
+  function spawnDroplet(originX, originY, dirSign, speedFactor, burst) {
+    if (!dropGroupEl || drops.length >= MAX_DROPS) return;
+    var color = DROP_COLORS[Math.floor(Math.random() * DROP_COLORS.length)];
+    var r = burst ? (3.0 + Math.random() * 4.2) : (2.2 + Math.random() * 3.2);
+    var spreadY = (Math.random() - 0.5) * (burst ? 110 : 72);
+    var forward = (burst ? 110 : 65) + Math.random() * (95 + speedFactor * 120);
+    var vx = dirSign * forward;
+    var vy = (burst ? -85 : -55) - Math.random() * 75 + (Math.random() - 0.5) * 35;
+
+    var c = svgEl('circle', {
+      cx: originX.toFixed(1),
+      cy: (originY + spreadY).toFixed(1),
+      r: r.toFixed(1),
+      fill: color,
+      'fill-opacity': '0.88',
+      stroke: '#FFFFFF',
+      'stroke-opacity': '0.75',
+      'stroke-width': '0.9'
+    });
+    dropGroupEl.appendChild(c);
+
+    drops.push({
+      el: c,
+      x: originX,
+      y: originY + spreadY,
+      vx: vx,
+      vy: vy,
+      r: r,
+      life: 0,
+      maxLife: burst ? (0.48 + Math.random() * 0.28) : (0.36 + Math.random() * 0.24)
+    });
+  }
+
+  function spawnBurst(originX, originY, dirSign, count) {
+    for (var i = 0; i < count; i++) {
+      spawnDroplet(originX, originY, dirSign, 0.9, true);
+    }
+  }
+
+  function updateDroplets(dt) {
+    for (var i = drops.length - 1; i >= 0; i--) {
+      var d = drops[i];
+      d.life += dt;
+      if (d.life >= d.maxLife) {
+        if (d.el.parentNode) d.el.parentNode.removeChild(d.el);
+        drops.splice(i, 1);
+        continue;
+      }
+      var p = d.life / d.maxLife;
+      d.vy += 420 * dt; // light gravity arc
+      d.vx *= Math.pow(0.28, dt); // gentle air drag
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+
+      var rad = d.r * (1 - p * 0.62);
+      var op = (1 - p * p) * 0.88;
+      d.el.setAttribute('cx', d.x.toFixed(1));
+      d.el.setAttribute('cy', d.y.toFixed(1));
+      d.el.setAttribute('r', Math.max(0.6, rad).toFixed(2));
+      d.el.setAttribute('fill-opacity', op.toFixed(2));
+      d.el.setAttribute('stroke-opacity', (op * 0.8).toFixed(2));
+    }
+  }
+
+  function clearDroplets() {
+    while (drops.length) {
+      var d = drops.pop();
+      if (d.el && d.el.parentNode) d.el.parentNode.removeChild(d.el);
+    }
+  }
+
+  function getActiveTab() {
+    var active = document.querySelector('.tab-pane.active');
+    if (active && active.id && active.id.indexOf('pane-') === 0) {
+      return active.id.slice(5);
+    }
+    return 'input';
+  }
+
+  function getTopbarBottom() {
+    var tb = document.querySelector('.topbar');
+    if (!tb) return 0;
+    return Math.max(0, Math.round(tb.getBoundingClientRect().bottom));
+  }
+
+  function stepSpring(val, vel, target, stiffness, damping, dt) {
+    var acc = (target - val) * stiffness - vel * damping;
+    var nextVel = vel + acc * dt;
+    var nextVal = val + nextVel * dt;
+    return [nextVal, nextVel];
+  }
+
+  function buildLiquidPath(w, h) {
+    var topOff = st.topOffset;
+    var t = Math.max(-0.04, Math.min(1.06, st.tarik));
+    var baseX = st.dir === 1 ? (w - w * t) : (w * t);
+    var localY = Math.max(50, Math.min(h - 70, st.waveY - topOff));
+    var spread = Math.max(95, Math.min(240, h * 0.25 + Math.abs(st.bulge) * 0.7));
+
+    var pts = [];
+    var peakX = baseX;
+    var peakDist = 1e9;
+
+    for (var i = 0; i <= SEGMENTS; i++) {
+      var u = i / SEGMENTS;
+      var y = u * h;
+      var dy = y - localY;
+      var skew = st.tilt * (dy / spread) * 0.26;
+      var gArg = (dy / spread) + skew;
+      var gauss = Math.exp(-gArg * gArg * 1.65);
+
+      var env = Math.exp(-Math.abs(dy) / (h * 0.42));
+      var ripple = (
+        Math.sin(u * 13.5 - st.phase) * 0.62 +
+        Math.sin(u * 23.0 + st.phase * 1.38) * 0.38
+      ) * st.rippleEnergy * env * 18.0;
+
+      var edgePin = Math.sin(u * Math.PI);
+      var disp = (st.bulge * gauss + ripple * edgePin) * (st.dir === 1 ? -1 : 1);
+      var x = baseX + disp;
+
+      pts.push({ x: x, y: y });
+      if (Math.abs(dy) < peakDist) {
+        peakDist = Math.abs(dy);
+        peakX = x;
+      }
+    }
+
+    var rimD = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+    for (var j = 1; j < pts.length - 1; j++) {
+      var mx = ((pts[j].x + pts[j + 1].x) * 0.5).toFixed(1);
+      var my = ((pts[j].y + pts[j + 1].y) * 0.5).toFixed(1);
+      rimD += ' Q ' + pts[j].x.toFixed(1) + ' ' + pts[j].y.toFixed(1) + ' ' + mx + ' ' + my;
+    }
+    var last = pts[pts.length - 1];
+    rimD += ' L ' + last.x.toFixed(1) + ' ' + last.y.toFixed(1);
+
+    var clipD = st.dir === 1
+      ? rimD + ' L ' + (w + 16).toFixed(1) + ' ' + h.toFixed(1) + ' L ' + (w + 16).toFixed(1) + ' 0 Z'
+      : rimD + ' L -16 ' + h.toFixed(1) + ' L -16 0 Z';
+
+    return { clipD: clipD, rimD: rimD, handleX: peakX, handleY: localY + topOff };
+  }
+
+  function renderFrame() {
+    var w = window.innerWidth;
+    var h = Math.max(200, window.innerHeight - st.topOffset);
+    var g = buildLiquidPath(w, h);
+
+    st.lastHandleX = g.handleX;
+    st.lastHandleY = g.handleY;
+
+    clipPathEl.setAttribute('d', g.clipD);
+    rimGlowEl.setAttribute('d', g.rimD);
+    rimGlowEl.setAttribute('transform', 'translate(0,' + st.topOffset + ')');
+    rimPathEl.setAttribute('d', g.rimD);
+    rimPathEl.setAttribute('transform', 'translate(0,' + st.topOffset + ')');
+
+    var t = Math.max(0, Math.min(1, st.tarik));
+    var fadeIn = Math.min(1, t * 7.0);
+    var fadeOut = t > 0.78 ? Math.max(0, 1 - (t - 0.78) / 0.18) : 1;
+    var op = (fadeIn * fadeOut).toFixed(3);
+
+    var hx = Math.max(24, Math.min(w - 24, g.handleX));
+    var hy = g.handleY;
+    var scaleH = (0.86 + Math.min(0.22, Math.abs(st.bulge) / 280)).toFixed(3);
+
+    handleEl.style.transform = 'translate3d(' + (hx - 22).toFixed(1) + 'px,' + (hy - 22).toFixed(1) + 'px,0) scale(' + scaleH + ')';
+    handleEl.style.opacity = op;
+    handleEl.textContent = st.dir === 1 ? '\u2039' : '\u203A';
+
+    var bx = st.dir === 1
+      ? Math.max(72, Math.min(w - 72, hx - 52))
+      : Math.max(72, Math.min(w - 72, hx + 52));
+    badgeEl.style.transform = 'translate3d(' + (bx - 46).toFixed(1) + 'px,' + (hy - 52).toFixed(1) + 'px,0)';
+    badgeEl.style.opacity = op;
+    badgeEl.textContent = TAB_LABELS[st.toTab] || st.toTab;
+  }
+
+  function physicsTick(ts) {
+    if (!st.active) {
+      st.rafId = null;
+      return;
+    }
+
+    if (!st.lastFrameTs) st.lastFrameTs = ts;
+    var dt = Math.min(0.032, Math.max(0.004, (ts - st.lastFrameTs) / 1000));
+    st.lastFrameTs = ts;
+
+    st.phase += dt * (6.2 + st.rippleEnergy * 8.5);
+
+    var edgeStiff = st.dragging ? 290 : (st.commitOnSettle ? 155 : 195);
+    var edgeDamp  = st.dragging ? 26  : (st.commitOnSettle ? 19  : 22);
+    var rT = stepSpring(st.tarik, st.tarikVel, st.targetTarik, edgeStiff, edgeDamp, dt);
+    st.tarik = rT[0];
+    st.tarikVel = rT[1];
+
+    var clampedT = Math.max(0, Math.min(1, st.tarik));
+    var baseBell = Math.sin(clampedT * Math.PI) * Math.min(88, window.innerWidth * 0.21);
+    var velPush = st.dragging ? Math.max(-42, Math.min(48, (st.dir === 1 ? -st.vx : st.vx) * 34)) : 0;
+    var targetBulge = baseBell + velPush;
+    var rB = stepSpring(st.bulge, st.bulgeVel, targetBulge, 150, 9.5, dt);
+    st.bulge = rB[0];
+    st.bulgeVel = rB[1];
+
+    var rY = stepSpring(st.waveY, st.waveYVel, st.targetY, 120, 12, dt);
+    st.waveY = rY[0];
+    st.waveYVel = rY[1];
+
+    var targetTilt = Math.max(-1.25, Math.min(1.25, st.vy * 0.9));
+    var rTilt = stepSpring(st.tilt, st.tiltVel, targetTilt, 110, 10, dt);
+    st.tilt = rTilt[0];
+    st.tiltVel = rTilt[1];
+
+    var speedNorm = Math.min(1.4, (Math.abs(st.vx) + Math.abs(st.vy) * 0.5) * 0.75 + Math.abs(st.tarikVel) * 0.28);
+    var targetRipple = st.dragging ? Math.max(0.28, speedNorm) : Math.max(0, speedNorm * 0.75);
+    st.rippleEnergy += (targetRipple - st.rippleEnergy) * Math.min(1, dt * 8.5);
+
+    st.vx *= Math.pow(0.08, dt);
+    st.vy *= Math.pow(0.08, dt);
+
+    renderFrame();
+
+    // Emit gentle water droplets along the moving wave crest (velocity-reactive!)
+    st.dropCooldown -= dt;
+    if (st.dragging && st.tarik > 0.03 && st.tarik < 0.92 && speedNorm > 0.34 && st.dropCooldown <= 0) {
+      spawnDroplet(st.lastHandleX, st.lastHandleY, st.dir === 1 ? -1 : 1, speedNorm, false);
+      st.dropCooldown = Math.max(0.045, 0.13 - speedNorm * 0.06);
+    }
+    updateDroplets(dt);
+
+    if (st.settling) {
+      var doneEdge = Math.abs(st.targetTarik - st.tarik) < 0.008 && Math.abs(st.tarikVel) < 0.08;
+      var doneBulge = Math.abs(st.bulge) < 2.2 && Math.abs(st.bulgeVel) < 18;
+      var doneDrops = drops.length === 0;
+      if (((doneEdge && doneBulge) || (st.commitOnSettle && st.tarik >= 1.005)) && doneDrops) {
+        cleanupSwipe(st.commitOnSettle);
+        return;
+      }
+      // Once edge finishes early while drops are still falling, commit tab switch right away
+      if (st.commitOnSettle && !st.internalSwitch && (st.tarik >= 0.99 || (doneEdge && doneBulge))) {
+        commitTabNow(st.toTab);
+      }
+    }
+
+    st.rafId = requestAnimationFrame(physicsTick);
+  }
+
+  function ensureLoop() {
+    if (!st.rafId) {
+      st.lastFrameTs = 0;
+      st.rafId = requestAnimationFrame(physicsTick);
+    }
+  }
+
+  function prepareIncomingPane(targetTab) {
+    var pane = document.getElementById('pane-' + targetTab);
+    if (!pane) return null;
+
+    if (targetTab === 'mutu' && window.MutuMod && typeof window.MutuMod.render === 'function') {
+      try { window.MutuMod.render(); } catch (e) {}
+    } else if (targetTab === 'beranda' && window.BerandaMod && typeof window.BerandaMod.render === 'function') {
+      try { window.BerandaMod.render(); } catch (e) {}
+    }
+
+    var contentEl = document.querySelector('main.content');
+    var topOffset = getTopbarBottom();
+    st.topOffset = topOffset;
+
+    var padL = 14, padR = 14, padT = 14;
+    if (contentEl) {
+      var cr = contentEl.getBoundingClientRect();
+      var cs = window.getComputedStyle(contentEl);
+      padL = Math.max(0, Math.round(cr.left + parseFloat(cs.paddingLeft || 0)));
+      padR = Math.max(0, Math.round((window.innerWidth - cr.right) + parseFloat(cs.paddingRight || 0)));
+      padT = Math.max(10, Math.round(parseFloat(cs.paddingTop || 14)));
+    }
+
+    pane.style.top = topOffset + 'px';
+    pane.style.paddingLeft = padL + 'px';
+    pane.style.paddingRight = padR + 'px';
+    pane.style.paddingTop = padT + 'px';
+    pane.style.paddingBottom = '104px';
+    pane.style.clipPath = 'url(#lqSwipeClipPath)';
+    pane.style.webkitClipPath = 'url(#lqSwipeClipPath)';
+    pane.classList.add('lq-swipe-incoming');
+
+    overlayEl.classList.add('lq-sw-on');
+    st.targetPane = pane;
+    return pane;
+  }
+
+  function commitTabNow(destTab) {
+    if (!destTab || st.internalSwitch) return;
+    st.internalSwitch = true;
+
+    var pane = st.targetPane;
+    if (pane) {
+      pane.classList.remove('lq-swipe-incoming');
+      pane.style.top = '';
+      pane.style.paddingLeft = '';
+      pane.style.paddingRight = '';
+      pane.style.paddingTop = '';
+      pane.style.paddingBottom = '';
+      pane.style.clipPath = '';
+      pane.style.webkitClipPath = '';
+      pane.classList.add('lq-swipe-noanim');
+    }
+
+    // Trigger visible nav button so BOTH AppCore.switchTab AND Rainbow Jumping Menu Bar fire!
+    var navBtns = document.querySelectorAll('[data-tab="' + destTab + '"]');
+    var clicked = false;
+    for (var i = 0; i < navBtns.length; i++) {
+      var r = navBtns[i].getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        navBtns[i].click();
+        clicked = true;
+        break;
+      }
+    }
+    if (!clicked && window.AppCore && typeof window.AppCore.switchTab === 'function') {
+      window.AppCore.switchTab(destTab);
+    }
+
+    setTimeout(function () {
+      if (pane) pane.classList.remove('lq-swipe-noanim');
+    }, 60);
+  }
+
+  function cleanupSwipe(commit) {
+    if (st.rafId) {
+      cancelAnimationFrame(st.rafId);
+      st.rafId = null;
+    }
+
+    var pane = st.targetPane;
+    var destTab = st.toTab;
+
+    if (commit && !st.internalSwitch && destTab) {
+      commitTabNow(destTab);
+    } else if (pane) {
+      pane.classList.remove('lq-swipe-incoming');
+      pane.style.top = '';
+      pane.style.paddingLeft = '';
+      pane.style.paddingRight = '';
+      pane.style.paddingTop = '';
+      pane.style.paddingBottom = '';
+      pane.style.clipPath = '';
+      pane.style.webkitClipPath = '';
+    }
+
+    clearDroplets();
+    if (overlayEl) overlayEl.classList.remove('lq-sw-on');
+
+    st.active = false;
+    st.dragging = false;
+    st.settling = false;
+    st.commitOnSettle = false;
+    st.targetPane = null;
+    st.tarik = 0;
+    st.tarikVel = 0;
+    st.bulge = 0;
+    st.bulgeVel = 0;
+    st.rippleEnergy = 0;
+    st.internalSwitch = false;
+  }
+
+  function startSettle(commit) {
+    st.dragging = false;
+    st.settling = true;
+    st.commitOnSettle = commit;
+    st.targetTarik = commit ? 1 : 0;
+    st.bulgeVel += commit ? 190 : -140;
+
+    // Small water splash burst on release!
+    var dirSign = st.dir === 1 ? -1 : 1;
+    spawnBurst(st.lastHandleX, st.lastHandleY, commit ? dirSign : -dirSign, commit ? 7 : 4);
+    ensureLoop();
+  }
+
+  function isBlockedTarget(target) {
+    if (!target || !target.closest) return false;
+    var auth = document.getElementById('pabAuthOverlay');
+    if (auth && !auth.classList.contains('pab-auth-hidden')) return true;
+    if (document.querySelector('.modal-backdrop.open')) return true;
+
+    return !!target.closest(
+      'input, textarea, select, button, a, label, .dm-dose-scroll, .bm-tbl-wrap, .bottom-dock, .top-nav-pills, .topbar, .modal-box, [data-no-swipe]'
+    );
+  }
+
+  function beginPointer(x, y, target) {
+    if (st.settling) return;
+    if (isBlockedTarget(target)) return;
+    st.startX = x;
+    st.startY = y;
+    st.lastX = x;
+    st.lastY = y;
+    st.lastTime = Date.now();
+    st.vx = 0;
+    st.vy = 0;
+    st.dragging = true;
+    st.active = false;
+  }
+
+  function movePointer(x, y, ev) {
+    if (!st.dragging || st.settling) return;
+    var dx = x - st.startX;
+    var dy = y - st.startY;
+    var now = Date.now();
+    var dt = Math.max(4, now - st.lastTime);
+    st.vx = (x - st.lastX) / dt;
+    st.vy = (y - st.lastY) / dt;
+    st.lastX = x;
+    st.lastY = y;
+    st.lastTime = now;
+
+    if (!st.active) {
+      if (Math.abs(dy) > 14 && Math.abs(dy) >= Math.abs(dx) * 0.9) {
+        st.dragging = false;
+        return false;
+      }
+      if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.28) {
+        ensureDom();
+        st.fromTab = getActiveTab();
+        var curIdx = TAB_ORDER.indexOf(st.fromTab);
+        if (curIdx === -1) curIdx = 0;
+        st.dir = dx < 0 ? 1 : -1;
+        var nextIdx = (curIdx + st.dir + TAB_ORDER.length) % TAB_ORDER.length;
+        st.toTab = TAB_ORDER[nextIdx];
+        st.waveY = y;
+        st.targetY = y;
+        st.tarik = 0.015;
+        st.bulge = 16;
+        st.bulgeVel = 240;
+        st.rippleEnergy = 0.55;
+        st.dropCooldown = 0;
+        if (!prepareIncomingPane(st.toTab)) {
+          st.dragging = false;
+          return false;
+        }
+        st.active = true;
+        spawnBurst(st.dir === 1 ? window.innerWidth - 10 : 10, y, st.dir === 1 ? -1 : 1, 4);
+        ensureLoop();
+      } else {
+        return true;
+      }
+    }
+
+    if (st.active) {
+      if (ev && ev.cancelable) ev.preventDefault();
+      var w = Math.max(280, window.innerWidth);
+      var raw = st.dir === 1 ? (-dx / w) : (dx / w);
+      st.targetTarik = Math.max(0.01, Math.min(0.98, raw));
+      st.targetY = y;
+      ensureLoop();
+    }
+    return true;
+  }
+
+  function endPointer() {
+    if (!st.dragging) return;
+    if (!st.active) {
+      st.dragging = false;
+      return;
+    }
+    var fastForward = (st.dir === 1 && st.vx < -0.38) || (st.dir === -1 && st.vx > 0.38);
+    var shouldCommit = st.targetTarik > 0.24 || fastForward;
+    startSettle(shouldCommit);
+  }
+
+  // Touch events (mobile)
+  document.addEventListener('touchstart', function (ev) {
+    if (ev.touches.length !== 1) return;
+    beginPointer(ev.touches[0].clientX, ev.touches[0].clientY, ev.target);
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (ev) {
+    if (ev.touches.length !== 1) return;
+    movePointer(ev.touches[0].clientX, ev.touches[0].clientY, ev);
+  }, { passive: false });
+
+  document.addEventListener('touchend', endPointer, { passive: true });
+  document.addEventListener('touchcancel', endPointer, { passive: true });
+
+  // Mouse drag events (desktop)
+  var mouseDown = false;
+  document.addEventListener('mousedown', function (ev) {
+    if (ev.button !== 0) return;
+    mouseDown = true;
+    beginPointer(ev.clientX, ev.clientY, ev.target);
+  }, { passive: true });
+
+  document.addEventListener('mousemove', function (ev) {
+    if (!mouseDown) return;
+    var ok = movePointer(ev.clientX, ev.clientY, ev);
+    if (ok === false) mouseDown = false;
+  }, { passive: false });
+
+  document.addEventListener('mouseup', function () {
+    if (!mouseDown) return;
+    mouseDown = false;
+    endPointer();
+  }, { passive: true });
+
+  // NOTE: Direct clicks on menu bar buttons intentionally do NOT trigger liquid wave swipe.
+  // Clicking menu bar runs ONLY the Rainbow Jumping Menu Bar animation.
+})();
+</script>
+
+
+<script id="pabTabThemeScript">
+(function () {
+  'use strict';
+
+  var VALID_TABS = ['beranda', 'pasien', 'input', 'dosis', 'mutu'];
+
+  function syncActiveTabTheme(tabName) {
+    if (!tabName) {
+      var activePane = document.querySelector('.tab-pane.active');
+      if (activePane && activePane.id && activePane.id.indexOf('pane-') === 0) {
+        tabName = activePane.id.slice(5);
+      } else {
+        tabName = 'input';
+      }
+    }
+    if (VALID_TABS.indexOf(tabName) === -1) tabName = 'input';
+    if (document.body.getAttribute('data-active-tab') !== tabName) {
+      document.body.setAttribute('data-active-tab', tabName);
+    }
+  }
+
+  function initTabThemes() {
+    syncActiveTabTheme();
+
+    // Update immediately when clicking any nav pill or bottom dock button
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('[data-tab]') : null;
+      if (btn) {
+        var t = btn.getAttribute('data-tab');
+        setTimeout(function () { syncActiveTabTheme(t); }, 10);
+      }
+    }, true);
+
+    // Also observe .tab-pane class changes (catches programmatic AppCore.switchTab AND liquid swipe commits)
+    if (typeof MutationObserver !== 'undefined') {
+      var obs = new MutationObserver(function () {
+        syncActiveTabTheme();
+      });
+      VALID_TABS.forEach(function (t) {
+        var el = document.getElementById('pane-' + t);
+        if (el) obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTabThemes);
+  } else {
+    initTabThemes();
+  }
+})();
+</script>
+
 </body>
 </html>
