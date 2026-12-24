@@ -5875,6 +5875,80 @@ body.pab-auth-locked {
   font-size: 10.5px;
 }
 </style>
+<style id="pabStaffDropdownStyle">
+@keyframes inpMissRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.0); }
+  25%, 75% { box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.45); border-color: #E11D48 !important; }
+}
+#pane-input .inp-missing-pulse {
+  animation: inpMissRing 0.9s ease 2 !important;
+  border-radius: 12px;
+}
+#pane-input .sd-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+#pane-input .sd-wrap > input {
+  padding-right: 36px !important;
+  width: 100%;
+}
+#pane-input .sd-btn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(124, 58, 237, 0.10);
+  color: #5B21B6;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+#pane-input .sd-btn:hover {
+  background: rgba(124, 58, 237, 0.18);
+}
+#pane-input .sd-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  max-height: 220px;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.25);
+  z-index: 60;
+  padding: 4px;
+  display: none;
+}
+#pane-input .sd-menu.open {
+  display: block;
+}
+#pane-input .sd-opt {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0F172A;
+  cursor: pointer;
+}
+#pane-input .sd-opt:hover {
+  background: rgba(124, 58, 237, 0.10);
+  color: #5B21B6;
+}
+</style>
 </head>
 <body>
 
@@ -6047,12 +6121,13 @@ body.pab-auth-locked {
       </div>
 
       <div id="inp_dupCard" class="dup-card">
-          <strong class="dup-title">Pasien ini sudah diinput, Apakah Tetap Diinput?</strong>
+          <strong class="dup-title">Data pasien ini sudah diinput — pilih tindakan:</strong>
           <div class="dup-existing" id="inp_dupExisting"></div>
           <div class="dup-actions">
-            <button type="button" class="btn btn-sm btn-soft" id="inp_btnDupEdit">Edit Data</button>
-            <button type="button" class="btn btn-sm btn-danger" id="inp_btnDupDel">Hapus Data</button>
-            <button type="button" class="btn btn-sm" id="inp_btnDupKeep">Tetap Input</button>
+            <button type="button" class="btn btn-sm btn-primary" id="inp_btnDupKeep">Tetap Input</button>
+            <button type="button" class="btn btn-sm btn-danger" id="inp_btnDupCancel">Batal Input</button>
+            <button type="button" class="btn btn-sm btn-soft" id="inp_btnDupEdit">Edit Data Lama</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="inp_btnDupDel" style="color:#DC2626;">Hapus Lama</button>
           </div>
         </div>
         <form id="inp_form" autocomplete="off">
@@ -6207,7 +6282,7 @@ body.pab-auth-locked {
 
             <div class="field">
               <label for="inp_dpjpAnes">Dokter Anestesi</label>
-              <input type="text" id="inp_dpjpAnes" list="dl_dpjpAnes" value="dr. Ignasius Fernandy T, SpAn-TI" placeholder="Nama dokter anestesi">
+              <input type="text" id="inp_dpjpAnes" value="dr. Ignasius Fernandy T. Sp. An - Ti" readonly aria-readonly="true" tabindex="-1" title="Otomatis terkunci" style="background:#F1F5F9;color:#0F172A;font-weight:700;cursor:not-allowed;border-color:#CBD5E1;">
             </div>
             <div class="field">
               <label for="inp_penata">Penata Anestesi</label>
@@ -7338,24 +7413,24 @@ body.pab-auth-locked {
     const umurFinal = umurManual || calcAgeText(tglLahir);
     const rec = {
       id: editId || ('lap_' + Date.now()),
-      tanggal: document.getElementById('inp_tanggal').value || AppCore.todayISO(),
+      tanggal: document.getElementById('inp_tanggal').value || '',
       jam: document.getElementById('inp_jam').value || '',
       norm: document.getElementById('inp_norm').value.trim(),
       nama: document.getElementById('inp_nama').value.trim(),
       jk: document.getElementById('inp_jk').value || '',
       tglLahir: tglLahir,
       umur: umurFinal,
-      sifat: document.getElementById('inp_sifat').value || 'Elektif',
+      sifat: document.getElementById('inp_sifat').value || '',
       penjamin: (() => {
-        const pv = document.getElementById('inp_penjamin').value || 'BPJS';
-        if (pv === 'Lainnya') return (document.getElementById('inp_penjaminLain').value.trim() || 'Lainnya');
+        const pv = document.getElementById('inp_penjamin').value || '';
+        if (pv === 'Lainnya') return (document.getElementById('inp_penjaminLain').value.trim() || '');
         return pv;
       })(),
       diagnosis: document.getElementById('inp_diagnosis').value.trim(),
       tindakan: document.getElementById('inp_tindakan').value.trim(),
       anestesi: (() => {
         const av = document.getElementById('inp_anestesi').value || '';
-        if (av === 'Lainnya') return (document.getElementById('inp_anestesiLain').value.trim() || 'Lainnya');
+        if (av === 'Lainnya') return (document.getElementById('inp_anestesiLain').value.trim() || '');
         return av;
       })(),
       asa: document.getElementById('inp_asa').value,
@@ -7363,20 +7438,104 @@ body.pab-auth-locked {
       asisten: document.getElementById('inp_asisten').value.trim(),
       instrumen: document.getElementById('inp_instrumen').value.trim(),
       sirkuler: document.getElementById('inp_sirkuler').value.trim(),
-      dpjpAnes: document.getElementById('inp_dpjpAnes').value.trim(),
+      dpjpAnes: 'dr. Ignasius Fernandy T. Sp. An - Ti',
       penata: document.getElementById('inp_penata').value.trim(),
       ruang: document.getElementById('inp_ruang').value.trim(),
       catatan: document.getElementById('inp_catatan').value.trim(),
       mutu: Object.assign(getOptimalMutu(), mutuState)
     };
-    if (!rec.norm || !rec.nama) { AppCore.toast('No. RM dan Nama Pasien wajib diisi'); return false; }
+
+    // Validasi wajib lengkap di semua langkah (1, 2, 3)
+    const checks = [
+      { ok: !!rec.sifat, step: 1, el: 'inp_sifatToggle', lbl: 'Sifat Operasi' },
+      { ok: !!rec.tanggal, step: 1, el: 'inp_tanggal', lbl: 'Tanggal Operasi' },
+      { ok: !!rec.jam, step: 1, el: 'inp_jam', lbl: 'Jam Operasi' },
+      { ok: !!rec.jk, step: 1, el: 'inp_jkToggle', lbl: 'Jenis Kelamin' },
+      { ok: !!rec.nama, step: 1, el: 'inp_nama', lbl: 'Nama Pasien' },
+      { ok: !!rec.norm, step: 1, el: 'inp_norm', lbl: 'No. RM' },
+      { ok: !!rec.umur, step: 1, el: 'inp_ageModeToggle', lbl: 'Tanggal Lahir / Umur' },
+      { ok: !!rec.diagnosis, step: 2, el: 'inp_diagnosis', lbl: 'Diagnosa' },
+      { ok: !!rec.tindakan, step: 2, el: 'inp_tindakan', lbl: 'Tindakan' },
+      { ok: !!rec.anestesi, step: 2, el: 'inp_anesSegs', lbl: 'Jenis Anestesi' },
+      { ok: !!rec.asa, step: 2, el: 'inp_asaWrap', lbl: 'Status Fisik ASA' },
+      { ok: !!rec.penata, step: 2, el: 'inp_penata', lbl: 'Penata Anestesi' },
+      { ok: !!rec.dpjp, step: 3, el: 'inp_dpjp', lbl: 'Dokter Bedah' },
+      { ok: !!rec.asisten, step: 3, el: 'inp_asisten', lbl: 'Asisten' },
+      { ok: !!rec.instrumen, step: 3, el: 'inp_instrumen', lbl: 'Instrumen' },
+      { ok: !!rec.sirkuler, step: 3, el: 'inp_sirkuler', lbl: 'Sirkuler' },
+      { ok: !!rec.penjamin, step: 3, el: 'inp_penjamin', lbl: 'Unit Penjamin' },
+      { ok: !!rec.ruang, step: 3, el: 'inp_ruang', lbl: 'Ruang Rawat' }
+    ];
+    const missing = checks.filter(c => !c.ok);
+    if (missing.length) {
+      const first = missing[0];
+      if (typeof window.__pabGoInputStep === 'function') window.__pabGoInputStep(first.step, false);
+      const target = document.getElementById(first.el);
+      if (target) {
+        target.classList.remove('inp-missing-pulse');
+        void target.offsetWidth;
+        target.classList.add('inp-missing-pulse');
+        if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (target.focus && /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)) target.focus();
+        setTimeout(() => target.classList.remove('inp-missing-pulse'), 2200);
+      }
+      const names = missing.slice(0, 3).map(m => m.lbl).join(', ');
+      AppCore.toast('Data belum lengkap: ' + names + (missing.length > 3 ? ' (+' + (missing.length - 3) + ' lainnya)' : ''));
+      return false;
+    }
+
+    // Cek duplikat sebelum menyimpan (jika bukan mode edit & belum dikonfirmasi Tetap Input)
     const arr = loadAll();
+    if (!editId && !dupIgnored) {
+      const dup = arr.find(x =>
+        String(x.norm || '').trim().toLowerCase() === rec.norm.toLowerCase() &&
+        String(x.tanggal || '') === rec.tanggal
+      );
+      if (dup) {
+        dupMatchId = dup.id;
+        const box = document.getElementById('inp_dupExisting');
+        if (box) {
+          box.innerHTML =
+            '<strong>' + AppCore.esc(dup.nama || '-') + '</strong> (RM ' + AppCore.esc(dup.norm || '-') + ')<br>'
+            + 'Tgl/Jam: ' + AppCore.esc(AppCore.fmtDate(dup.tanggal || '')) + (dup.jam ? ' · ' + AppCore.esc(dup.jam) : '') + '<br>'
+            + 'Tindakan: ' + AppCore.esc(dup.tindakan || '-') + (dup.diagnosis ? ' — ' + AppCore.esc(dup.diagnosis) : '') + '<br>'
+            + 'DPJP: ' + AppCore.esc(dup.dpjp || '-') + ' • Penjamin: ' + AppCore.esc(dup.penjamin || 'BPJS');
+        }
+        const card = document.getElementById('inp_dupCard');
+        if (card) {
+          card.classList.add('show');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        AppCore.toast('Data pasien sudah terdeteksi! Pilih Tetap Input atau Batal Input.');
+        return false;
+      }
+    }
+
     const idx = arr.findIndex(x => x.id === rec.id);
-    if (idx >= 0) arr[idx] = rec; else arr.push(rec);
+    if (idx >= 0) {
+      arr[idx] = rec;
+    } else {
+      rec.createdAt = Date.now();
+      arr.unshift(rec);
+    }
     saveAll(arr);
-    AppCore.toast(idx >= 0 ? 'Laporan diperbarui' : 'Laporan tersimpan!');
-    document.getElementById('inp_btnQuickSave').style.display = 'none';
-    resetForm(); refreshDatalists(); renderFeed();
+    AppCore.toast(idx >= 0 ? 'Data pasien berhasil diperbarui!' : 'Data pasien berhasil tersimpan!');
+    const qsBtn = document.getElementById('inp_btnQuickSave');
+    if (qsBtn) qsBtn.style.display = 'none';
+    resetForm();
+    refreshDatalists();
+    renderFeed();
+    // Reset filter Data Pasien agar pasien terbaru langsung terlihat di paling atas
+    dpActivePenjamin = '';
+    const dpT = document.getElementById('dp_tahun'); if (dpT) dpT.value = '';
+    const dpB = document.getElementById('dp_bulan'); if (dpB) dpB.value = '';
+    const dpS = document.getElementById('inp_search'); if (dpS) dpS.value = '';
+    renderFeed();
+    if (typeof window.__pabGoInputStep === 'function') window.__pabGoInputStep(1, false);
+    // Langsung pindah ke menu Data Pasien tanpa tampilan loading
+    if (window.AppCore && typeof AppCore.switchTab === 'function') {
+      AppCore.switchTab('pasien');
+    }
     return true;
   }
 
@@ -7405,7 +7564,7 @@ body.pab-auth-locked {
     document.getElementById('inp_asisten').value = rec.asisten || '';
     document.getElementById('inp_instrumen').value = rec.instrumen || '';
     document.getElementById('inp_sirkuler').value = rec.sirkuler || '';
-    document.getElementById('inp_dpjpAnes').value = rec.dpjpAnes || '';
+    document.getElementById('inp_dpjpAnes').value = 'dr. Ignasius Fernandy T. Sp. An - Ti';
     document.getElementById('inp_penata').value = rec.penata || '';
     document.getElementById('inp_ruang').value = rec.ruang || '';
     document.getElementById('inp_catatan').value = rec.catatan || '';
@@ -7428,7 +7587,7 @@ body.pab-auth-locked {
     document.getElementById('inp_dupCard').classList.remove('show');
     document.getElementById('inp_heading').textContent = 'Konfirmasi Input';
     document.getElementById('inp_btnSave').textContent = 'Simpan Laporan';
-    fillForm({ tanggal: AppCore.todayISO(), sifat: 'Elektif', penjamin: 'BPJS', dpjpAnes: 'dr. Ignasius Fernandy T, SpAn-TI' }, false);
+    fillForm({ tanggal: AppCore.todayISO(), sifat: 'Elektif', penjamin: 'BPJS', dpjpAnes: 'dr. Ignasius Fernandy T. Sp. An - Ti' }, false);
   }
 
   function renderMultiCards() {
@@ -7842,6 +8001,15 @@ body.pab-auth-locked {
     mutuState[b.getAttribute('data-mkey')] = Number(b.getAttribute('data-mval'));
     renderMutuChecklist();
   });
+  const btnDupCancel = document.getElementById('inp_btnDupCancel');
+  if (btnDupCancel) {
+    btnDupCancel.onclick = () => {
+      document.getElementById('inp_dupCard').classList.remove('show');
+      resetForm();
+      if (typeof window.__pabGoInputStep === 'function') window.__pabGoInputStep(1, false);
+      AppCore.toast('Input dibatalkan');
+    };
+  }
   document.getElementById('inp_btnDupKeep').onclick = () => {
     dupIgnored = true;
     document.getElementById('inp_dupCard').classList.remove('show');
@@ -11572,7 +11740,7 @@ window.DosisMod = (function(){
     var els = buildOverlays();
     var overlay = els.overlay;
     injectLockButton(overlay);
-    hookReportSubmitButtons();
+    // Save-button loading screen removed per user request (login loader stays active)
 
     var unlockAudioOnce = function () {
       var ac = getAudioCtx();
@@ -12278,6 +12446,83 @@ window.DosisMod = (function(){
         openMutuPrint();
       });
     }
+  });
+})();
+</script>
+<script id="pabStaffDropdownScript">
+(function() {
+  const TARGETS = [
+    { inputId: 'inp_dpjp', dlId: 'dl_dpjp' },
+    { inputId: 'inp_penata', dlId: 'dl_penata' },
+    { inputId: 'inp_asisten', dlId: 'dl_asisten' },
+    { inputId: 'inp_instrumen', dlId: 'dl_instrumen' },
+    { inputId: 'inp_sirkuler', dlId: 'dl_sirkuler' }
+  ];
+
+  function closeAll() {
+    document.querySelectorAll('#pane-input .sd-menu.open').forEach(m => m.classList.remove('open'));
+  }
+
+  function enhanceStaffField(inputId, dlId) {
+    const inp = document.getElementById(inputId);
+    if (!inp || inp.dataset.sdEnhanced === '1') return;
+    inp.dataset.sdEnhanced = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'sd-wrap';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sd-btn';
+    btn.setAttribute('aria-label', 'Tampilkan pilihan nama petugas');
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    wrap.appendChild(btn);
+
+    const menu = document.createElement('div');
+    menu.className = 'sd-menu';
+    wrap.appendChild(menu);
+
+    function renderMenu() {
+      const dl = document.getElementById(dlId);
+      const opts = dl ? Array.from(dl.querySelectorAll('option')).map(o => o.value).filter(Boolean) : [];
+      const uniq = Array.from(new Set(opts));
+      menu.innerHTML = uniq.length
+        ? uniq.map(v => '<button type="button" class="sd-opt" data-val="' + v.replace(/"/g, '&quot;') + '">' + v.replace(/</g, '&lt;') + '</button>').join('')
+        : '<div style="padding:8px 10px;font-size:12px;color:#64748B;">Belum ada daftar nama</div>';
+    }
+
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = !menu.classList.contains('open');
+      closeAll();
+      if (willOpen) {
+        renderMenu();
+        menu.classList.add('open');
+      }
+    });
+    inp.addEventListener('focus', () => {
+      closeAll();
+      renderMenu();
+      menu.classList.add('open');
+    });
+    menu.addEventListener('click', e => {
+      const opt = e.target.closest('.sd-opt');
+      if (!opt) return;
+      inp.value = opt.getAttribute('data-val') || '';
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+      menu.classList.remove('open');
+      if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('sd-pick', false);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    TARGETS.forEach(t => enhanceStaffField(t.inputId, t.dlId));
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.sd-wrap')) closeAll();
+    });
   });
 })();
 </script>
