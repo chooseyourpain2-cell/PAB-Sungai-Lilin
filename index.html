@@ -5949,6 +5949,127 @@ body.pab-auth-locked {
   color: #5B21B6;
 }
 </style>
+<style id="pabSmartMultiStyle">
+#pane-input .pic-cmd-shell {
+  position: sticky !important;
+  top: 6px !important;
+  z-index: 28 !important;
+}
+#pane-input .pic-live-banner {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#pane-input .pic-live-banner.show {
+  display: flex;
+}
+#pane-input .pic-live-banner.analyzing {
+  background: linear-gradient(90deg, rgba(14,165,233,0.12), rgba(139,92,246,0.12));
+  border: 1px solid rgba(99,102,241,0.28);
+  color: #4338CA;
+}
+#pane-input .pic-live-banner.done {
+  background: rgba(16,185,129,0.13);
+  border: 1px solid rgba(16,185,129,0.34);
+  color: #047857;
+}
+#pane-input .pic-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+#pane-input .pic-live-banner.analyzing .pic-live-dot {
+  animation: picPulseDot 1s ease-in-out infinite;
+}
+@keyframes picPulseDot {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+@keyframes picFieldFlash {
+  0% { box-shadow: 0 0 0 0 rgba(99,102,241,0.45); background-color: rgba(238,242,255,0.95); }
+  100% { box-shadow: 0 0 0 8px rgba(99,102,241,0); }
+}
+#pane-input .pic-autofill-glow {
+  animation: picFieldFlash 0.65s ease-out;
+}
+/* Smart Multi-Patient Cards */
+#pane-input .mc-card-v2 {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 4px 12px -8px rgba(15,23,42,0.14);
+}
+#pane-input .mc-card-v2.is-editing {
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 2px rgba(124,58,237,0.16);
+}
+#pane-input .mc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#pane-input .mc-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#pane-input .mc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+#pane-input .mc-b-ok   { background: rgba(16,185,129,0.14); color: #047857; }
+#pane-input .mc-b-warn { background: rgba(245,158,11,0.16); color: #B45309; }
+#pane-input .mc-b-dup  { background: rgba(244,63,94,0.14); color: #BE123C; }
+#pane-input .mc-missing {
+  font-size: 11px;
+  color: #B45309;
+  background: rgba(254,243,199,0.65);
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-weight: 600;
+}
+#pane-input .mc-dup-box {
+  font-size: 11px;
+  color: #881337;
+  background: rgba(255,228,230,0.68);
+  border: 1px solid rgba(244,63,94,0.32);
+  border-radius: 10px;
+  padding: 7px 9px;
+  line-height: 1.4;
+}
+#pane-input .mc-dup-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+#pane-input #inp_btnSaveAllMulti:disabled {
+  opacity: 0.48 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.4);
+}
+</style>
 </head>
 <body>
 
@@ -6069,6 +6190,7 @@ body.pab-auth-locked {
             <button type="button" class="cmd-go" id="inp_btnAnalyze">Analisa Data &#8594;</button>
           </div>
           <div class="pic-note">Tetap optimal saat offline maupun online.</div>
+          <div class="pic-live-banner" id="inp_liveStatusBanner" role="status" aria-live="polite"></div>
         </div>
       </div>
 
@@ -7519,6 +7641,8 @@ body.pab-auth-locked {
       arr.unshift(rec);
     }
     saveAll(arr);
+    setLiveBanner(null, '');
+    sendBatchToServer([rec]).then(res => { if (res && res.synced) AppCore.toast('Tersinkron ke Google Sheets'); });
     AppCore.toast(idx >= 0 ? 'Data pasien berhasil diperbarui!' : 'Data pasien berhasil tersimpan!');
     const qsBtn = document.getElementById('inp_btnQuickSave');
     if (qsBtn) qsBtn.style.display = 'none';
@@ -7590,37 +7714,205 @@ body.pab-auth-locked {
     fillForm({ tanggal: AppCore.todayISO(), sifat: 'Elektif', penjamin: 'BPJS', dpjpAnes: 'dr. Ignasius Fernandy T. Sp. An - Ti' }, false);
   }
 
+  let activeMultiIdx = -1;
+  const LOCKED_DPJP_ANES = 'dr. Ignasius Fernandy T. Sp. An - Ti';
+
+  function getMissingFieldsForRec(r) {
+    const reqs = [
+      { ok: !!(r.sifat || '').trim(), lbl: 'Sifat' },
+      { ok: !!(r.tanggal || '').trim(), lbl: 'Tanggal' },
+      { ok: !!(r.jam || '').trim(), lbl: 'Jam' },
+      { ok: !!(r.jk || '').trim(), lbl: 'JK' },
+      { ok: !!(r.nama || '').trim(), lbl: 'Nama' },
+      { ok: !!(r.norm || '').trim(), lbl: 'No. RM' },
+      { ok: !!((r.umur || '').trim() || calcAgeText(r.tglLahir || '')), lbl: 'Umur/Tgl Lahir' },
+      { ok: !!(r.diagnosis || '').trim(), lbl: 'Diagnosa' },
+      { ok: !!(r.tindakan || '').trim(), lbl: 'Tindakan' },
+      { ok: !!(r.anestesi || '').trim(), lbl: 'Anestesi' },
+      { ok: !!(r.asa || '').trim(), lbl: 'ASA' },
+      { ok: !!(r.penata || '').trim(), lbl: 'Penata' },
+      { ok: !!(r.dpjp || '').trim(), lbl: 'Dokter Bedah' },
+      { ok: !!(r.asisten || '').trim(), lbl: 'Asisten' },
+      { ok: !!(r.instrumen || '').trim(), lbl: 'Instrumen' },
+      { ok: !!(r.sirkuler || '').trim(), lbl: 'Sirkuler' },
+      { ok: !!(r.penjamin || '').trim(), lbl: 'Penjamin' },
+      { ok: !!(r.ruang || '').trim(), lbl: 'Ruang' }
+    ];
+    return reqs.filter(x => !x.ok).map(x => x.lbl);
+  }
+
+  function findDupInStore(rec, allStore) {
+    const rm = String(rec.norm || '').trim().toLowerCase();
+    const tgl = String(rec.tanggal || '').trim();
+    if (!rm || !tgl) return null;
+    return allStore.find(x =>
+      String(x.norm || '').trim().toLowerCase() === rm &&
+      String(x.tanggal || '').trim() === tgl
+    ) || null;
+  }
+
+  function setLiveBanner(mode, text) {
+    const b = document.getElementById('inp_liveStatusBanner');
+    if (!b) return;
+    if (!mode) {
+      b.className = 'pic-live-banner';
+      b.innerHTML = '';
+      return;
+    }
+    b.className = 'pic-live-banner show ' + mode;
+    b.innerHTML = '<span class="pic-live-dot"></span><span>' + AppCore.esc(text) + '</span>';
+  }
+
+  async function animateAutoFillSequence(rec, onDone) {
+    fillForm(rec, true);
+    const delay = ms => new Promise(res => setTimeout(res, ms));
+    const steps = [
+      { step: 1, ids: ['inp_nama', 'inp_norm', 'inp_tanggal', 'inp_jam'] },
+      { step: 2, ids: ['inp_diagnosis', 'inp_tindakan', 'inp_penata'] },
+      { step: 3, ids: ['inp_dpjp', 'inp_asisten', 'inp_instrumen', 'inp_sirkuler', 'inp_ruang'] }
+    ];
+    for (let s = 0; s < steps.length; s++) {
+      const cfg = steps[s];
+      if (typeof window.__pabGoInputStep === 'function') window.__pabGoInputStep(cfg.step, false);
+      const panel = document.querySelector('#pane-input .pis-step-panel[data-pis-panel="' + cfg.step + '"]');
+      if (panel && panel.scrollIntoView) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      await delay(240);
+      for (let k = 0; k < cfg.ids.length; k++) {
+        const el = document.getElementById(cfg.ids[k]);
+        if (el && String(el.value || '').trim()) {
+          el.classList.remove('pic-autofill-glow');
+          void el.offsetWidth;
+          el.classList.add('pic-autofill-glow');
+          await delay(95);
+        }
+      }
+      await delay(220);
+    }
+    if (typeof window.__pabGoInputStep === 'function') window.__pabGoInputStep(1, false);
+    if (typeof window.__pabRefreshInputStepBadges === 'function') window.__pabRefreshInputStepBadges();
+    setLiveBanner('done', 'Data sudah dimasukkan. Silakan cek ulang dan kirim data.');
+    if (typeof onDone === 'function') onDone();
+  }
+
   function renderMultiCards() {
     const wrap = document.getElementById('inp_multiWrap');
-    if (multiQueue.length <= 1) { wrap.classList.remove('show'); return; }
+    const saveAllBtn = document.getElementById('inp_btnSaveAllMulti');
+    if (multiQueue.length <= 1) {
+      wrap.classList.remove('show');
+      activeMultiIdx = -1;
+      return;
+    }
+    const allStore = loadAll();
+    let allReady = true;
+    let readyCount = 0;
+
     document.getElementById('inp_multiCount').textContent = multiQueue.length;
     wrap.classList.add('show');
+
     document.getElementById('inp_multiList').innerHTML = multiQueue.map((item, idx) => {
       const r = item.rec;
-      return '<div class="multi-card"><div><strong style="font-size:13px;">' + (idx+1) + '. ' + AppCore.esc(r.nama || '(Tanpa Nama)') + '</strong>'
-        + '<div style="font-size:11.5px;color:var(--muted);">RM ' + AppCore.esc(r.norm || '-') + ' &bull; ' + AppCore.esc(r.tindakan || '-') + ' &bull; ' + AppCore.esc(r.anestesi || '-') + '</div></div>'
-        + '<div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm btn-soft" data-mact="load" data-midx="' + idx + '">Muat</button>'
-        + '<button type="button" class="btn btn-sm btn-danger" data-mact="drop" data-midx="' + idx + '">&times;</button></div></div>';
+      r.dpjpAnes = LOCKED_DPJP_ANES;
+      const missing = getMissingFieldsForRec(r);
+      const dup = findDupInStore(r, allStore);
+      const needsDupDecision = Boolean(dup && !item.dupConfirmed);
+      const isReady = missing.length === 0 && !needsDupDecision;
+      if (isReady) readyCount++; else allReady = false;
+
+      const statusBadge = needsDupDecision
+        ? '<span class="mc-badge mc-b-dup">Duplikat Terdeteksi</span>'
+        : (missing.length > 0
+            ? '<span class="mc-badge mc-b-warn">Kurang ' + missing.length + ' data</span>'
+            : '<span class="mc-badge mc-b-ok">Siap Simpan</span>');
+
+      const missingHtml = missing.length > 0
+        ? '<div class="mc-missing">Belum lengkap: ' + AppCore.esc(missing.join(', ')) + '</div>'
+        : '';
+
+      const dupHtml = needsDupDecision
+        ? '<div class="mc-dup-box">'
+            + '<strong>Data pasien dicurigai sama dengan data tersimpan:</strong><br>'
+            + '<strong>' + AppCore.esc(dup.nama || '-') + '</strong> (RM ' + AppCore.esc(dup.norm || '-') + ') &bull; '
+            + AppCore.esc(AppCore.fmtDate(dup.tanggal || '')) + (dup.jam ? ' ' + AppCore.esc(dup.jam) : '') + '<br>'
+            + 'Tindakan: ' + AppCore.esc(dup.tindakan || '-') + (dup.diagnosis ? ' — ' + AppCore.esc(dup.diagnosis) : '') + '<br>'
+            + 'DPJP: ' + AppCore.esc(dup.dpjp || '-') + ' &bull; Penjamin: ' + AppCore.esc(dup.penjamin || 'BPJS')
+            + '<div class="mc-dup-acts">'
+              + '<button type="button" class="btn btn-sm btn-primary" data-mact="dupkeep" data-midx="' + idx + '">Tetap Input</button>'
+              + '<button type="button" class="btn btn-sm btn-danger" data-mact="drop" data-midx="' + idx + '">Batal Input</button>'
+            + '</div>'
+          + '</div>'
+        : '';
+
+      return '<div class="mc-card-v2' + (activeMultiIdx === idx ? ' is-editing' : '') + '">'
+        + '<div class="mc-top">'
+          + '<div>'
+            + '<strong style="font-size:13px;">' + (idx + 1) + '. ' + AppCore.esc(r.nama || '(Tanpa Nama)') + '</strong> '
+            + '<span class="mc-badges">' + statusBadge + '</span>'
+            + '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">RM ' + AppCore.esc(r.norm || '-') + ' &bull; ' + AppCore.esc(r.tindakan || '-') + ' &bull; ' + AppCore.esc(r.anestesi || '-') + '</div>'
+          + '</div>'
+          + '<div style="display:flex;gap:5px;flex-wrap:wrap;">'
+            + '<button type="button" class="btn btn-sm btn-soft" data-mact="load" data-midx="' + idx + '">' + (missing.length ? 'Lengkapi' : 'Cek') + '</button>'
+            + (activeMultiIdx === idx ? '<button type="button" class="btn btn-sm btn-primary" data-mact="sync" data-midx="' + idx + '">Terapkan</button>' : '')
+            + '<button type="button" class="btn btn-sm btn-danger" data-mact="drop" data-midx="' + idx + '">&times;</button>'
+          + '</div>'
+        + '</div>'
+        + missingHtml
+        + dupHtml
+      + '</div>';
     }).join('');
+
+    if (saveAllBtn) {
+      saveAllBtn.disabled = !allReady;
+      saveAllBtn.textContent = allReady
+        ? ('Simpan Semua (' + multiQueue.length + ')')
+        : ('Lengkapi ' + (multiQueue.length - readyCount) + ' Pasien Dulu');
+    }
+  }
+
+  async function sendBatchToServer(records) {
+    const aiUrl = String(safeStorage.get('pab_v1_ai_url', '') || '').trim();
+    if (!aiUrl || !navigator.onLine || !records.length) return { synced: false };
+    try {
+      const resp = await fetch(aiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'save_batch', records: records })
+      });
+      if (!resp.ok) return { synced: false };
+      const data = await resp.json();
+      return { synced: !!(data && data.ok), count: data && data.saved ? data.saved : records.length };
+    } catch (e) {
+      return { synced: false };
+    }
   }
 
   function applyParsedResults(parsed, sourceLabel) {
     const validParsed = parsed.filter(p => p && p.rec && Object.values(p.rec).some(v => String(v || '').trim() !== ''));
-    const finalParsed = validParsed.length ? validParsed : parsed;
+    const finalParsed = (validParsed.length ? validParsed : parsed).map(p => {
+      if (p && p.rec) p.rec.dpjpAnes = LOCKED_DPJP_ANES;
+      return p;
+    });
     const allCorr = finalParsed.flatMap(p => p.corrections || []);
     document.getElementById('inp_aiResult').classList.add('show');
     if (finalParsed.length === 1) {
-      multiQueue = []; renderMultiCards(); fillForm(finalParsed[0].rec, true);
+      multiQueue = [];
+      activeMultiIdx = -1;
+      renderMultiCards();
       const filledCount = Object.entries(finalParsed[0].rec).filter(([k,v]) => k !== 'tanggal' && String(v || '').trim() !== '').length;
       document.getElementById('inp_aiResTitle').textContent = 'Analisa Selesai (' + sourceLabel + ')';
-      document.getElementById('inp_aiResSummary').textContent = filledCount + ' kolom terisi dari konteks laporan. Cek sebentar atau klik Simpan Langsung.';
-      const canQuick = Boolean(finalParsed[0].rec.norm && finalParsed[0].rec.nama);
+      document.getElementById('inp_aiResSummary').textContent = filledCount + ' kolom terisi otomatis. Silakan cek ulang lalu kirim data.';
+      const canQuick = getMissingFieldsForRec(finalParsed[0].rec).length === 0;
       document.getElementById('inp_btnQuickSave').style.display = canQuick ? 'inline-flex' : 'none';
+      animateAutoFillSequence(finalParsed[0].rec);
     } else {
-      multiQueue = finalParsed; renderMultiCards(); fillForm(finalParsed[0].rec, true);
+      multiQueue = finalParsed;
+      activeMultiIdx = 0;
+      renderMultiCards();
       document.getElementById('inp_btnQuickSave').style.display = 'none';
       document.getElementById('inp_aiResTitle').textContent = 'Terdeteksi ' + finalParsed.length + ' Pasien Sekaligus (' + sourceLabel + ')';
-      document.getElementById('inp_aiResSummary').textContent = 'Pasien pertama dimuat ke form. Klik "Simpan Semua" untuk menyimpan sekaligus.';
+      document.getElementById('inp_aiResSummary').textContent = 'Periksa status tiap kartu di bawah. Tombol "Simpan Semua" aktif jika semua pasien lengkap & duplikat dikonfirmasi.';
+      animateAutoFillSequence(finalParsed[0].rec);
     }
     document.getElementById('inp_aiCorrChips').innerHTML = allCorr.length
       ? allCorr.map(c => '<span class="corr-chip"><s>' + AppCore.esc(c.from) + '</s> &rarr; <b>' + AppCore.esc(c.to) + '</b></span>').join('')
@@ -7630,8 +7922,9 @@ body.pab-auth-locked {
   }
 
   async function tryRemoteAI(rawText, aiUrl) {
+    // Selesai otomatis begitu AI membalas (batas aman 90 detik hanya jika jaringan benar-benar menggantung)
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 12000);
+    const timer = setTimeout(() => ctrl.abort(), 90000);
     try {
       const resp = await fetch(aiUrl, {
         method: 'POST',
@@ -7643,7 +7936,7 @@ body.pab-auth-locked {
       const data = await resp.json();
       const rows = Array.isArray(data) ? data : (data.records || data.patients || data.data || (data.rec ? [data.rec] : null));
       if (!Array.isArray(rows) || !rows.length) throw new Error('Format JSON kosong');
-      return rows.map(r => ({ rec: Object.assign({ tanggal: AppCore.todayISO(), sifat: 'Elektif', penjamin: 'BPJS' }, r), corrections: [] }));
+      return rows.map(r => ({ rec: Object.assign({ tanggal: AppCore.todayISO(), sifat: 'Elektif', penjamin: 'BPJS', dpjpAnes: LOCKED_DPJP_ANES }, r), corrections: [] }));
     } finally {
       clearTimeout(timer);
     }
@@ -7656,6 +7949,8 @@ body.pab-auth-locked {
     const btn = document.getElementById('inp_btnAnalyze');
     const origBtnHtml = btn.innerHTML;
     const aiUrl = String(safeStorage.get('pab_v1_ai_url', '') || '').trim();
+    setLiveBanner('analyzing', 'Data sedang dianalisa…');
+
     if (aiUrl && navigator.onLine) {
       btn.disabled = true;
       btn.textContent = 'Menganalisa AI...';
@@ -7670,7 +7965,7 @@ body.pab-auth-locked {
         btn.innerHTML = origBtnHtml;
         const localParsed = splitPatients(cleanNoise(raw)).map(parseSingleBlock);
         applyParsedResults(localParsed, 'Mode Offline / Cadangan');
-        AppCore.toast('Endpoint AI gagal dihubungi, beralih ke analisa lokal otomatis');
+        AppCore.toast('Endpoint AI tidak merespons, beralih ke analisa offline otomatis');
         return;
       }
     }
@@ -7857,28 +8152,103 @@ body.pab-auth-locked {
 
   document.getElementById('inp_multiList').addEventListener('click', e => {
     const b = e.target.closest('button[data-mact]'); if (!b) return;
+    const act = b.getAttribute('data-mact');
     const idx = Number(b.getAttribute('data-midx'));
-    if (b.getAttribute('data-mact') === 'load' && multiQueue[idx]) { fillForm(multiQueue[idx].rec, true); AppCore.toast('Pasien dimuat ke form'); }
-    else if (b.getAttribute('data-mact') === 'drop') { multiQueue.splice(idx, 1); renderMultiCards(); }
+    if (act === 'load' && multiQueue[idx]) {
+      activeMultiIdx = idx;
+      fillForm(multiQueue[idx].rec, true);
+      renderMultiCards();
+      if (typeof window.__pabGoInputStep === 'function') window.__pabGoInputStep(1, false);
+      AppCore.toast('Pasien #' + (idx + 1) + ' dimuat — lengkapi lalu klik Terapkan');
+    } else if (act === 'sync' && multiQueue[idx]) {
+      const tglLahir = document.getElementById('inp_tglLahir').value;
+      const umurManual = document.getElementById('inp_umur').value.trim();
+      multiQueue[idx].rec = Object.assign({}, multiQueue[idx].rec, {
+        tanggal: document.getElementById('inp_tanggal').value || '',
+        jam: document.getElementById('inp_jam').value || '',
+        norm: document.getElementById('inp_norm').value.trim(),
+        nama: document.getElementById('inp_nama').value.trim(),
+        jk: document.getElementById('inp_jk').value || '',
+        tglLahir: tglLahir,
+        umur: umurManual || calcAgeText(tglLahir),
+        sifat: document.getElementById('inp_sifat').value || '',
+        penjamin: (() => {
+          const pv = document.getElementById('inp_penjamin').value || '';
+          return pv === 'Lainnya' ? (document.getElementById('inp_penjaminLain').value.trim() || '') : pv;
+        })(),
+        diagnosis: document.getElementById('inp_diagnosis').value.trim(),
+        tindakan: document.getElementById('inp_tindakan').value.trim(),
+        anestesi: (() => {
+          const av = document.getElementById('inp_anestesi').value || '';
+          return av === 'Lainnya' ? (document.getElementById('inp_anestesiLain').value.trim() || '') : av;
+        })(),
+        asa: document.getElementById('inp_asa').value,
+        dpjp: document.getElementById('inp_dpjp').value.trim(),
+        asisten: document.getElementById('inp_asisten').value.trim(),
+        instrumen: document.getElementById('inp_instrumen').value.trim(),
+        sirkuler: document.getElementById('inp_sirkuler').value.trim(),
+        dpjpAnes: LOCKED_DPJP_ANES,
+        penata: document.getElementById('inp_penata').value.trim(),
+        ruang: document.getElementById('inp_ruang').value.trim(),
+        catatan: document.getElementById('inp_catatan').value.trim()
+      });
+      renderMultiCards();
+      AppCore.toast('Perubahan pasien #' + (idx + 1) + ' diterapkan ke antrean');
+    } else if (act === 'dupkeep' && multiQueue[idx]) {
+      multiQueue[idx].dupConfirmed = true;
+      renderMultiCards();
+      AppCore.toast('Pasien #' + (idx + 1) + ' dikonfirmasi Tetap Input');
+    } else if (act === 'drop') {
+      multiQueue.splice(idx, 1);
+      if (activeMultiIdx === idx) activeMultiIdx = -1;
+      else if (activeMultiIdx > idx) activeMultiIdx--;
+      renderMultiCards();
+      AppCore.toast('Pasien dibatalkan dari antrean');
+    }
   });
-  document.getElementById('inp_btnSaveAllMulti').onclick = () => {
+
+  document.getElementById('inp_btnSaveAllMulti').onclick = async () => {
     if (!multiQueue.length) return;
-    const arr = loadAll();
-    let savedCount = 0;
-    let skippedCount = 0;
-    multiQueue.forEach(item => {
-      if (item.rec.nama || item.rec.norm) {
-        const mOpt = getOptimalMutu();
-        if (item.rec.anestesi === 'Konversi RA - GA') mOpt.a4 = 1;
-        arr.push(Object.assign({ id: 'lap_' + Date.now() + '_' + Math.random().toString(36).slice(2,6), mutu: mOpt }, item.rec));
-        savedCount++;
-      } else {
-        skippedCount++;
-      }
+    const allStore = loadAll();
+    const notReady = multiQueue.find(item => getMissingFieldsForRec(item.rec).length > 0 || (findDupInStore(item.rec, allStore) && !item.dupConfirmed));
+    if (notReady) {
+      AppCore.toast('Masih ada pasien yang belum lengkap atau duplikat belum dikonfirmasi.');
+      renderMultiCards();
+      return;
+    }
+    const newRecs = [];
+    const baseTs = Date.now();
+    multiQueue.forEach((item, idx) => {
+      const mOpt = getOptimalMutu();
+      if (item.rec.anestesi === 'Konversi RA - GA') mOpt.a4 = 1;
+      const cleanRec = Object.assign({
+        id: 'lap_' + (baseTs + idx) + '_' + Math.random().toString(36).slice(2, 6),
+        createdAt: baseTs + idx,
+        mutu: mOpt
+      }, item.rec, { dpjpAnes: LOCKED_DPJP_ANES });
+      newRecs.push(cleanRec);
     });
-    if (savedCount > 0) saveAll(arr);
-    multiQueue = []; renderMultiCards(); renderFeed();
-    AppCore.toast(savedCount + ' pasien disimpan' + (skippedCount ? ' (' + skippedCount + ' tanpa nama/RM dilewati)' : '!'));
+    // Prepend newest on top
+    for (let i = newRecs.length - 1; i >= 0; i--) allStore.unshift(newRecs[i]);
+    saveAll(allStore);
+    multiQueue = [];
+    activeMultiIdx = -1;
+    renderMultiCards();
+    resetForm();
+    refreshDatalists();
+    setLiveBanner(null, '');
+    dpActivePenjamin = '';
+    const dpT = document.getElementById('dp_tahun'); if (dpT) dpT.value = '';
+    const dpB = document.getElementById('dp_bulan'); if (dpB) dpB.value = '';
+    const dpS = document.getElementById('inp_search'); if (dpS) dpS.value = '';
+    renderFeed();
+    AppCore.toast(newRecs.length + ' data pasien berhasil tersimpan!');
+    if (typeof window.__pabGoInputStep === 'function') window.__pabGoInputStep(1, false);
+    if (window.AppCore && typeof AppCore.switchTab === 'function') AppCore.switchTab('pasien');
+    // Sinkronkan batch ke Google Apps Script (save_batch) di latar belakang bila online
+    sendBatchToServer(newRecs).then(res => {
+      if (res && res.synced) AppCore.toast('Tersinkron ke Google Sheets (' + res.count + ' pasien)');
+    });
   };
   document.getElementById('inp_form').addEventListener('submit', e => { e.preventDefault(); saveCurrentForm(); });
   document.getElementById('inp_btnQuickSave').onclick = () => {
