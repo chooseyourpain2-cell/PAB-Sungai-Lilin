@@ -3796,6 +3796,1740 @@ body.pab-auth-locked {
 }
 </style>
 
+
+<style id="pabBerandaDualPillStyle">
+#pane-beranda .bdp-hero {
+  padding: 12px 14px !important;
+  margin-bottom: 12px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(240,249,255,0.88) 55%, rgba(245,243,255,0.88) 100%) !important;
+  border: 1px solid rgba(255,255,255,0.95) !important;
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.14) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  text-align: left !important;
+}
+#pane-beranda .bdp-top-pills {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+#pane-beranda .bdp-pill-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(196, 181, 253, 0.55) !important;
+  border-radius: 999px !important;
+  padding: 0 !important;
+  height: 42px !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.08) !important;
+  transition: border-color .18s ease, box-shadow .18s ease !important;
+}
+#pane-beranda .bdp-pill-wrap:focus-within {
+  border-color: #7C3AED !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15) !important;
+}
+#pane-beranda .bdp-pill-ico {
+  position: absolute !important;
+  left: 13px !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #6D28D9 !important;
+  pointer-events: none !important;
+}
+#pane-beranda .bdp-pill-chev {
+  position: absolute !important;
+  right: 12px !important;
+  width: 15px !important;
+  height: 15px !important;
+  color: #64748B !important;
+  pointer-events: none !important;
+}
+#pane-beranda .bdp-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  padding: 0 32px 0 36px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: #0F172A !important;
+  cursor: pointer !important;
+  text-overflow: ellipsis !important;
+}
+#pane-beranda .bdp-compact-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+  padding-top: 2px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.20) !important;
+}
+#pane-beranda .bdp-title-col {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px 10px !important;
+  min-width: 0 !important;
+}
+#pane-beranda .bdp-title {
+  margin: 0 !important;
+  font-size: 16.5px !important;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  color: #0F172A !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#pane-beranda .bdp-sub {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #64748B !important;
+  margin-top: 1px !important;
+}
+#pane-beranda .bdp-chip {
+  font-size: 10.5px !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(237, 233, 254, 0.72) !important;
+  color: #5B21B6 !important;
+  font-weight: 700 !important;
+}
+#pane-beranda .bdp-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+#pane-beranda .bdp-btn-reset {
+  border-radius: 999px !important;
+  padding: 6px 11px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(203, 213, 225, 0.85) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #475569 !important;
+}
+#pane-beranda .bdp-btn-print {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  border-radius: 999px !important;
+  padding: 6px 13px !important;
+  font-size: 11.8px !important;
+  font-weight: 800 !important;
+}
+#pane-beranda .bdp-kpis {
+  margin-top: 2px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+@media (max-width: 480px) {
+  #pane-beranda .bdp-hero { padding: 10px 11px !important; gap: 8px !important; }
+  #pane-beranda .bdp-pill-wrap { height: 40px !important; }
+  #pane-beranda .bdp-select { font-size: 12.8px !important; padding: 0 28px 0 33px !important; }
+  #pane-beranda .bdp-title { font-size: 15px !important; }
+  #pane-beranda .bdp-btn-print { padding: 6px 11px !important; font-size: 11.2px !important; }
+}
+@media print {
+  #pane-beranda .bdp-top-pills,
+  #pane-beranda .bdp-actions { display: none !important; }
+}
+</style>
+
+
+<style id="pabHeroSplineStyle">
+#pane-beranda #beranda_kpis {
+  display: block !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  margin-bottom: 14px !important;
+}
+#pane-beranda .pgt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+#pane-beranda .pgt-card {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(255,255,255,0.98) 0%, rgba(248,250,252,0.95) 55%, rgba(245,243,255,0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.18), 0 3px 12px rgba(99, 102, 241, 0.07);
+  padding: 16px 16px 14px;
+  overflow: hidden;
+}
+#pane-beranda .pgt-card::before {
+  content: '';
+  position: absolute;
+  top: -42px;
+  right: -36px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167,139,250,0.18) 0%, rgba(255,255,255,0) 72%);
+  pointer-events: none;
+}
+#pane-beranda .pgt-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+}
+#pane-beranda .pgt-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+#pane-beranda .pgt-period-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(124,58,237,0.10);
+  color: #6D28D9;
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#pane-beranda .pgt-big-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+#pane-beranda .pgt-big {
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+#pane-beranda .pgt-unit {
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748B;
+}
+#pane-beranda .pgt-peak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(236,72,153,0.12), rgba(139,92,246,0.12));
+  color: #7E22CE;
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#pane-beranda .pgt-mode-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(241, 245, 249, 0.9);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+#pane-beranda .pgt-mode-btn {
+  border: 0;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+#pane-beranda .pgt-mode-btn i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+#pane-beranda .pgt-mode-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.14);
+}
+#pane-beranda .pgt-chart-stage {
+  position: relative;
+  width: 100%;
+  margin: 4px 0 2px;
+  z-index: 2;
+}
+#pane-beranda .pgt-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: pan-y;
+}
+#pane-beranda .pgt-line-draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: pgtLineReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes pgtLineReveal {
+  to { stroke-dashoffset: 0; }
+}
+#pane-beranda .pgt-peak-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pgtPeakPulse 2.1s ease-out infinite;
+}
+@keyframes pgtPeakPulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+#pane-beranda .pgt-series-dim {
+  opacity: 0.14 !important;
+  transition: opacity 0.25s ease;
+}
+#pane-beranda .pgt-series-focus {
+  opacity: 1 !important;
+  transition: opacity 0.25s ease;
+}
+#pane-beranda .pgt-tooltip {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 148px;
+  padding: 8px 11px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #F8FAFC;
+  font-size: 11px;
+  line-height: 1.4;
+  box-shadow: 0 10px 26px -8px rgba(15, 23, 42, 0.38);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 6;
+  backdrop-filter: blur(8px);
+}
+#pane-beranda .pgt-tooltip.show {
+  opacity: 1;
+}
+#pane-beranda .pgt-tt-head {
+  font-weight: 800;
+  color: #E9D5FF;
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+#pane-beranda .pgt-tt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+#pane-beranda .pgt-tt-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+#pane-beranda .pgt-hit {
+  cursor: pointer;
+}
+#pane-beranda .pgt-micro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-top: 9px;
+  margin-top: 6px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.28);
+  font-size: 11px;
+  color: #475569;
+  font-weight: 600;
+}
+#pane-beranda .pgt-micro-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#pane-beranda .pgt-micro-item b {
+  color: #0F172A;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#pane-beranda .pgt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+#pane-beranda .pgt-d-violet { background: #8B5CF6; }
+#pane-beranda .pgt-d-mint   { background: #10B981; }
+#pane-beranda .pgt-d-rose   { background: #F43F5E; }
+#pane-beranda .pgt-d-sky    { background: #0EA5E9; }
+#pane-beranda .pgt-d-amber  { background: #F59E0B; }
+#pane-beranda .pgt-d-slate  { background: #94A3B8; }
+
+/* 2-col Donut Ring Row */
+#pane-beranda .pgt-donut-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#pane-beranda .pgt-card-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#pane-beranda .pgt-card-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94A3B8;
+}
+#pane-beranda .pgt-donut-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#pane-beranda .pgt-donut-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+#pane-beranda .pgt-donut-wrap svg {
+  width: 96px;
+  height: 96px;
+  transform: rotate(-90deg);
+}
+#pane-beranda .pgt-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#pane-beranda .pgt-donut-pct {
+  font-size: 17px;
+  font-weight: 900;
+  color: #0F172A;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+#pane-beranda .pgt-donut-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #64748B;
+  margin-top: 2px;
+}
+#pane-beranda .pgt-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+#pane-beranda .pgt-leg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+}
+#pane-beranda .pgt-leg-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#pane-beranda .pgt-leg-val {
+  font-weight: 800;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#pane-beranda .pgt-leg-val small {
+  font-weight: 600;
+  color: #64748B;
+  font-size: 10px;
+}
+
+/* Capsule bar chart */
+#pane-beranda .pgt-bar-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  align-items: end;
+  height: 112px;
+  padding-top: 18px;
+}
+#pane-beranda .pgt-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  cursor: pointer;
+}
+#pane-beranda .pgt-bar-num {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 3px;
+  font-variant-numeric: tabular-nums;
+  min-height: 12px;
+}
+#pane-beranda .pgt-bar-col.is-peak .pgt-bar-num {
+  color: #BE185D;
+}
+#pane-beranda .pgt-bar-track {
+  width: 100%;
+  max-width: 22px;
+  flex: 1;
+  background: rgba(226, 232, 240, 0.55);
+  border-radius: 999px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+#pane-beranda .pgt-bar-fill {
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #A78BFA 0%, #6366F1 100%);
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+#pane-beranda .pgt-bar-col.is-peak .pgt-bar-fill {
+  background: linear-gradient(180deg, #F472B6 0%, #8B5CF6 100%);
+}
+#pane-beranda .pgt-bar-col:hover .pgt-bar-fill {
+  filter: brightness(1.08);
+}
+#pane-beranda .pgt-bar-lbl {
+  margin-top: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94A3B8;
+}
+#pane-beranda .pgt-bar-col.is-peak .pgt-bar-lbl {
+  color: #7C3AED;
+  font-weight: 800;
+}
+
+@media (max-width: 580px) {
+  #pane-beranda .pgt-donut-grid {
+    grid-template-columns: 1fr;
+  }
+  #pane-beranda .pgt-big {
+    font-size: 33px;
+  }
+  #pane-beranda .pgt-card {
+    padding: 14px 13px 12px;
+    border-radius: 20px;
+  }
+  #pane-beranda .pgt-bar-grid {
+    gap: 3px;
+    height: 98px;
+  }
+}
+@media print {
+  #pane-beranda .pgt-mode-pills,
+  #pane-beranda .pgt-tooltip {
+    display: none !important;
+  }
+  #pane-beranda .pgt-card {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+  }
+}
+
+#pane-beranda .pgt-year-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(14,165,233,0.11);
+  color: #0369A1;
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#pane-beranda .pgt-mode-pills {
+  flex-wrap: wrap;
+  max-width: 100%;
+  border-radius: 16px;
+}
+#pane-beranda .pgt-donut-single {
+  display: block;
+}
+#pane-beranda .pgt-donut-single .pgt-donut-body {
+  justify-content: flex-start;
+  gap: 20px;
+}
+#pane-beranda .pgt-donut-single .pgt-donut-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+#pane-beranda .pgt-donut-single .pgt-leg-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(241,245,249,0.75);
+  border: 1px solid rgba(226,232,240,0.85);
+}
+@media (max-width: 580px) {
+  #pane-beranda .pgt-donut-single .pgt-donut-body {
+    gap: 14px;
+  }
+  #pane-beranda .pgt-donut-single .pgt-donut-legend {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  #pane-beranda .pgt-donut-single .pgt-leg-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 10px;
+  }
+}
+</style>
+
+
+<style id="pabBerandaCleanTabsStyle">
+#pane-beranda .bct-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 6px !important;
+  padding: 5px !important;
+  margin: 0 0 12px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.16) !important;
+}
+#pane-beranda .bct-tab {
+  appearance: none !important;
+  border: none !important;
+  background: transparent !important;
+  color: #475569 !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#pane-beranda .bct-tab svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+#pane-beranda .bct-tab.active {
+  background: linear-gradient(135deg, #0EA5E9 0%, #8B5CF6 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.30) !important;
+}
+#pane-beranda .bct-panel {
+  display: none !important;
+}
+#pane-beranda .bct-panel.active {
+  display: block !important;
+  animation: bctFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@keyframes bctFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#pane-beranda .bct-sec-head {
+  margin-top: 2px !important;
+}
+@media print {
+  #pane-beranda .bct-tabs { display: none !important; }
+  #pane-beranda .bct-panel { display: block !important; }
+}
+</style>
+
+<style id="pabPasienHubStyle">
+#pane-pasien .dp-hub-hero {
+  background: linear-gradient(155deg, rgba(255,255,255,0.97) 0%, rgba(248,250,252,0.94) 58%, rgba(245,243,255,0.91) 100%);
+  border: 1px solid rgba(255,255,255,0.96);
+  border-radius: 22px;
+  padding: 14px 16px 14px;
+  box-shadow: 0 12px 28px -16px rgba(15,23,42,0.16), 0 2px 10px rgba(99,102,241,0.06);
+  margin-bottom: 12px;
+}
+#pane-pasien .dp-top-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+#pane-pasien .dp-pill-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(203,213,225,0.8);
+  border-radius: 999px;
+  padding: 0 12px;
+  height: 42px;
+  box-shadow: 0 4px 12px -6px rgba(15,23,42,0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#pane-pasien .dp-pill-wrap:focus-within {
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+}
+#pane-pasien .dp-pill-ico {
+  width: 16px;
+  height: 16px;
+  color: #7C3AED;
+  flex-shrink: 0;
+  margin-right: 7px;
+}
+#pane-pasien .dp-pill-chev {
+  width: 15px;
+  height: 15px;
+  color: #64748B;
+  pointer-events: none;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+#pane-pasien .dp-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+  outline: none;
+  cursor: pointer;
+}
+#pane-pasien .dp-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+#pane-pasien .dp-title-col h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#pane-pasien .dp-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(124,58,237,0.10);
+  color: #6D28D9;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#pane-pasien .dp-sub-chip {
+  display: inline-flex;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+}
+#pane-pasien .dp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#pane-pasien .dp-print-menu-wrap {
+  position: relative;
+}
+#pane-pasien .dp-print-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  box-shadow: 0 6px 16px -6px rgba(99,102,241,0.55) !important;
+  cursor: pointer;
+}
+#pane-pasien .dp-print-dropdown {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  min-width: 224px;
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.98);
+  border: 1px solid rgba(226,232,240,0.95);
+  box-shadow: 0 18px 36px -14px rgba(15,23,42,0.24);
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  backdrop-filter: blur(12px);
+}
+#pane-pasien .dp-print-dropdown.open {
+  display: flex;
+}
+#pane-pasien .dp-print-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 9px 11px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1E293B;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+#pane-pasien .dp-print-item:hover {
+  background: rgba(124,58,237,0.09);
+  color: #5B21B6;
+}
+#pane-pasien .dp-print-item svg {
+  width: 15px;
+  height: 15px;
+  color: #7C3AED;
+  flex-shrink: 0;
+}
+
+/* Search + Dynamic Penjamin Chips */
+#pane-pasien .dp-toolbar-card {
+  background: rgba(255,255,255,0.94);
+  border: 1px solid rgba(226,232,240,0.85);
+  border-radius: 20px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 20px -14px rgba(15,23,42,0.12);
+}
+#pane-pasien .dp-search-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #F8FAFC;
+  border: 1px solid rgba(203,213,225,0.85);
+  border-radius: 999px;
+  padding: 0 14px;
+  height: 40px;
+  margin-bottom: 10px;
+}
+#pane-pasien .dp-search-pill:focus-within {
+  background: #FFFFFF;
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.11);
+}
+#pane-pasien .dp-search-pill svg {
+  width: 16px;
+  height: 16px;
+  color: #7C3AED;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+#pane-pasien .dp-search-pill input {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  font-size: 13px;
+  color: #0F172A;
+  outline: none;
+}
+#pane-pasien .dp-pj-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+#pane-pasien .dp-pj-chips::-webkit-scrollbar { display: none; }
+#pane-pasien .dp-pj-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(203,213,225,0.85);
+  background: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+#pane-pasien .dp-pj-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+#pane-pasien .dp-pj-chip b {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(241,245,249,0.95);
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+#pane-pasien .dp-pj-chip.active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 5px 14px -6px rgba(15,23,42,0.45);
+}
+#pane-pasien .dp-pj-chip.active b {
+  background: rgba(255,255,255,0.20);
+  color: #FFFFFF;
+}
+
+/* Elevated Patient Cards */
+#pane-pasien .dp-pt-card {
+  position: relative;
+  background: linear-gradient(160deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid rgba(226,232,240,0.9);
+  border-radius: 18px;
+  padding: 13px 14px 11px 17px;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 18px -12px rgba(15,23,42,0.14);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#pane-pasien .dp-pt-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -14px rgba(15,23,42,0.18);
+}
+#pane-pasien .dp-pt-stripe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4.5px;
+}
+#pane-pasien .dp-stripe-el { background: linear-gradient(180deg, #34D399, #059669); }
+#pane-pasien .dp-stripe-cito { background: linear-gradient(180deg, #FB7185, #E11D48); }
+#pane-pasien .dp-pt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+#pane-pasien .dp-pt-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+#pane-pasien .dp-pt-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #64748B;
+  font-weight: 600;
+}
+#pane-pasien .dp-rm-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(241,245,249,0.95);
+  color: #334155;
+  font-weight: 800;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+#pane-pasien .dp-pj-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+#pane-pasien .dp-pt-proc {
+  margin-top: 8px;
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.38;
+}
+#pane-pasien .dp-pt-dx {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #64748B;
+}
+#pane-pasien .dp-pt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(203,213,225,0.65);
+}
+#pane-pasien .dp-pt-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#pane-pasien .dp-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(241,245,249,0.95);
+  color: #475569;
+}
+#pane-pasien .dp-tag-el { background: rgba(16,185,129,0.12); color: #047857; }
+#pane-pasien .dp-tag-cito { background: rgba(244,63,94,0.12); color: #BE123C; }
+#pane-pasien .dp-tag-anes { background: rgba(14,165,233,0.11); color: #0369A1; }
+#pane-pasien .dp-tag-asa { background: rgba(139,92,246,0.11); color: #6D28D9; }
+#pane-pasien .dp-pt-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#pane-pasien .dp-pt-acts .btn-sm {
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+}
+#pane-pasien .dp-safe-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(248,250,252,0.85);
+  border: 1px dashed rgba(203,213,225,0.8);
+  font-size: 11px;
+  color: #64748B;
+}
+@media (max-width: 480px) {
+  #pane-pasien .dp-hub-hero { padding: 12px 12px; border-radius: 20px; }
+  #pane-pasien .dp-pt-card { padding: 11px 11px 10px 15px; }
+  #pane-pasien .dp-print-dropdown { right: 0; left: auto; min-width: 210px; }
+}
+</style>
+<style id="pabInputCleanStyle">
+#pane-input .pic-hero {
+  text-align: center;
+  padding: 6px 8px 10px;
+}
+#pane-input .pic-hero h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: #0F172A;
+}
+#pane-input .pic-cmd-shell {
+  border-radius: 24px;
+  padding: 2px;
+  background: linear-gradient(125deg, #38BDF8 0%, #8B5CF6 50%, #F472B6 100%);
+  box-shadow: 0 14px 32px -18px rgba(99,102,241,0.42);
+  margin-bottom: 12px;
+}
+#pane-input .pic-cmd-inner {
+  border-radius: 22px;
+  background: rgba(255,255,255,0.97);
+  padding: 12px 13px 10px;
+}
+#pane-input .pic-cmd-inner .cmd-textarea {
+  min-height: 78px !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  border-radius: 14px !important;
+  background: #F8FAFC !important;
+  border: 1px solid rgba(203,213,225,0.75) !important;
+  padding: 10px 12px !important;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+#pane-input .pic-cmd-inner .cmd-textarea:focus {
+  background: #FFFFFF !important;
+  border-color: #7C3AED !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+}
+#pane-input .pic-cmd-ft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+}
+#pane-input .pic-note {
+  margin-top: 7px;
+  font-size: 10.5px;
+  color: #64748B;
+  text-align: center;
+}
+
+/* Slim 3-Stat Strip replacing bulky 7 boxes */
+#pane-input .pic-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#pane-input .pic-stat-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(226,232,240,0.88);
+  box-shadow: 0 4px 12px -8px rgba(15,23,42,0.12);
+  font-size: 11.5px;
+  color: #475569;
+  font-weight: 700;
+}
+#pane-input .pic-stat-pill strong {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+#pane-input .pic-stat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Form Wrapper & 4 Pastel-Accented Section Cards */
+#pane-input .pic-form-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+#pane-input .pic-form-hdr h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+#pane-input .pic-sec-card {
+  position: relative;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.97);
+  border: 1px solid rgba(226,232,240,0.9);
+  padding: 13px 14px 14px;
+  margin-bottom: 11px;
+  box-shadow: 0 8px 22px -16px rgba(15,23,42,0.15);
+  overflow: hidden;
+}
+#pane-input .pic-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(203,213,225,0.7);
+}
+#pane-input .pic-sec-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+#pane-input .pic-sec-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0F172A;
+}
+#pane-input .pic-sec-sub {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #94A3B8;
+}
+#pane-input .pic-n1 { background: linear-gradient(135deg, #8B5CF6, #6366F1); }
+#pane-input .pic-n2 { background: linear-gradient(135deg, #0EA5E9, #0284C7); }
+#pane-input .pic-n3 { background: linear-gradient(135deg, #10B981, #059669); }
+#pane-input .pic-n4 { background: linear-gradient(135deg, #F59E0B, #EC4899); }
+
+/* Sticky Save Bar */
+#pane-input .pic-sticky-save {
+  position: sticky;
+  bottom: 72px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(203,213,225,0.85);
+  box-shadow: 0 12px 30px -12px rgba(15,23,42,0.28);
+  backdrop-filter: blur(12px);
+}
+#pane-input .pic-sticky-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.25;
+}
+#pane-input .pic-sticky-save #inp_btnSave {
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6) !important;
+  box-shadow: 0 6px 16px -6px rgba(99,102,241,0.55) !important;
+}
+#pane-input .pic-hidden-stats {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  #pane-input .pic-hero h1 { font-size: 20px; }
+  #pane-input .pic-stat-pill { padding: 7px 6px; font-size: 10.5px; gap: 4px; }
+  #pane-input .pic-stat-pill strong { font-size: 13.5px; }
+  #pane-input .pic-sec-card { padding: 12px 12px 13px; border-radius: 18px; }
+  #pane-input .pic-sticky-save { bottom: 68px; }
+}
+</style>
+<style id="pabInputStepperStyle">
+#pane-input .pis-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 18px;
+  background: rgba(241, 245, 249, 0.94);
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  margin-bottom: 12px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+#pane-input .pis-step-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 13px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  color: #64748B;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+#pane-input .pis-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(203, 213, 225, 0.7);
+  color: #475569;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+#pane-input .pis-step-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 5px 14px -6px rgba(15, 23, 42, 0.18);
+}
+#pane-input .pis-step-btn.active .pis-step-num {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px -3px rgba(99, 102, 241, 0.55);
+}
+#pane-input .pis-step-btn.has-data:not(.active) .pis-step-num {
+  background: rgba(16, 185, 129, 0.16);
+  color: #047857;
+}
+#pane-input .pis-step-panel {
+  display: none;
+  animation: pisFadeSlide 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#pane-input .pis-step-panel.active {
+  display: block;
+}
+@keyframes pisFadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#pane-input .pis-nav-bar {
+  position: sticky;
+  bottom: 70px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.26);
+  backdrop-filter: blur(12px);
+}
+#pane-input .pis-nav-btn {
+  border-radius: 999px !important;
+  padding: 9px 16px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+#pane-input .pis-nav-next {
+  background: linear-gradient(135deg, #0EA5E9, #6366F1) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  box-shadow: 0 6px 14px -6px rgba(14, 165, 233, 0.55);
+}
+#pane-input .pis-nav-bar #inp_btnSave {
+  border-radius: 999px !important;
+  padding: 10px 20px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6) !important;
+  box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.55) !important;
+}
+#pane-input .pis-step-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+}
+@media (max-width: 480px) {
+  #pane-input .pis-nav-bar { bottom: 66px; }
+  #pane-input .pis-step-btn { padding: 7px 4px; font-size: 10.5px; }
+}
+</style>
+<style id="pabDosisComboStyle">
+#pane-dosis .dmc-hero {
+  text-align: center;
+  padding: 4px 8px 10px;
+}
+#pane-dosis .dmc-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.10);
+  color: #6D28D9;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+#pane-dosis .dmc-hero h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: -0.025em;
+}
+#pane-dosis .dmc-sticky {
+  background: rgba(255, 255, 255, 0.90) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  border-radius: 22px !important;
+  padding: 12px !important;
+  box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.20), 0 2px 10px rgba(99, 102, 241, 0.06) !important;
+  margin-bottom: 12px !important;
+  transition: padding 0.2s ease, box-shadow 0.2s ease;
+}
+#pane-dosis .dmc-bb-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(245, 243, 255, 0.92) 0%, rgba(239, 246, 255, 0.92) 100%);
+  border: 1px solid rgba(199, 210, 254, 0.65);
+  margin-bottom: 9px;
+}
+#pane-dosis .dmc-bb-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#pane-dosis .dmc-bb-lbl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+#pane-dosis .dmc-bb-lbl label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+}
+#pane-dosis .dmc-ped {
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  background: #FEF3C7 !important;
+  color: #B45309 !important;
+  border: 1px solid #FDE68A !important;
+}
+#pane-dosis .dmc-bb-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#pane-dosis .dmc-step-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.16);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+#pane-dosis .dmc-step-btn:active {
+  transform: scale(0.92);
+  background: #EDE9FE;
+}
+#pane-dosis .dmc-bb-val-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  background: #FFFFFF;
+  border: 1.5px solid #8B5CF6;
+  border-radius: 14px;
+  padding: 4px 10px;
+  box-shadow: 0 4px 12px -6px rgba(139, 92, 246, 0.38);
+}
+#pane-dosis #dosis_bb {
+  border: 0 !important;
+  background: transparent !important;
+  width: 62px !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  color: #0F172A !important;
+  text-align: center !important;
+  padding: 0 !important;
+  outline: none !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#pane-dosis .dmc-bb-unit {
+  font-size: 12px;
+  font-weight: 800;
+  color: #6D28D9;
+}
+#pane-dosis .dmc-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+#pane-dosis .dmc-preset {
+  border: 1px solid rgba(199, 210, 254, 0.8);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 4px 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+#pane-dosis .dmc-preset.active {
+  background: #6D28D9;
+  border-color: #6D28D9;
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px -4px rgba(109, 40, 217, 0.55);
+}
+#pane-dosis .dmc-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 9px;
+}
+#pane-dosis .dmc-pill-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  border-radius: 999px !important;
+  padding: 8px 8px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+#pane-dosis .dmc-pill-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+#pane-dosis .dmc-print-btn {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  box-shadow: 0 6px 14px -6px rgba(99, 102, 241, 0.52) !important;
+}
+#pane-dosis .dmc-subtabs {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(241, 245, 249, 0.95) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+}
+#pane-dosis .dmc-subtabs .dm-stab {
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 6px 4px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #64748B !important;
+  transition: all 0.18s ease !important;
+}
+#pane-dosis .dmc-subtabs .dm-stab.active {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Search + Category Chips (Option 3) */
+#pane-dosis .dmc-filter-bar {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 18px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.14);
+}
+#pane-dosis .dmc-search-pill {
+  display: flex;
+  align-items: center;
+  background: #F8FAFC;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 999px;
+  padding: 0 13px;
+  height: 38px;
+  margin-bottom: 8px;
+}
+#pane-dosis .dmc-search-pill:focus-within {
+  background: #FFFFFF;
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.11);
+}
+#pane-dosis .dmc-search-pill svg {
+  width: 15px;
+  height: 15px;
+  color: #7C3AED;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+#pane-dosis .dmc-search-pill input {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  font-size: 12.5px;
+  color: #0F172A;
+  outline: none;
+}
+#pane-dosis .dmc-cat-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+#pane-dosis .dmc-cat-chips::-webkit-scrollbar { display: none; }
+#pane-dosis .dmc-cat-chip {
+  flex-shrink: 0;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+#pane-dosis .dmc-cat-chip.active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+
+/* ISO Color-Coded Responsive 2-Column Drug Grid (Option 2) */
+#pane-dosis .dm-grp {
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 8px 20px -15px rgba(15, 23, 42, 0.14) !important;
+  margin-bottom: 12px !important;
+  overflow: hidden;
+}
+#pane-dosis .dm-grp > summary {
+  padding: 11px 14px !important;
+  font-weight: 800 !important;
+  color: #0F172A !important;
+  background: linear-gradient(90deg, rgba(248, 250, 252, 0.95), rgba(245, 243, 255, 0.6)) !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+}
+#pane-dosis .dm-grp-body {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  padding: 10px !important;
+}
+#pane-dosis .dm-drug-card {
+  border-radius: 15px !important;
+  border: 1px solid rgba(226, 232, 240, 0.92) !important;
+  border-left-width: 5px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.15) !important;
+  padding: 10px 11px !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+  margin-bottom: 0 !important;
+}
+#pane-dosis .dm-drug-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* Compact scroll state */
+#pane-dosis .dmc-sticky.is-compact .dmc-presets,
+#pane-dosis .dmc-sticky.is-compact .dmc-actions {
+  display: none !important;
+}
+#pane-dosis .dmc-sticky.is-compact {
+  padding: 8px 10px !important;
+}
+#pane-dosis .dmc-sticky.is-compact .dmc-bb-hero {
+  margin-bottom: 6px;
+  padding: 6px 10px;
+}
+
+@media (max-width: 540px) {
+  #pane-dosis .dm-grp-body {
+    grid-template-columns: 1fr !important;
+  }
+  #pane-dosis .dmc-subtabs .dm-stab {
+    font-size: 10.5px !important;
+    padding: 6px 2px !important;
+  }
+}
+@media print {
+  #pane-dosis .dmc-filter-bar,
+  #pane-dosis .dmc-presets,
+  #pane-dosis .dmc-step-btn {
+    display: none !important;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -3834,57 +5568,88 @@ body.pab-auth-locked {
   <main class="content">
     <!-- ==================== PANE: BERANDA ==================== -->
     <section class="tab-pane" id="pane-beranda">
-      <div class="beranda-hero">
-        <h1>Grafik Kinerja dan Mutu<span class="bh-sub">Pelayanan Anestesi dan Bedah</span></h1>
-        <div class="beranda-period-bar">
-          <select id="b_tahun" aria-label="Filter Tahun"><option value="">Semua Tahun</option></select>
-          <select id="b_bulan" aria-label="Filter Bulan">
-            <option value="">Semua Bulan</option>
-            <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
-            <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
-            <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
-            <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
-          </select>
-          <button type="button" class="btn btn-sm btn-ghost" id="b_reset" style="border-radius:999px;">Reset</button>
+      <div class="beranda-hero bdp-hero">
+        <!-- BARIS PALING ATAS: TEPAT 2 TOMBOL SIMETRIS (Kiri: Bulan | Kanan: Tahun) -->
+        <div class="bdp-top-pills" role="group" aria-label="Filter Periode Beranda">
+          <div class="bdp-pill-wrap">
+            <svg class="bdp-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <select id="b_bulan" class="bdp-select" aria-label="Filter Bulan">
+              <option value="">Semua Bulan</option>
+              <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
+              <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
+              <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
+              <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+            </select>
+            <svg class="bdp-pill-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <div class="bdp-pill-wrap">
+            <svg class="bdp-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <select id="b_tahun" class="bdp-select" aria-label="Filter Tahun"><option value="">Semua Tahun</option></select>
+            <svg class="bdp-pill-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
         </div>
-        <div class="beranda-hero-meta">
-          <span class="active-filter-chip" id="beranda_filterInfo">Memuat...</span>
-          <button type="button" class="btn btn-sm btn-primary" id="btnPrintGrafikBeranda" style="border-radius:999px;padding:6px 16px;">Print Grafik</button>
+
+        <!-- BARIS RINGKAS: Judul + Info Filter + Aksi (Reset & Print Grafik) -->
+        <div class="bdp-compact-bar">
+          <div class="bdp-title-col">
+            <h1 class="bdp-title">Kinerja &amp; Mutu PAB<span class="bh-sub bdp-sub">Pelayanan Anestesi dan Bedah</span></h1>
+            <span class="active-filter-chip bdp-chip" id="beranda_filterInfo">Memuat...</span>
+          </div>
+          <div class="bdp-actions">
+            <button type="button" class="btn btn-sm btn-ghost bdp-btn-reset" id="b_reset" title="Reset Filter">Reset</button>
+            <button type="button" class="btn btn-sm btn-primary bdp-btn-print" id="btnPrintGrafikBeranda">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print Grafik</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="beranda-kpis" id="beranda_kpis"></div>
+      <div class="bct-tabs" role="tablist" aria-label="Tampilan Beranda">
+        <button type="button" class="bct-tab active" data-bct="tren" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span>Tren</span>
+        </button>
+        <button type="button" class="bct-tab" data-bct="mutu" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Mutu</span>
+        </button>
+        <button type="button" class="bct-tab" data-bct="tim" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Tim</span>
+        </button>
+      </div>
 
-      <div class="beranda-sec-title">Grafik &amp; Capaian Mutu</div>
-      <div class="beranda-charts-grid" id="beranda_charts"></div>
+      <div class="bct-panel active" data-bct-panel="tren">
+        <div class="beranda-kpis bdp-kpis" id="beranda_kpis"></div>
+      </div>
 
-      <div class="beranda-sec-title">Rekap Beban Kerja Tim Operasi</div>
-      <div id="beranda_breakdowns"></div>
+      <div class="bct-panel" data-bct-panel="mutu">
+        <div class="beranda-sec-title bct-sec-head">Grafik &amp; Capaian Mutu</div>
+        <div class="beranda-charts-grid" id="beranda_charts"></div>
+      </div>
+
+      <div class="bct-panel" data-bct-panel="tim">
+        <div class="beranda-sec-title bct-sec-head">Rekap Beban Kerja Tim Operasi</div>
+        <div id="beranda_breakdowns"></div>
+      </div>
     </section>
 
     <!-- === [LOCKED: FITUR INPUT v1.0 - JANGAN UBAH DESAIN/STRUKTUR TANPA IZIN] === -->
     <section class="tab-pane active" id="pane-input" data-locked="true">
-      <!-- HERO -->
-      <div class="cmd-hero">
+      <div class="pic-hero">
         <h1>Operasi Apa Hari ini?</h1>
       </div>
 
-      <!-- FLOATING RAINBOW PASTEL COMMAND BAR -->
-      <div class="cmd-bar-shell">
-        <div class="cmd-bar">
-          <textarea id="inp_pasteBox" class="cmd-textarea" placeholder="Tempel laporan anda disini, system akan menganalisis dan menginput data otomatis ke menu input dibawah"></textarea>
-          <div class="cmd-bar-ft">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="sample-chip sky" id="inp_btnPasteClip" style="background:var(--p-sky-soft);border-color:var(--p-sky);color:var(--p-sky-ink);">Tempel Cepat</button>
-
-            </div>
-            <button type="button" class="cmd-go" id="inp_btnAnalyze">
-              Analisa Data &#8594;
-            </button>
+      <!-- CLEAN AI COMMAND BAR -->
+      <div class="pic-cmd-shell">
+        <div class="pic-cmd-inner">
+          <textarea id="inp_pasteBox" class="cmd-textarea" placeholder="Tempel laporan operasi di sini — sistem akan menganalisis &amp; mengisi form otomatis di bawah..."></textarea>
+          <div class="pic-cmd-ft">
+            <button type="button" class="sample-chip sky" id="inp_btnPasteClip" style="background:var(--p-sky-soft);border-color:var(--p-sky);color:var(--p-sky-ink);">Tempel Cepat</button>
+            <button type="button" class="cmd-go" id="inp_btnAnalyze">Analisa Data &#8594;</button>
           </div>
-          <div class="paste-opt-note">
-            Fitur ini lebih optimal jika jaringan anda stabil, namun pada pelaksanaan system fitur tetap optimal walaupun offline.
-          </div>
+          <div class="pic-note">Tetap optimal saat offline maupun online.</div>
         </div>
       </div>
 
@@ -3915,47 +5680,28 @@ body.pab-auth-locked {
         </div>
       </div>
 
-      <!-- PASTEL MINI STATS (7 STATUS BULAN INI) -->
-      <div class="mini-stats-top">
-        <div class="mstat lav">
-          <strong id="inp_statTotalBulan">0</strong>
-          <span>Total Operasi Bulan Ini</span>
-        </div>
-        <div class="mstat sky">
-          <strong id="inp_statAnes">0</strong>
-          <span>Laporan Anestesi</span>
-        </div>
-        <div class="mstat mint">
-          <strong id="inp_statBedah">0</strong>
-          <span>Laporan Bedah</span>
-        </div>
+      
+
+      <!-- SLIM 3-STAT STRIP (semua ID lama tetap terjaga) -->
+      <div class="pic-stat-strip" aria-label="Ringkasan bulan ini">
+        <div class="pic-stat-pill"><span class="pic-stat-dot" style="background:#8B5CF6"></span><span>Bulan Ini</span><strong id="inp_statTotalBulan">0</strong></div>
+        <div class="pic-stat-pill"><span class="pic-stat-dot" style="background:#10B981"></span><span>Elektif</span><strong id="inp_statElektif">0</strong></div>
+        <div class="pic-stat-pill"><span class="pic-stat-dot" style="background:#F43F5E"></span><span>Emergency</span><strong id="inp_statEmergency">0</strong></div>
       </div>
-      <div class="mini-stats-bot">
-        <div class="mstat butter">
-          <strong id="inp_statElektif">0</strong>
-          <span>Elektif</span>
-        </div>
-        <div class="mstat pink">
-          <strong id="inp_statEmergency">0</strong>
-          <span>Emergency</span>
-        </div>
-        <div class="mstat peach">
-          <strong id="inp_statUmum">0</strong>
-          <span>Umum</span>
-        </div>
-        <div class="mstat teal">
-          <strong id="inp_statBpjs">0</strong>
-          <span>BPJS</span>
-        </div>
+      <div class="pic-hidden-stats" aria-hidden="true">
+        <span id="inp_statAnes">0</span>
+        <span id="inp_statBedah">0</span>
+        <span id="inp_statUmum">0</span>
+        <span id="inp_statBpjs">0</span>
       </div>
 
-      <!-- STRUCTURED FORM CARD -->
-      <div class="card">
-        <div class="card-hdr">
-          <h2 class="card-title" id="inp_heading">Konfirmasi Input</h2>
-          <button type="button" class="btn btn-sm" id="inp_btnReset">Reset</button>
-        </div>
-        <div id="inp_dupCard" class="dup-card">
+      <!-- HEADER FORM + 4 SECTIONED CARDS -->
+      <div class="pic-form-hdr">
+        <h2 id="inp_heading">Konfirmasi Input</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="inp_btnReset">Reset</button>
+      </div>
+
+      <div id="inp_dupCard" class="dup-card">
           <strong class="dup-title">Pasien ini sudah diinput, Apakah Tetap Diinput?</strong>
           <div class="dup-existing" id="inp_dupExisting"></div>
           <div class="dup-actions">
@@ -3977,8 +5723,32 @@ body.pab-auth-locked {
           <datalist id="dl_penata"></datalist>
           <datalist id="dl_ruang"></datalist>
 
-          <div class="form-grid">
-            <!-- 1. Sifat Operasi (Paling Atas: Kiri Elektif, Kanan Emergency) -->
+          
+
+          <div class="pis-stepper" role="tablist" aria-label="Langkah Input Pasien">
+            <button type="button" class="pis-step-btn active" data-pis-step="1" role="tab" aria-selected="true">
+              <span class="pis-step-num">1</span>
+              <span>Pasien</span>
+            </button>
+            <button type="button" class="pis-step-btn" data-pis-step="2" role="tab" aria-selected="false">
+              <span class="pis-step-num">2</span>
+              <span>Klinis</span>
+            </button>
+            <button type="button" class="pis-step-btn" data-pis-step="3" role="tab" aria-selected="false">
+              <span class="pis-step-num">3</span>
+              <span>Tim &amp; Mutu</span>
+            </button>
+          </div>
+
+<div class="pis-step-panel active" data-pis-panel="1">
+<div class="pic-sec-card">
+            <div class="pic-sec-head">
+              <span class="pic-sec-num pic-n1">1</span>
+              <span class="pic-sec-title">Identitas &amp; Waktu</span>
+              <span class="pic-sec-sub">Wajib *</span>
+            </div>
+            <div class="form-grid">
+              <!-- 1. Sifat Operasi (Paling Atas: Kiri Elektif, Kanan Emergency) -->
             <div class="field full">
               <label>Sifat Operasi</label>
               <div class="dual-toggle" id="inp_sifatToggle">
@@ -4034,7 +5804,20 @@ body.pab-auth-locked {
               </div>
             </div>
 
-            <!-- 5. Diagnosa & Tindakan -->
+            
+            </div>
+          </div>
+
+          </div>
+<div class="pis-step-panel" data-pis-panel="2">
+<div class="pic-sec-card">
+            <div class="pic-sec-head">
+              <span class="pic-sec-num pic-n2">2</span>
+              <span class="pic-sec-title">Klinis &amp; Anestesi</span>
+              <span class="pic-sec-sub">Dx · Tindakan · ASA</span>
+            </div>
+            <div class="form-grid">
+              <!-- 5. Diagnosa & Tindakan -->
             <div class="field">
               <label for="inp_diagnosis">Diagnosa</label>
               <input type="text" id="inp_diagnosis" list="dl_diagnosis" placeholder="Contoh: Appendicitis Akut">
@@ -4077,8 +5860,30 @@ body.pab-auth-locked {
               <input type="hidden" id="inp_asa" value="">
             </div>
 
-            <!-- 8. Tim Operasi -->
-            <div class="form-sec-title">Tim Operasi</div>
+            <div class="field">
+              <label for="inp_dpjpAnes">Dokter Anestesi</label>
+              <input type="text" id="inp_dpjpAnes" list="dl_dpjpAnes" value="dr. Ignasius Fernandy T, SpAn-TI" placeholder="Nama dokter anestesi">
+            </div>
+            <div class="field">
+              <label for="inp_penata">Penata Anestesi</label>
+              <input type="text" id="inp_penata" list="dl_penata" placeholder="Pilih atau ketik penata anestesi">
+            </div>
+
+            
+            </div>
+          </div>
+
+          </div>
+<div class="pis-step-panel" data-pis-panel="3">
+<div class="pic-sec-card">
+            <div class="pic-sec-head">
+              <span class="pic-sec-num pic-n3">3</span>
+              <span class="pic-sec-title">Tim Operasi &amp; Penjamin</span>
+              <span class="pic-sec-sub">RSUD Sungai Lilin</span>
+            </div>
+            <div class="form-grid">
+              <!-- 8. Tim Operasi -->
+            
             <div class="field">
               <label for="inp_dpjp">Dokter Bedah</label>
               <input type="text" id="inp_dpjp" list="dl_dpjp" placeholder="Nama dokter bedah">
@@ -4094,14 +5899,6 @@ body.pab-auth-locked {
             <div class="field">
               <label for="inp_sirkuler">Sirkuler</label>
               <input type="text" id="inp_sirkuler" list="dl_sirkuler" placeholder="Nama sirkuler">
-            </div>
-            <div class="field">
-              <label for="inp_dpjpAnes">Dokter Anestesi</label>
-              <input type="text" id="inp_dpjpAnes" list="dl_dpjpAnes" placeholder="Nama dokter anestesi">
-            </div>
-            <div class="field">
-              <label for="inp_penata">Penata Anestesi</label>
-              <input type="text" id="inp_penata" list="dl_penata" placeholder="Nama penata anestesi">
             </div>
 
             <!-- 9. Unit Penjamin & Ruang Rawat -->
@@ -4122,7 +5919,18 @@ body.pab-auth-locked {
               <input type="text" id="inp_ruang" list="dl_ruang" placeholder="Contoh: Ruang Bedah / ICU / VK">
             </div>
 
-            <div class="field full">
+            
+            </div>
+          </div>
+
+          <div class="pic-sec-card">
+            <div class="pic-sec-head">
+              <span class="pic-sec-num pic-n4">4</span>
+              <span class="pic-sec-title">Catatan Mutu</span>
+              <span class="pic-sec-sub">Opsional</span>
+            </div>
+            <div class="form-grid">
+              <div class="field full">
               <label>Adakah catatan mutu pelayanan?</label>
               <div class="dual-toggle" id="inp_mutuModeToggle">
                 <button type="button" class="dual-btn elektif active" data-mutumode="tidak">Tidak Ada (Otomatis Optimal)</button>
@@ -4143,68 +5951,93 @@ body.pab-auth-locked {
                 </div>
               </div>
             </div>
+            </div>
           </div>
 
-          <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-            <button type="submit" class="btn btn-primary" id="inp_btnSave" style="padding:11px 24px;font-size:13.5px;">
-              Simpan Laporan
-            </button>
+          </div>
+<div class="pis-nav-bar">
+            <button type="button" class="btn btn-sm btn-ghost pis-nav-btn" id="pisBtnPrev" style="visibility:hidden;">&#8592; Kembali</button>
+            <span class="pis-step-hint" id="pisStepHint">Langkah 1 / 3</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="btn btn-sm pis-nav-btn pis-nav-next" id="pisBtnNext">Lanjut &#8594;</button>
+              <button type="submit" class="btn btn-primary" id="inp_btnSave" style="display:none;">Simpan Laporan</button>
+            </div>
           </div>
         </form>
-      </div>
-
     </section>
     <!-- === [/LOCKED: FITUR INPUT v1.0] === -->
 
     <!-- ==================== PANE: DATA PASIEN ==================== -->
     <section class="tab-pane" id="pane-pasien">
-      <div class="beranda-hero">
-        <div>
-          <h1>Data Pasien &amp; Pusat Print</h1>
-          <p>Kelola seluruh laporan operasi tersimpan, filter per bulan dan tahun, serta cetak laporan resmi. <span class="active-filter-chip" id="dp_filterInfo">Memuat...</span></p>
-        </div>
-        <div class="beranda-print-bar">
-          <button type="button" class="btn btn-sm btn-primary" data-pasienprint="ringkasan">Print Ringkasan &amp; Grafik</button>
-          <button type="button" class="btn btn-sm btn-soft" data-pasienprint="anestesi">Print Laporan Anestesi</button>
-          <button type="button" class="btn btn-sm btn-soft" data-pasienprint="bedah">Print Laporan Bedah</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-hdr">
-          <div>
-            <h2 class="card-title">Daftar Pasien (<span id="inp_count">0</span> / <span id="dp_totalAll">0</span>)</h2>
-            <p class="card-sub">Tersimpan otomatis di perangkat Anda (aman saat offline). Klik Edit untuk mengubah data di menu + Input.</p>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-ghost" id="dp_reset">Reset Filter</button>
-            <button type="button" class="btn btn-sm btn-danger" id="inp_btnClearAll">Hapus Semua</button>
-          </div>
-        </div>
-        <div class="dp-filter-row">
-          <div class="bf-field">
-            <label for="dp_tahun">Tahun</label>
-            <select id="dp_tahun"><option value="">Semua Tahun</option></select>
-          </div>
-          <div class="bf-field">
-            <label for="dp_bulan">Bulan</label>
-            <select id="dp_bulan">
+      <div class="dp-hub-hero">
+        <!-- BARIS PALING ATAS: 2 Pill Simetris seragam dengan Beranda (Kiri: Bulan | Kanan: Tahun) -->
+        <div class="dp-top-pills" role="group" aria-label="Filter Periode Data Pasien">
+          <div class="dp-pill-wrap">
+            <svg class="dp-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <select id="dp_bulan" class="dp-select" aria-label="Filter Bulan">
               <option value="">Semua Bulan</option>
               <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
               <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
               <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
               <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
             </select>
+            <svg class="dp-pill-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </div>
-          <div class="bf-field dp-search-col">
-            <label for="inp_search">Cari Pasien</label>
-            <div class="search-wrap" style="margin-bottom:0;">
-              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/></svg>
-              <input type="text" id="inp_search" placeholder="Nama, No. RM, tindakan, diagnosa, dokter...">
+          <div class="dp-pill-wrap">
+            <svg class="dp-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <select id="dp_tahun" class="dp-select" aria-label="Filter Tahun"><option value="">Semua Tahun</option></select>
+            <svg class="dp-pill-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <!-- Baris Judul + Reset + 1 Dropdown Cetak -->
+        <div class="dp-compact-bar">
+          <div class="dp-title-col">
+            <h1>Data Pasien <span class="dp-count-badge"><span id="inp_count">0</span> / <span id="dp_totalAll">0</span></span></h1>
+            <span class="active-filter-chip dp-sub-chip" id="dp_filterInfo">Memuat...</span>
+          </div>
+          <div class="dp-actions">
+            <button type="button" class="btn btn-sm btn-ghost" id="dp_reset" title="Reset Filter">Reset</button>
+            <div class="dp-print-menu-wrap">
+              <button type="button" class="btn btn-sm dp-print-trigger" id="dp_printMenuBtn" aria-expanded="false" aria-haspopup="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>Cetak</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="dp-print-dropdown" id="dp_printDropdown" role="menu">
+                <button type="button" class="dp-print-item" data-pasienprint="ringkasan" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+                  <span>Ringkasan &amp; Grafik</span>
+                </button>
+                <button type="button" class="dp-print-item" data-pasienprint="anestesi" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                  <span>Laporan Anestesi</span>
+                </button>
+                <button type="button" class="dp-print-item" data-pasienprint="bedah" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+                  <span>Laporan Bedah</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
-        <div id="inp_feedWrap"></div>
+      </div>
+
+      <!-- Bar Pencarian Kapsul + Chip Filter Cepat Penjamin Dinamis -->
+      <div class="dp-toolbar-card">
+        <div class="dp-search-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="inp_search" placeholder="Cari nama pasien, No. RM, tindakan, diagnosa, dokter...">
+        </div>
+        <div class="dp-pj-chips" id="dp_pjChips" role="group" aria-label="Filter cepat penjamin"></div>
+      </div>
+
+      <div id="inp_feedWrap"></div>
+
+      <!-- Footer Aman: Hapus Semua dipisahkan dari Reset -->
+      <div class="dp-safe-footer">
+        <span>Data tersimpan otomatis di perangkat Anda (aman saat offline).</span>
+        <button type="button" class="btn btn-sm btn-danger" id="inp_btnClearAll">Hapus Semua Data</button>
       </div>
     </section>
 
@@ -4212,24 +6045,54 @@ body.pab-auth-locked {
     <!-- ==================== PANE: DOSIS OBAT (ISOLATED .dm-* MODULE) ==================== -->
     <section class="tab-pane" id="pane-dosis">
       <div class="dm-root" id="dm_root">
-        <div class="dm-hero">
-          <h1>Hitung Dosis Obat Anestesi Disini</h1>
+        <div class="dmc-hero">
+          <div class="dmc-hero-eyebrow">Rapid-OK Dosing Deck</div>
+          <h1>Dosis Obat Anestesi</h1>
         </div>
 
-        <div class="dm-sticky">
-          <div class="dm-top-row">
-            <div class="dm-bb-box">
-              <label for="dosis_bb">BB (kg)</label>
-              <input type="number" id="dosis_bb" min="0.5" max="250" step="0.1" value="60" inputmode="decimal">
-              <span id="dosis_pedBadge" class="dm-ped-badge" style="display:none;">Pediatrik</span>
+        <div class="dm-sticky dmc-sticky">
+          <!-- Hero BB Control (Option 1 + 3 compact dock) -->
+          <div class="dmc-bb-hero">
+            <div class="dmc-bb-main">
+              <div class="dmc-bb-lbl">
+                <label for="dosis_bb">Berat Badan</label>
+                <span id="dosis_pedBadge" class="dm-ped-badge dmc-ped" style="display:none;">Pediatrik</span>
+              </div>
+              <div class="dmc-bb-stepper">
+                <button type="button" class="dmc-step-btn" id="dmcBbMinus" aria-label="Kurangi berat badan">&minus;</button>
+                <div class="dmc-bb-val-wrap">
+                  <input type="number" id="dosis_bb" min="0.5" max="250" step="0.1" value="60" inputmode="decimal">
+                  <span class="dmc-bb-unit">kg</span>
+                </div>
+                <button type="button" class="dmc-step-btn" id="dmcBbPlus" aria-label="Tambah berat badan">+</button>
+              </div>
             </div>
-            <div class="dm-quick-tools">
-              <button type="button" class="dm-tool-btn" id="dosis_btnPasien">Pasien</button>
-              <button type="button" class="dm-tool-btn" id="dosis_btnTimer">Timer OK</button>
-              <button type="button" class="dm-tool-btn primary" id="dosis_btnPrintA6">Print A6</button>
+            <div class="dmc-presets" role="group" aria-label="Preset berat badan cepat">
+              <button type="button" class="dmc-preset" data-bbp="15">15 kg</button>
+              <button type="button" class="dmc-preset" data-bbp="30">30 kg</button>
+              <button type="button" class="dmc-preset active" data-bbp="60">60 kg</button>
+              <button type="button" class="dmc-preset" data-bbp="75">75 kg</button>
             </div>
           </div>
-          <div class="dm-subtabs" id="dosis_subtabs">
+
+          <!-- 3 Action Pills -->
+          <div class="dmc-actions">
+            <button type="button" class="dm-tool-btn dmc-pill-btn" id="dosis_btnPasien">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Pasien</span>
+            </button>
+            <button type="button" class="dm-tool-btn dmc-pill-btn" id="dosis_btnTimer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+              <span>Timer OK</span>
+            </button>
+            <button type="button" class="dm-tool-btn primary dmc-pill-btn dmc-print-btn" id="dosis_btnPrintA6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print A6</span>
+            </button>
+          </div>
+
+          <!-- Segmented Pill Subtabs -->
+          <div class="dm-subtabs dmc-subtabs" id="dosis_subtabs">
             <button type="button" class="dm-stab active" data-dsub="obat">Obat (32)</button>
             <button type="button" class="dm-stab" data-dsub="cairan">Cairan &amp; ETT</button>
             <button type="button" class="dm-stab" data-dsub="pump">Pump (5)</button>
@@ -4266,6 +6129,13 @@ body.pab-auth-locked {
           </div>
         </div>
 
+        <div class="dmc-filter-bar" id="dmcFilterBar">
+          <div class="dmc-search-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="dmcDrugSearch" placeholder="Cari cepat obat anestesi (mis: Propofol, Fentanyl, Rocuronium)...">
+          </div>
+          <div class="dmc-cat-chips" id="dmcCatChips" role="group" aria-label="Filter kategori obat"></div>
+        </div>
         <div id="dosis_paneObat"></div>
         <div id="dosis_paneCairan" style="display:none;"></div>
         <div id="dosis_panePump" style="display:none;"></div>
@@ -4515,12 +6385,41 @@ body.pab-auth-locked {
       { dx:'Kehamilan Ektopik Terganggu', tx:'Salpingektomi', anes:['GA-ETT','Spinal'], wAnes:[0.70,0.30], sifatW:0.92, ruang:['Kebidanan / VK','ICU'], sex:'F', ageMin:20, ageMax:40 }
     ];
 
-    const dokBedah = ['dr. Zulfikar Anwar, SpB','dr. Hendra Wijaya, SpB','dr. Rina Marlina, SpOG','dr. Dimas Pratama, SpOT','dr. Sari Puspita, SpTHT','dr. Ahmad Fauzi, SpM','dr. Budi Santoso, SpU'];
-    const dokAnes = ['dr. Ignasius Fernandy T, SpAn-TI','dr. Maya Kusuma, SpAn'];
-    const penataList = ['Ardi Dwi Saputra, S.Kep','Rizki Pratama, Amd.Kep','Nadia Rahayu, S.Tr.Kes','Fajar Hidayat, S.Tr.Kes','Dewi Lestari, Amd.Kep'];
-    const asistenList = ['Ns. Wahyu Setiawan, S.Kep','Ns. Indah Permata, S.Kep','Ns. Robby Gunawan, S.Kep','Ns. Putri Utami, S.Kep','Ns. Agung Saputra, S.Kep'];
-    const instrumenList = ['Siti Wulandari, Amd.Kep','Dedi Kurniawan, Amd.Kep','Tia Oktavia, Amd.Kep','Andi Syahputra, Amd.Kep','Erna Suryani, Amd.Kep'];
-    const sirkulerList = ['Bunga Melati, Amd.Kep','Yusuf Maulana, Amd.Kep','Lia Handayani, Amd.Kep','Taufik Ramadhan, Amd.Kep','Rini Puspita, Amd.Kep'];
+    const dokBedah = [
+      'dr. Zulfikar Anwar, SpB',
+      'dr. Andri Adinata, SpB',
+      'dr. Oyon Istanbul, SpB-Onk',
+      'dr. Nico Pulendra, SpOG',
+      'dr. Fahmi Kurniawan, SpOG',
+      'dr. Asoly, SpOG',
+      'dr. Yulia, SpTHT',
+      'dr. Anchi, SpM',
+      'dr. Damai, SpKK'
+    ];
+    const dokAnes = ['dr. Ignasius Fernandy T, SpAn-TI'];
+    const penataList = [
+      'Delly Kristiana Ayu, S.Tr.Kes',
+      'Mesi Tri Juniyanti, S.Tr.Kes',
+      'Ratih Halendea, A.Md',
+      'Fasub Hanal, A.Md',
+      'Panji Wicaksono Aji, S.Tr.Kes',
+      'M. Alham Husada, S.Tr.Kes'
+    ];
+    const perawatBedahList = [
+      'Ardi Dwi Saputra, S.Kep',
+      'Lili Susiati, S.Kep., Ners',
+      'Antika Andriani, Am.Keb',
+      'Budi Utomo, A.Md.Kep',
+      'Ricky Ariando, S.Kep',
+      'Rut Rindang Kasih, S.Tr.Keb',
+      'Agung Mukti Akhara, A.Md.Kep',
+      'Destri Karolina, Am.Kep',
+      'Novan Irawan, Am.Kep',
+      'Gilang Saputra, S.Kep., Ners'
+    ];
+    const asistenList = perawatBedahList;
+    const instrumenList = perawatBedahList;
+    const sirkulerList = perawatBedahList;
 
     const weightedPick = (items, weights) => {
       const r = rnd(); let acc = 0;
@@ -4572,11 +6471,11 @@ body.pab-auth-locked {
       const ruang = pick(c.ruang);
 
       let dpjp = pick(dokBedah);
-      if (c.tx === 'Sectio Caesarea' || c.tx === 'Kistektomi' || c.tx === 'Salpingektomi') dpjp = 'dr. Rina Marlina, SpOG';
-      else if (c.tx === 'ORIF') dpjp = 'dr. Dimas Pratama, SpOT';
-      else if (c.tx === 'Tonsilektomi') dpjp = 'dr. Sari Puspita, SpTHT';
-      else if (c.tx === 'Phacoemulsification') dpjp = 'dr. Ahmad Fauzi, SpM';
-      else if (c.tx === 'TURP') dpjp = 'dr. Budi Santoso, SpU';
+      if (c.tx === 'Sectio Caesarea' || c.tx === 'Kistektomi' || c.tx === 'Salpingektomi') dpjp = pick(['dr. Nico Pulendra, SpOG','dr. Fahmi Kurniawan, SpOG','dr. Asoly, SpOG']);
+      else if (c.tx === 'ORIF') dpjp = pick(['dr. Zulfikar Anwar, SpB','dr. Andri Adinata, SpB']);
+      else if (c.tx === 'Tonsilektomi') dpjp = 'dr. Yulia, SpTHT';
+      else if (c.tx === 'Phacoemulsification') dpjp = 'dr. Anchi, SpM';
+      else if (c.tx === 'TURP') dpjp = pick(['dr. Zulfikar Anwar, SpB','dr. Andri Adinata, SpB']);
 
       const isKonversi = anestesi === 'Konversi RA - GA';
       const mutu = {
@@ -5005,12 +6904,16 @@ body.pab-auth-locked {
     fill('dl_norm', uniq(all.map(r => r.norm)));
     fill('dl_diagnosis', uniq(DEFAULT_DIAG.concat(all.map(r => r.diagnosis))));
     fill('dl_tindakan', uniq(DEFAULT_TINDAKAN.concat(all.map(r => r.tindakan))));
-    fill('dl_dpjp', uniq(all.map(r => r.dpjp)));
-    fill('dl_asisten', uniq(all.map(r => r.asisten)));
-    fill('dl_instrumen', uniq(all.map(r => r.instrumen)));
-    fill('dl_sirkuler', uniq(all.map(r => r.sirkuler)));
-    fill('dl_dpjpAnes', uniq(all.map(r => r.dpjpAnes)));
-    fill('dl_penata', uniq(all.map(r => r.penata)));
+    const MASTER_DPJP_BEDAH = ['dr. Zulfikar Anwar, SpB','dr. Andri Adinata, SpB','dr. Oyon Istanbul, SpB-Onk','dr. Nico Pulendra, SpOG','dr. Fahmi Kurniawan, SpOG','dr. Asoly, SpOG','dr. Yulia, SpTHT','dr. Anchi, SpM','dr. Damai, SpKK'];
+    const MASTER_DPJP_ANES = ['dr. Ignasius Fernandy T, SpAn-TI'];
+    const MASTER_PENATA = ['Delly Kristiana Ayu, S.Tr.Kes','Mesi Tri Juniyanti, S.Tr.Kes','Ratih Halendea, A.Md','Fasub Hanal, A.Md','Panji Wicaksono Aji, S.Tr.Kes','M. Alham Husada, S.Tr.Kes'];
+    const MASTER_PERAWAT_BEDAH = ['Ardi Dwi Saputra, S.Kep','Lili Susiati, S.Kep., Ners','Antika Andriani, Am.Keb','Budi Utomo, A.Md.Kep','Ricky Ariando, S.Kep','Rut Rindang Kasih, S.Tr.Keb','Agung Mukti Akhara, A.Md.Kep','Destri Karolina, Am.Kep','Novan Irawan, Am.Kep','Gilang Saputra, S.Kep., Ners'];
+    fill('dl_dpjp', uniq(MASTER_DPJP_BEDAH.concat(all.map(r => r.dpjp))));
+    fill('dl_asisten', uniq(MASTER_PERAWAT_BEDAH.concat(all.map(r => r.asisten))));
+    fill('dl_instrumen', uniq(MASTER_PERAWAT_BEDAH.concat(all.map(r => r.instrumen))));
+    fill('dl_sirkuler', uniq(MASTER_PERAWAT_BEDAH.concat(all.map(r => r.sirkuler))));
+    fill('dl_dpjpAnes', uniq(MASTER_DPJP_ANES.concat(all.map(r => r.dpjpAnes))));
+    fill('dl_penata', uniq(MASTER_PENATA.concat(all.map(r => r.penata))));
     fill('dl_ruang', uniq(DEFAULT_RUANG.concat(all.map(r => r.ruang))));
   }
 
@@ -5155,7 +7058,7 @@ body.pab-auth-locked {
     document.getElementById('inp_dupCard').classList.remove('show');
     document.getElementById('inp_heading').textContent = 'Konfirmasi Input';
     document.getElementById('inp_btnSave').textContent = 'Simpan Laporan';
-    fillForm({ tanggal: AppCore.todayISO(), sifat: 'Elektif', penjamin: 'BPJS' }, false);
+    fillForm({ tanggal: AppCore.todayISO(), sifat: 'Elektif', penjamin: 'BPJS', dpjpAnes: 'dr. Ignasius Fernandy T, SpAn-TI' }, false);
   }
 
   function renderMultiCards() {
@@ -5279,14 +7182,48 @@ body.pab-auth-locked {
     if (q) parts.push('Cari: "' + q + '"');
     return parts.join(' • ');
   }
+  let dpActivePenjamin = '';
+  function getDpPjColor(name, idx) {
+    const low = String(name || 'BPJS').trim().toLowerCase();
+    const map = { 'bpjs': '#0EA5E9', 'umum': '#F59E0B', 'jasa raharja': '#10B981', 'asuransi': '#EC4899', 'perusahaan': '#6366F1' };
+    const fb = ['#14B8A6', '#F97316', '#A855F7', '#EF4444', '#64748B'];
+    return map[low] || fb[(idx || 0) % fb.length];
+  }
   function renderFeed() {
     const all = loadAll();
     populatePasienYears(all);
-    const rows = getPasienFiltered(all);
+    const baseRows = getPasienFiltered(all);
+
+    // Build dynamic Penjamin quick-filter chips from current period/search rows
+    const pjCounts = {};
+    baseRows.forEach(r => {
+      const pj = String(r.penjamin || 'BPJS').trim() || 'BPJS';
+      pjCounts[pj] = (pjCounts[pj] || 0) + 1;
+    });
+    const pjList = Object.keys(pjCounts).sort((a, b) => {
+      const la = a.toLowerCase(), lb = b.toLowerCase();
+      if (la === 'bpjs') return -1; if (lb === 'bpjs') return 1;
+      if (la === 'umum') return -1; if (lb === 'umum') return 1;
+      return (pjCounts[b] || 0) - (pjCounts[a] || 0);
+    });
+    if (dpActivePenjamin && !pjCounts[dpActivePenjamin]) dpActivePenjamin = '';
+    const chipsEl = document.getElementById('dp_pjChips');
+    if (chipsEl) {
+      chipsEl.innerHTML =
+        '<button type="button" class="dp-pj-chip' + (dpActivePenjamin === '' ? ' active' : '') + '" data-dppj=""><i style="background:#8B5CF6"></i>Semua <b>' + baseRows.length + '</b></button>'
+        + pjList.map((name, i) =>
+          '<button type="button" class="dp-pj-chip' + (dpActivePenjamin === name ? ' active' : '') + '" data-dppj="' + AppCore.esc(name) + '"><i style="background:' + getDpPjColor(name, i) + '"></i>' + AppCore.esc(name) + ' <b>' + pjCounts[name] + '</b></button>'
+        ).join('');
+    }
+
+    const rows = dpActivePenjamin
+      ? baseRows.filter(r => (String(r.penjamin || 'BPJS').trim() || 'BPJS') === dpActivePenjamin)
+      : baseRows;
+
     const totEl = document.getElementById('dp_totalAll');
     if (totEl) totEl.textContent = all.length;
     const infoEl = document.getElementById('dp_filterInfo');
-    if (infoEl) infoEl.textContent = rows.length + ' / ' + all.length + ' pasien • ' + getPasienFilterDesc();
+    if (infoEl) infoEl.textContent = rows.length + ' / ' + all.length + ' pasien • ' + getPasienFilterDesc() + (dpActivePenjamin ? ' • ' + dpActivePenjamin : '');
     const q = (document.getElementById('inp_search') ? document.getElementById('inp_search').value : '').trim().toLowerCase();
     const curMonth = AppCore.todayISO().slice(0, 7);
     const bulanIni = all.filter(r => String(r.tanggal || '').startsWith(curMonth));
@@ -5300,24 +7237,45 @@ body.pab-auth-locked {
     document.getElementById('inp_count').textContent = rows.length;
     const wrap = document.getElementById('inp_feedWrap');
     if (!rows.length) {
-      wrap.innerHTML = '<div class="empty-state"><strong>' + (q ? 'Data tidak ditemukan' : 'Belum ada laporan tersimpan') + '</strong><p>' + (q ? 'Coba kata kunci lain.' : 'Tempel laporan di kotak atas untuk mulai.') + '</p></div>';
+      wrap.innerHTML = '<div class="empty-state"><strong>' + ((q || dpActivePenjamin) ? 'Tidak ada pasien yang cocok' : 'Belum ada data pasien tersimpan') + '</strong><p>' + ((q || dpActivePenjamin) ? 'Coba kata kunci atau filter penjamin lain.' : 'Tambahkan laporan operasi melalui menu + Input untuk mulai.') + '</p></div>';
       return;
     }
     const shown = rows.slice(0, feedLimit);
     const cardsHtml = shown.map(r => {
-      const aBadge = r.anestesi ? '<span class="badge ' + (r.anestesi === 'Lokal' ? 'b-peach' : 'b-sky') + '">' + AppCore.esc(r.anestesi) + '</span>' : '';
+      const pjName = String(r.penjamin || 'BPJS').trim() || 'BPJS';
+      const pjCol = getDpPjColor(pjName, pjList.indexOf(pjName));
       const isEmer = (r.sifat === 'Emergency' || r.sifat === 'Cito');
-      const sBadge = '<span class="badge ' + (isEmer ? 'b-pink' : 'b-mint') + '">' + (isEmer ? 'Emergency' : 'Elektif') + '</span>';
-      const pBadge = '<span class="badge ' + (r.penjamin === 'Umum' ? 'b-peach' : 'b-mint') + '">' + AppCore.esc(r.penjamin || 'BPJS') + '</span>';
-      const asaBadge = r.asa ? '<span class="badge b-sky">ASA ' + AppCore.esc(r.asa) + '</span>' : '';
-      return '<div class="feed-card">'
-        + '<div><strong style="font-size:14px;">' + AppCore.esc(r.nama) + '</strong> '
-        + '<span style="font-size:11.5px;color:var(--muted);">RM ' + AppCore.esc(r.norm) + ' &bull; ' + AppCore.esc(AppCore.fmtDate(r.tanggal)) + (r.jam ? ' ' + AppCore.esc(r.jam) : '') + (r.umur ? ' &bull; ' + AppCore.esc(r.umur) : '') + '</span>'
-        + '<div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;">' + AppCore.esc(r.tindakan || '-') + (r.diagnosis ? ' &mdash; ' + AppCore.esc(r.diagnosis) : '') + (r.ruang ? ' &bull; ' + AppCore.esc(r.ruang) : '') + '</div></div>'
-        + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' + sBadge + aBadge + asaBadge + pBadge
-        + '<button type="button" class="btn btn-sm" data-inpact="copy" data-id="' + r.id + '">Salin</button>'
-        + '<button type="button" class="btn btn-sm btn-soft" data-inpact="edit" data-id="' + r.id + '">Edit</button>'
-        + '<button type="button" class="btn btn-sm btn-danger" data-inpact="del" data-id="' + r.id + '">Hapus</button></div></div>';
+      const sTag = '<span class="dp-tag ' + (isEmer ? 'dp-tag-cito' : 'dp-tag-el') + '">' + (isEmer ? 'Cito / Emergency' : 'Elektif') + '</span>';
+      const aTag = r.anestesi ? '<span class="dp-tag dp-tag-anes">' + AppCore.esc(r.anestesi) + '</span>' : '';
+      const asaTag = r.asa ? '<span class="dp-tag dp-tag-asa">ASA ' + AppCore.esc(r.asa) + '</span>' : '';
+      return '<div class="dp-pt-card">'
+        + '<span class="dp-pt-stripe ' + (isEmer ? 'dp-stripe-cito' : 'dp-stripe-el') + '"></span>'
+        + '<div class="dp-pt-head">'
+          + '<div>'
+            + '<div class="dp-pt-name">' + AppCore.esc(r.nama) + '</div>'
+            + '<div class="dp-pt-meta">'
+              + '<span class="dp-rm-pill">RM ' + AppCore.esc(r.norm) + '</span>'
+              + '<span>' + AppCore.esc(AppCore.fmtDate(r.tanggal)) + (r.jam ? ' · ' + AppCore.esc(r.jam) : '') + '</span>'
+              + (r.umur ? '<span>· ' + AppCore.esc(r.umur) + '</span>' : '')
+            + '</div>'
+          + '</div>'
+          + '<span class="dp-pj-badge" style="background:' + pjCol + ';">' + AppCore.esc(pjName) + '</span>'
+        + '</div>'
+        + '<div class="dp-pt-proc">' + AppCore.esc(r.tindakan || '-') + '</div>'
+        + '<div class="dp-pt-dx">'
+          + (r.diagnosis ? AppCore.esc(r.diagnosis) : 'Diagnosis belum diisi')
+          + (r.ruang ? ' • ' + AppCore.esc(r.ruang) : '')
+          + (r.dpjp ? ' • ' + AppCore.esc(r.dpjp) : '')
+        + '</div>'
+        + '<div class="dp-pt-foot">'
+          + '<div class="dp-pt-tags">' + sTag + aTag + asaTag + '</div>'
+          + '<div class="dp-pt-acts">'
+            + '<button type="button" class="btn btn-sm" data-inpact="copy" data-id="' + r.id + '">Salin</button>'
+            + '<button type="button" class="btn btn-sm btn-soft" data-inpact="edit" data-id="' + r.id + '">Edit</button>'
+            + '<button type="button" class="btn btn-sm btn-danger" data-inpact="del" data-id="' + r.id + '">Hapus</button>'
+          + '</div>'
+        + '</div>'
+      + '</div>';
     }).join('');
     const moreHtml = rows.length > feedLimit
       ? '<div class="feed-more-wrap"><button type="button" class="btn btn-sm btn-soft" id="inp_btnMoreFeed">Tampilkan +50 lagi (' + shown.length + ' / ' + rows.length + ')</button><button type="button" class="btn btn-sm" id="inp_btnAllFeed">Tampilkan Semua (' + rows.length + ')</button></div>'
@@ -5418,12 +7376,48 @@ body.pab-auth-locked {
   document.getElementById('dp_tahun').addEventListener('change', () => { feedLimit = 50; renderFeed(); });
   document.getElementById('dp_bulan').addEventListener('change', () => { feedLimit = 50; renderFeed(); });
   document.getElementById('dp_reset').onclick = () => {
+    dpActivePenjamin = '';
     document.getElementById('dp_tahun').value = '';
     document.getElementById('dp_bulan').value = '';
     document.getElementById('inp_search').value = '';
     feedLimit = 50;
     renderFeed();
   };
+  (function bindDpHubUI() {
+    const chipsEl = document.getElementById('dp_pjChips');
+    if (chipsEl) {
+      chipsEl.addEventListener('click', e => {
+        const b = e.target.closest('.dp-pj-chip');
+        if (!b) return;
+        dpActivePenjamin = b.getAttribute('data-dppj') || '';
+        feedLimit = 50;
+        renderFeed();
+        if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('dp-pj', false);
+      });
+    }
+    const pBtn = document.getElementById('dp_printMenuBtn');
+    const pMenu = document.getElementById('dp_printDropdown');
+    if (pBtn && pMenu) {
+      pBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const isOpen = pMenu.classList.toggle('open');
+        pBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('dp-print', false);
+      });
+      pMenu.addEventListener('click', e => {
+        if (e.target.closest('[data-pasienprint]')) {
+          pMenu.classList.remove('open');
+          pBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.dp-print-menu-wrap')) {
+          pMenu.classList.remove('open');
+          pBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
   document.addEventListener('click', e => {
     const bp = e.target.closest('[data-pasienprint]');
     if (!bp) return;
@@ -5754,13 +7748,23 @@ body.pab-auth-locked {
     const asaVals = ['1','2','3','4','5'].map(k => asaMap[k]);
     const cAsaSVG = svgVerticalBarChart(asaLabels, asaVals, ['#10b981','#0ea5e9','#f59e0b','#f97316','#ef4444'], 130);
 
-    const pjOther = rows.length - nBpjs - nUmum;
+    const _pjPrintColors = { 'bpjs': '#0ea5e9', 'umum': '#f59e0b', 'jasa raharja': '#10b981', 'asuransi': '#ec4899', 'perusahaan': '#6366f1' };
+    const _pjExtraPal = ['#14b8a6', '#f97316', '#8b5cf6', '#a855f7', '#64748b'];
+    const _pjPrintEntries = Object.entries(penjaminMap).sort((a, b) => {
+      const ka = a[0].toLowerCase(), kb = b[0].toLowerCase();
+      if (ka === 'bpjs') return -1; if (kb === 'bpjs') return 1;
+      if (ka === 'umum') return -1; if (kb === 'umum') return 1;
+      return b[1] - a[1];
+    });
     const sifatPjItems = [
       { label: 'Elektif', value: nElektif, text: nElektif + ' (' + pct(nElektif) + ')', color: '#10b981' },
       { label: 'Emergency', value: nEmer, text: nEmer + ' (' + pct(nEmer) + ')', color: '#ef4444' },
-      { label: 'BPJS', value: nBpjs, text: nBpjs + ' (' + pct(nBpjs) + ')', color: '#0ea5e9' },
-      { label: 'Umum', value: nUmum, text: nUmum + ' (' + pct(nUmum) + ')', color: '#f59e0b' },
-      { label: 'Penjamin Lain', value: Math.max(0, pjOther), text: Math.max(0, pjOther) + ' (' + pct(Math.max(0, pjOther)) + ')', color: '#8b5cf6' }
+      ..._pjPrintEntries.map(([k, v], i) => ({
+        label: k,
+        value: v,
+        text: v + ' (' + pct(v) + ')',
+        color: _pjPrintColors[k.toLowerCase()] || _pjExtraPal[i % _pjExtraPal.length]
+      }))
     ];
     const cSifatPjSVG = svgHorizBarChart(sifatPjItems, false);
 
@@ -6095,37 +8099,52 @@ body.pab-auth-locked {
 
     function dpjpPenjaminTable(title, rows, fn, total) {
       const denom = total || 1;
+      const pjTotals = {};
+      rows.forEach(r => {
+        const pj = String(r.penjamin || 'BPJS').trim() || 'BPJS';
+        pjTotals[pj] = (pjTotals[pj] || 0) + 1;
+      });
+      const pjCols = Object.keys(pjTotals).sort((a, b) => {
+        const la = a.toLowerCase(), lb = b.toLowerCase();
+        if (la === 'bpjs') return -1; if (lb === 'bpjs') return 1;
+        if (la === 'umum') return -1; if (lb === 'umum') return 1;
+        return (pjTotals[b] || 0) - (pjTotals[a] || 0);
+      });
+      if (!pjCols.length) { pjCols.push('BPJS', 'Umum'); }
+
       const map = {};
       rows.forEach(r => {
         const k = String(fn(r) || '').trim();
         if (!k) return;
-        if (!map[k]) map[k] = { nama: k, total: 0, bpjs: 0, umum: 0, lain: 0 };
+        if (!map[k]) {
+          map[k] = { nama: k, total: 0, pj: {} };
+          pjCols.forEach(c => { map[k].pj[c] = 0; });
+        }
         map[k].total++;
-        const p = String(r.penjamin || 'BPJS').trim().toLowerCase();
-        if (p.includes('bpjs')) map[k].bpjs++;
-        else if (p === 'umum') map[k].umum++;
-        else map[k].lain++;
+        const pj = String(r.penjamin || 'BPJS').trim() || 'BPJS';
+        map[k].pj[pj] = (map[k].pj[pj] || 0) + 1;
       });
       const list = Object.values(map).sort((a, b) => b.total - a.total);
       const maxV = list.length ? list[0].total : 1;
+      const colSpanAll = 3 + pjCols.length;
+      const thPj = pjCols.map(c => '<th class="num">' + AppCore.esc(c) + '</th>').join('');
       const body = list.length
         ? list.map(d => {
             const w = Math.max(4, Math.round((d.total / maxV) * 100));
+            const tdsPj = pjCols.map(c => '<td class="num">' + (d.pj[c] || 0) + '</td>').join('');
             return '<tr>'
               + '<td class="dpjp-name"><strong>' + AppCore.esc(d.nama) + '</strong>'
               + '<span class="bm-bar-bg"><span class="bm-bar-fill" style="width:' + w + '%"></span></span></td>'
               + '<td class="num"><strong>' + d.total + '</strong></td>'
               + '<td class="num">' + ((d.total / denom) * 100).toFixed(1) + '%</td>'
-              + '<td class="num">' + d.bpjs + '</td>'
-              + '<td class="num">' + d.umum + '</td>'
-              + '<td class="num">' + d.lain + '</td>'
+              + tdsPj
               + '</tr>';
           }).join('')
-        : '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:12px;">Tidak ada data</td></tr>';
+        : '<tr><td colspan="' + colSpanAll + '" style="text-align:center;color:var(--muted);padding:12px;">Tidak ada data</td></tr>';
       return '<div class="bc-card"><div class="bc-title">' + title + '<span>' + list.length + ' DPJP</span></div>'
         + '<div class="bm-tbl-wrap bm-scroll-x"><table class="bm-tbl bm-dpjp-tbl"><thead><tr>'
         + '<th>Nama DPJP / Gelar</th><th class="num">Pasien</th><th class="num">%</th>'
-        + '<th class="num">BPJS</th><th class="num">Umum</th><th class="num">Jasa Raharja / Dll</th>'
+        + thPj
         + '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
     }
 
@@ -6177,18 +8196,297 @@ body.pab-auth-locked {
       const nUmum = rows.filter(r => r.penjamin === 'Umum').length;
       const nLain = Math.max(0, rows.length - nBpjs - nUmum);
 
-      const kpi = (cls, lbl, val, sub) =>
-        '<div class="bk-card ' + cls + '"><div class="bk-lbl">' + lbl + '</div><div class="bk-val">' + val.toLocaleString('id-ID') + '</div><div class="bk-sub">' + sub + '</div></div>';
+      const _mNames = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      const _curYearStr = String(new Date().getFullYear());
+      const _thisYearCount = all.filter(r => String(r.tanggal || r.tgl || '').slice(0, 4) === _curYearStr).length;
+
+      // Dynamic Penjamin discovery across filtered rows (BPJS, Umum, Jasa Raharja, Asuransi, dll)
+      const _pjColorMap = {
+        'bpjs': '#0EA5E9',
+        'umum': '#F59E0B',
+        'jasa raharja': '#10B981',
+        'asuransi': '#EC4899',
+        'perusahaan': '#6366F1'
+      };
+      const _pjFallbackPal = ['#14B8A6', '#F97316', '#A855F7', '#EF4444', '#84CC16', '#64748B'];
+      const _pjCounts = {};
+      const _mTrendAll = new Array(12).fill(0);
+      const _mTrendPj = {};
+      rows.forEach(r => {
+        const pj = String(r.penjamin || 'BPJS').trim() || 'BPJS';
+        _pjCounts[pj] = (_pjCounts[pj] || 0) + 1;
+        if (!_mTrendPj[pj]) _mTrendPj[pj] = new Array(12).fill(0);
+        const dStr = String(r.tanggal || r.tgl || '');
+        const mm = dStr.length >= 7 ? parseInt(dStr.slice(5, 7), 10) : 0;
+        if (mm >= 1 && mm <= 12) {
+          const idx = mm - 1;
+          _mTrendAll[idx]++;
+          _mTrendPj[pj][idx]++;
+        }
+      });
+
+      const _pjList = Object.keys(_pjCounts).sort((a, b) => {
+        const la = a.toLowerCase(), lb = b.toLowerCase();
+        if (la === 'bpjs') return -1; if (lb === 'bpjs') return 1;
+        if (la === 'umum') return -1; if (lb === 'umum') return 1;
+        return (_pjCounts[b] || 0) - (_pjCounts[a] || 0);
+      });
+      const _pjMeta = _pjList.map((name, i) => ({
+        key: 'pj_' + i,
+        name: name,
+        count: _pjCounts[name] || 0,
+        color: _pjColorMap[name.toLowerCase()] || _pjFallbackPal[i % _pjFallbackPal.length],
+        monthly: _mTrendPj[name] || new Array(12).fill(0)
+      }));
+
+      const _maxM = Math.max(1, ..._mTrendAll);
+      const _yNice = Math.max(4, Math.ceil(_maxM / 2) * 2);
+      const _peakVal = Math.max(..._mTrendAll);
+      const _peakIdx = _mTrendAll.indexOf(_peakVal);
+      const _W = 440, _H = 196, _padL = 32, _padR = 14, _padT = 28, _padB = 26;
+      const _plotW = _W - _padL - _padR, _plotH = _H - _padT - _padB;
+      const _baseY = _padT + _plotH;
+
+      const _buildPts = arr => arr.map((v, i) => ({
+        x: _padL + (i / 11) * _plotW,
+        y: _padT + _plotH - (v / _yNice) * _plotH,
+        v: v
+      }));
+      const _toSpline = pts => {
+        let d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[Math.min(pts.length - 1, i + 2)];
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = Math.min(_baseY, Math.max(_padT - 8, p1.y + (p2.y - p0.y) / 6));
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = Math.min(_baseY, Math.max(_padT - 8, p2.y - (p3.y - p1.y) / 6));
+          d += ' C ' + cp1x.toFixed(1) + ' ' + cp1y.toFixed(1) + ', ' + cp2x.toFixed(1) + ' ' + cp2y.toFixed(1) + ', ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+        }
+        return d;
+      };
+
+      const _ptsAll = _buildPts(_mTrendAll);
+      const _lineAll = _toSpline(_ptsAll);
+      const _areaAll = _lineAll + ' L ' + _ptsAll[11].x.toFixed(1) + ' ' + _baseY.toFixed(1) + ' L ' + _ptsAll[0].x.toFixed(1) + ' ' + _baseY.toFixed(1) + ' Z';
+
+      const _pjDefs = _pjMeta.map(pm =>
+        '<linearGradient id="pgtArea_' + pm.key + '" x1="0%" y1="0%" x2="0%" y2="100%">'
+          + '<stop offset="0%" stop-color="' + pm.color + '" stop-opacity="0.28"/>'
+          + '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>'
+        + '</linearGradient>'
+      ).join('');
+
+      const _pjSeriesSvg = _pjMeta.map((pm, idx) => {
+        const pts = _buildPts(pm.monthly);
+        pm.pts = pts;
+        const lD = _toSpline(pts);
+        const aD = lD + ' L ' + pts[11].x.toFixed(1) + ' ' + _baseY.toFixed(1) + ' L ' + pts[0].x.toFixed(1) + ' ' + _baseY.toFixed(1) + ' Z';
+        const dash = idx === 0 ? '5 3' : (idx === 1 ? '3 3' : '2 3');
+        return '<g class="pgt-pj-series" id="pgtSer_' + pm.key + '" data-pjkey="' + pm.key + '" opacity="0.72">'
+          + '<path d="' + aD + '" fill="url(#pgtArea_' + pm.key + ')" id="pgtAreaPath_' + pm.key + '" opacity="0"/>'
+          + '<path d="' + lD + '" fill="none" stroke="' + pm.color + '" stroke-width="1.9" stroke-dasharray="' + dash + '" stroke-linecap="round"/>'
+        + '</g>';
+      }).join('');
+
+      const _yTicks = [0, Math.round(_yNice / 2), _yNice].map(tv => {
+        const ty = (_padT + _plotH - (tv / _yNice) * _plotH).toFixed(1);
+        return '<line x1="' + _padL + '" y1="' + ty + '" x2="' + (_W - _padR) + '" y2="' + ty + '" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="' + (tv === 0 ? '0' : '4 4') + '"/>'
+          + '<text x="' + (_padL - 7) + '" y="' + (parseFloat(ty) + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="#94A3B8">' + tv + '</text>';
+      }).join('');
+
+      const _xLabels = _ptsAll.map((p, i) => {
+        const isPk = rows.length > 0 && i === _peakIdx;
+        return (isPk ? '<rect x="' + (p.x - 13).toFixed(1) + '" y="' + (_H - 16) + '" width="26" height="14" rx="7" fill="rgba(139,92,246,0.14)"/>' : '')
+          + '<text x="' + p.x.toFixed(1) + '" y="' + (_H - 6) + '" text-anchor="middle" font-size="9.2" font-weight="' + (isPk ? '800' : '600') + '" fill="' + (isPk ? '#6D28D9' : '#94A3B8') + '">' + _mNames[i] + '</text>';
+      }).join('');
+
+      const _peakPt = _ptsAll[_peakIdx] || _ptsAll[0];
+      const _peakMarkup = rows.length > 0 && _peakVal > 0
+        ? '<g id="pgtPeakGroup">'
+          + '<circle cx="' + _peakPt.x.toFixed(1) + '" cy="' + _peakPt.y.toFixed(1) + '" r="10" fill="rgba(236,72,153,0.22)" class="pgt-peak-ring"/>'
+          + '<circle cx="' + _peakPt.x.toFixed(1) + '" cy="' + _peakPt.y.toFixed(1) + '" r="4.6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6"/>'
+          + '<rect x="' + (_peakPt.x - 16).toFixed(1) + '" y="' + Math.max(4, _peakPt.y - 24).toFixed(1) + '" width="32" height="16" rx="8" fill="#6D28D9"/>'
+          + '<text x="' + _peakPt.x.toFixed(1) + '" y="' + Math.max(15, _peakPt.y - 13).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">' + _peakPt.v + '</text>'
+        + '</g>'
+        : '';
+
+      const _allDots = _ptsAll.map(p =>
+        (p.v > 0 ? '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="2.8" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>' : '')
+      ).join('');
+
+      const _colW = _plotW / 11;
+      const _hitRects = _ptsAll.map((p, i) =>
+        '<rect class="pgt-hit" data-midx="' + i + '" x="' + Math.max(_padL - 8, p.x - _colW / 2).toFixed(1) + '" y="' + _padT + '" width="' + _colW.toFixed(1) + '" height="' + _plotH + '" fill="transparent"/>'
+      ).join('');
+
+      const _modeBtnsHtml = '<button type="button" class="pgt-mode-btn active" data-pgt-mode="all"><i style="background:#8B5CF6"></i>Semua</button>'
+        + _pjMeta.map(pm =>
+          '<button type="button" class="pgt-mode-btn" data-pgt-mode="' + pm.key + '"><i style="background:' + pm.color + '"></i>' + AppCore.esc(pm.name) + '</button>'
+        ).join('');
+
+      const _microPjHtml = _pjMeta.map(pm =>
+        '<span class="pgt-micro-item"><i class="pgt-dot" style="background:' + pm.color + '"></i>' + AppCore.esc(pm.name) + ' <b>' + pm.count.toLocaleString('id-ID') + '</b></span>'
+      ).join('');
+
+      // Sifat Operasi Donut ring (retained below Tren; Komposisi Penjamin removed as requested)
+      const _R = 36, _C = 2 * Math.PI * _R;
+      const _mkDonut = (segs) => {
+        let offset = 0;
+        return segs.map(s => {
+          const len = (s.pct / 100) * _C;
+          const el = '<circle cx="48" cy="48" r="' + _R + '" fill="none" stroke="' + s.color + '" stroke-width="11" stroke-dasharray="' + len.toFixed(2) + ' ' + _C.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" stroke-linecap="butt"/>';
+          offset += len;
+          return el;
+        }).join('');
+      };
+      const _elPct = rows.length ? Math.round((nElektif / rows.length) * 100) : 0;
+      const _citoPct = rows.length ? Math.max(0, 100 - _elPct) : 0;
+      const _donutSifat = _mkDonut(rows.length ? [
+        { pct: _elPct, color: 'url(#pgtGradMint)' },
+        { pct: _citoPct, color: 'url(#pgtGradRose)' }
+      ] : [{ pct: 100, color: '#E2E8F0' }]);
+
+
+      window.__pgtData = {
+        names: _mNames, all: _mTrendAll, ptsAll: _ptsAll, pjMeta: _pjMeta, W: _W
+      };
 
       document.getElementById('beranda_kpis').innerHTML =
-        kpi('c-sky', 'Total Operasi', rows.length, periodLbl)
-        + kpi('c-lav', 'Laporan Anestesi', nAnes, pct(nAnes) + ' non-lokal')
-        + kpi('c-indigo', 'Laporan Bedah', rows.length, '100.0% tercatat')
-        + kpi('c-mint', 'Elektif', nElektif, pct(nElektif) + ' terjadwal')
-        + kpi('c-pink', 'Emergency', nEmer, pct(nEmer) + ' kasus cito')
-        + kpi('c-slate', 'BPJS', nBpjs, pct(nBpjs) + ' peserta')
-        + kpi('c-peach', 'Umum', nUmum, pct(nUmum) + ' mandiri')
-        + kpi('c-butter', 'Penjamin Lain', nLain, pct(nLain) + ' asuransi/lain');
+        '<div class="pgt-stack">'
+          + '<div class="pgt-card">'
+            + '<div class="pgt-hero-top">'
+              + '<div>'
+                + '<div class="pgt-eyebrow">Tren Operasi <span class="pgt-period-pill">' + periodLbl + '</span><span class="pgt-year-pill">Total ' + _curYearStr + ': ' + _thisYearCount.toLocaleString('id-ID') + ' pasien</span></div>'
+                + '<div class="pgt-big-row">'
+                  + '<span class="pgt-big">' + rows.length.toLocaleString('id-ID') + '</span>'
+                  + '<span class="pgt-unit">pasien</span>'
+                  + (rows.length > 0 && _peakVal > 0 ? '<span class="pgt-peak-badge">Puncak: ' + _mNames[_peakIdx] + ' · ' + _peakVal + '</span>' : '')
+                + '</div>'
+              + '</div>'
+              + '<div class="pgt-mode-pills" role="group" aria-label="Filter penjamin pada grafik tren">'
+                + _modeBtnsHtml
+              + '</div>'
+            + '</div>'
+            + '<div class="pgt-chart-stage" id="pgtStage">'
+              + '<div class="pgt-tooltip" id="pgtTooltip"></div>'
+              + '<svg class="pgt-svg" id="pgtSvg" viewBox="0 0 ' + _W + ' ' + _H + '" preserveAspectRatio="xMidYMid meet" aria-label="Grafik tren operasi per penjamin">'
+                + '<defs>'
+                  + '<linearGradient id="pgtStrokeAll" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="50%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>'
+                  + '<linearGradient id="pgtAreaAll" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.30"/><stop offset="62%" stop-color="#0EA5E9" stop-opacity="0.10"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>'
+                  + _pjDefs
+                  + '<filter id="pgtGlow" x="-10%" y="-25%" width="120%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#8B5CF6" flood-opacity="0.28"/></filter>'
+                + '</defs>'
+                + _yTicks
+                + '<line id="pgtGuide" x1="0" y1="' + _padT + '" x2="0" y2="' + _baseY.toFixed(1) + '" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3 3" opacity="0"/>'
+                + _pjSeriesSvg
+                + '<g id="pgtSeriesAll">'
+                  + '<path d="' + _areaAll + '" fill="url(#pgtAreaAll)"/>'
+                  + '<path d="' + _lineAll + '" fill="none" stroke="url(#pgtStrokeAll)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#pgtGlow)" class="pgt-line-draw"/>'
+                  + _allDots
+                  + _peakMarkup
+                + '</g>'
+                + '<circle id="pgtActiveDot" cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3" opacity="0"/>'
+                + _xLabels
+                + _hitRects
+              + '</svg>'
+            + '</div>'
+            + '<div class="pgt-micro-bar">'
+              + _microPjHtml
+              + '<span class="pgt-micro-item" style="color:#94A3B8;font-size:10px;">Ketuk/arahkan ke bulan</span>'
+            + '</div>'
+          + '</div>'
+          + '<div class="pgt-donut-single">'
+            + '<div class="pgt-card">'
+              + '<div class="pgt-card-title"><span>Sifat Operasi</span><span class="pgt-card-sub">Elektif vs Cito</span></div>'
+              + '<div class="pgt-donut-body">'
+                + '<div class="pgt-donut-wrap">'
+                  + '<svg viewBox="0 0 96 96" aria-hidden="true">'
+                    + '<defs>'
+                      + '<linearGradient id="pgtGradMint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>'
+                      + '<linearGradient id="pgtGradRose" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>'
+                    + '</defs>'
+                    + '<circle cx="48" cy="48" r="' + _R + '" fill="none" stroke="rgba(226,232,240,0.65)" stroke-width="11"/>'
+                    + _donutSifat
+                  + '</svg>'
+                  + '<div class="pgt-donut-center"><span class="pgt-donut-pct">' + _elPct + '%</span><span class="pgt-donut-lbl">Elektif</span></div>'
+                + '</div>'
+                + '<div class="pgt-donut-legend">'
+                  + '<div class="pgt-leg-row"><span class="pgt-leg-left"><i class="pgt-dot pgt-d-mint"></i>Elektif</span><span class="pgt-leg-val">' + nElektif + ' <small>(' + _elPct + '%)</small></span></div>'
+                  + '<div class="pgt-leg-row"><span class="pgt-leg-left"><i class="pgt-dot pgt-d-rose"></i>Cito</span><span class="pgt-leg-val">' + nEmer + ' <small>(' + _citoPct + '%)</small></span></div>'
+                  + '<div class="pgt-leg-row"><span class="pgt-leg-left"><i class="pgt-dot pgt-d-violet"></i>Anestesi</span><span class="pgt-leg-val">' + nAnes + '</span></div>'
+                + '</div>'
+              + '</div>'
+            + '</div>'
+          + '</div>'
+        + '</div>';
+
+      // Bind interactive penjamin mode pills & hover/tap tooltip
+      (function bindPgtEvents() {
+        const root = document.getElementById('beranda_kpis');
+        if (!root) return;
+        let activeMode = 'all';
+        const showTip = (idx) => {
+          const d = window.__pgtData;
+          if (!d || idx < 0 || idx > 11) return;
+          const tt = document.getElementById('pgtTooltip');
+          const guide = document.getElementById('pgtGuide');
+          const dot = document.getElementById('pgtActiveDot');
+          const activeMeta = d.pjMeta.find(x => x.key === activeMode);
+          const pt = activeMeta ? activeMeta.pts[idx] : d.ptsAll[idx];
+          const strokeCol = activeMeta ? activeMeta.color : '#7C3AED';
+          if (guide) { guide.setAttribute('x1', pt.x.toFixed(1)); guide.setAttribute('x2', pt.x.toFixed(1)); guide.setAttribute('opacity', '0.75'); }
+          if (dot) {
+            dot.setAttribute('cx', pt.x.toFixed(1));
+            dot.setAttribute('cy', pt.y.toFixed(1));
+            dot.setAttribute('stroke', strokeCol);
+            dot.setAttribute('opacity', '1');
+          }
+          if (tt) {
+            const leftPct = Math.max(20, Math.min(80, (pt.x / d.W) * 100));
+            tt.style.left = leftPct.toFixed(1) + '%';
+            const rowsHtml = d.pjMeta.map(pm =>
+              '<div class="pgt-tt-row"><span><i class="pgt-tt-dot" style="background:' + pm.color + '"></i>' + AppCore.esc(pm.name) + '</span><b>' + pm.monthly[idx] + '</b></div>'
+            ).join('');
+            tt.innerHTML = '<div class="pgt-tt-head"><span>' + d.names[idx] + '</span><span>' + d.all[idx] + ' op</span></div>' + rowsHtml;
+            tt.classList.add('show');
+          }
+        };
+        const hideTip = () => {
+          const tt = document.getElementById('pgtTooltip');
+          const guide = document.getElementById('pgtGuide');
+          const dot = document.getElementById('pgtActiveDot');
+          if (tt) tt.classList.remove('show');
+          if (guide) guide.setAttribute('opacity', '0');
+          if (dot) dot.setAttribute('opacity', '0');
+        };
+        root.querySelectorAll('.pgt-hit').forEach(el => {
+          const idx = parseInt(el.getAttribute('data-midx'), 10);
+          el.addEventListener('mouseenter', () => showTip(idx));
+          el.addEventListener('click', (e) => { e.stopPropagation(); showTip(idx); });
+        });
+        const stage = document.getElementById('pgtStage');
+        if (stage) stage.addEventListener('mouseleave', hideTip);
+        root.querySelectorAll('.pgt-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const m = btn.getAttribute('data-pgt-mode');
+            activeMode = m;
+            root.querySelectorAll('.pgt-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+            const sAll = document.getElementById('pgtSeriesAll');
+            if (sAll) sAll.style.opacity = m === 'all' ? '1' : '0.16';
+            root.querySelectorAll('.pgt-pj-series').forEach(g => {
+              const pk = g.getAttribute('data-pjkey');
+              g.style.opacity = (m === 'all') ? '0.72' : (pk === m ? '1' : '0.10');
+              const ap = document.getElementById('pgtAreaPath_' + pk);
+              if (ap) ap.setAttribute('opacity', pk === m ? '1' : '0');
+            });
+            hideTip();
+            if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('tren-' + m, false);
+          });
+        });
+      })();
 
       const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
       const mCounts = new Array(12).fill(0);
@@ -9110,5 +11408,247 @@ window.DosisMod = (function(){
 })();
 </script>
 
+
+<script id="pabBerandaCleanTabsScript">
+(function () {
+  'use strict';
+  function setSubTab(name) {
+    var root = document.getElementById('pane-beranda');
+    if (!root) return;
+    root.querySelectorAll('.bct-tab').forEach(function (btn) {
+      var on = btn.getAttribute('data-bct') === name;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    root.querySelectorAll('.bct-panel').forEach(function (p) {
+      p.classList.toggle('active', p.getAttribute('data-bct-panel') === name);
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('#pane-beranda .bct-tab') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-bct');
+    setSubTab(key);
+    if (window.__pabPlayNavSound) {
+      window.__pabPlayNavSound(key === 'tren' ? 'beranda' : (key === 'mutu' ? 'mutu' : 'pasien'), true);
+    }
+  });
+})();
+</script>
+
+<script id="pabInputStepperScript">
+(function() {
+  let curStep = 1;
+  const maxStep = 3;
+
+  function updateStepDataBadges() {
+    const hasVal = id => {
+      const el = document.getElementById(id);
+      return el && String(el.value || '').trim() !== '';
+    };
+    const s1 = hasVal('inp_nama') || hasVal('inp_norm');
+    const s2 = hasVal('inp_diagnosis') || hasVal('inp_tindakan') || hasVal('inp_anestesi');
+    const s3 = hasVal('inp_dpjp') || hasVal('inp_dpjpAnes') || hasVal('inp_penata');
+    const states = { 1: s1, 2: s2, 3: s3 };
+    document.querySelectorAll('#pane-input .pis-step-btn').forEach(btn => {
+      const st = parseInt(btn.getAttribute('data-pis-step'), 10);
+      btn.classList.toggle('has-data', !!states[st]);
+    });
+  }
+
+  function goStep(n, playSound) {
+    curStep = Math.max(1, Math.min(maxStep, n));
+    document.querySelectorAll('#pane-input .pis-step-btn').forEach(btn => {
+      const st = parseInt(btn.getAttribute('data-pis-step'), 10);
+      const act = st === curStep;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    document.querySelectorAll('#pane-input .pis-step-panel').forEach(p => {
+      const st = parseInt(p.getAttribute('data-pis-panel'), 10);
+      p.classList.toggle('active', st === curStep);
+    });
+    const prevBtn = document.getElementById('pisBtnPrev');
+    const nextBtn = document.getElementById('pisBtnNext');
+    const saveBtn = document.getElementById('inp_btnSave');
+    const hint = document.getElementById('pisStepHint');
+    if (prevBtn) prevBtn.style.visibility = curStep > 1 ? 'visible' : 'hidden';
+    if (nextBtn) nextBtn.style.display = curStep < maxStep ? 'inline-flex' : 'none';
+    if (saveBtn) saveBtn.style.display = curStep === maxStep ? 'inline-flex' : 'none';
+    if (hint) hint.textContent = 'Langkah ' + curStep + ' / ' + maxStep;
+    updateStepDataBadges();
+    if (playSound && typeof window.__pabPlayNavSound === 'function') {
+      window.__pabPlayNavSound('inp-step-' + curStep, false);
+    }
+  }
+
+  window.__pabGoInputStep = goStep;
+  window.__pabRefreshInputStepBadges = updateStepDataBadges;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#pane-input .pis-step-btn').forEach(btn => {
+      btn.addEventListener('click', () => goStep(parseInt(btn.getAttribute('data-pis-step'), 10), true));
+    });
+    const prevBtn = document.getElementById('pisBtnPrev');
+    const nextBtn = document.getElementById('pisBtnNext');
+    if (prevBtn) prevBtn.addEventListener('click', () => goStep(curStep - 1, true));
+    if (nextBtn) nextBtn.addEventListener('click', () => goStep(curStep + 1, true));
+
+    // Refresh step filled-dots whenever fields change or AI fills
+    const form = document.getElementById('inp_form');
+    if (form) {
+      form.addEventListener('input', updateStepDataBadges);
+      form.addEventListener('change', updateStepDataBadges);
+      form.addEventListener('invalid', (e) => {
+        const panel = e.target && e.target.closest ? e.target.closest('.pis-step-panel') : null;
+        if (panel) {
+          goStep(parseInt(panel.getAttribute('data-pis-panel'), 10), false);
+        }
+      }, true);
+    }
+    const analyzeBtn = document.getElementById('inp_btnAnalyze');
+    if (analyzeBtn) {
+      analyzeBtn.addEventListener('click', () => {
+        setTimeout(() => { updateStepDataBadges(); }, 450);
+        setTimeout(() => { updateStepDataBadges(); }, 1400);
+      });
+    }
+    const resetBtn = document.getElementById('inp_btnReset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => setTimeout(() => goStep(1, false), 50));
+    }
+    goStep(1, false);
+  });
+})();
+</script>
+<script id="pabDosisComboScript">
+(function() {
+  let activeCat = '';
+
+  function setBbVal(val) {
+    const inp = document.getElementById('dosis_bb');
+    if (!inp) return;
+    const clamped = Math.max(0.5, Math.min(250, Math.round(val * 10) / 10));
+    inp.value = clamped;
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+    syncPresetActive(clamped);
+  }
+
+  function syncPresetActive(v) {
+    document.querySelectorAll('#pane-dosis .dmc-preset').forEach(btn => {
+      const bv = parseFloat(btn.getAttribute('data-bbp'));
+      btn.classList.toggle('active', Math.abs(bv - v) < 0.01);
+    });
+  }
+
+  function buildCatChips() {
+    const box = document.getElementById('dmcCatChips');
+    const obat = document.getElementById('dosis_paneObat');
+    if (!box || !obat) return;
+    const grps = Array.from(obat.querySelectorAll('.dm-grp'));
+    if (!grps.length) return;
+    const items = grps.map((g, i) => {
+      const sp = g.querySelector('summary span');
+      const raw = sp ? sp.textContent.replace(/\(\d+\)\s*$/, '').trim() : ('Kelompok ' + (i + 1));
+      const short = raw.length > 18 ? raw.slice(0, 17) + '…' : raw;
+      return { idx: String(i), label: short, full: raw };
+    });
+    box.innerHTML = '<button type="button" class="dmc-cat-chip' + (activeCat === '' ? ' active' : '') + '" data-dcat="">Semua</button>'
+      + items.map(it => '<button type="button" class="dmc-cat-chip' + (activeCat === it.idx ? ' active' : '') + '" data-dcat="' + it.idx + '" title="' + it.full + '">' + it.label + '</button>').join('');
+  }
+
+  function applyDrugFilter() {
+    const obat = document.getElementById('dosis_paneObat');
+    const sInp = document.getElementById('dmcDrugSearch');
+    if (!obat) return;
+    const q = (sInp ? sInp.value : '').trim().toLowerCase();
+    const grps = Array.from(obat.querySelectorAll('.dm-grp'));
+    grps.forEach((g, idx) => {
+      const catOk = activeCat === '' || activeCat === String(idx);
+      let anyVisible = false;
+      g.querySelectorAll('.dm-drug-card').forEach(card => {
+        const txt = (card.textContent || '').toLowerCase();
+        const show = catOk && (!q || txt.includes(q));
+        card.style.display = show ? '' : 'none';
+        if (show) anyVisible = true;
+      });
+      g.style.display = (catOk && anyVisible) ? '' : 'none';
+      if (q && anyVisible) g.setAttribute('open', 'open');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const minus = document.getElementById('dmcBbMinus');
+    const plus = document.getElementById('dmcBbPlus');
+    const bbInp = document.getElementById('dosis_bb');
+    if (minus && bbInp) minus.addEventListener('click', () => {
+      const cur = parseFloat(bbInp.value) || 60;
+      setBbVal(cur - (cur <= 15 ? 0.5 : 1));
+    });
+    if (plus && bbInp) plus.addEventListener('click', () => {
+      const cur = parseFloat(bbInp.value) || 60;
+      setBbVal(cur + (cur < 15 ? 0.5 : 1));
+    });
+    if (bbInp) bbInp.addEventListener('input', () => syncPresetActive(parseFloat(bbInp.value) || 0));
+
+    document.querySelectorAll('#pane-dosis .dmc-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setBbVal(parseFloat(btn.getAttribute('data-bbp')) || 60);
+        if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('dosis-bb', false);
+      });
+    });
+
+    // Show/hide search+category bar only on Obat subtab + play chime on subtab switch
+    const subtabs = document.getElementById('dosis_subtabs');
+    const fbar = document.getElementById('dmcFilterBar');
+    if (subtabs) {
+      subtabs.addEventListener('click', e => {
+        const btn = e.target.closest('[data-dsub]');
+        if (!btn) return;
+        const sub = btn.getAttribute('data-dsub');
+        if (fbar) fbar.style.display = sub === 'obat' ? '' : 'none';
+        if (sub === 'obat') { setTimeout(() => { buildCatChips(); applyDrugFilter(); }, 40); }
+        if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('dosis-' + sub, false);
+      });
+    }
+
+    const sInp = document.getElementById('dmcDrugSearch');
+    if (sInp) sInp.addEventListener('input', applyDrugFilter);
+
+    const catBox = document.getElementById('dmcCatChips');
+    if (catBox) {
+      catBox.addEventListener('click', e => {
+        const b = e.target.closest('.dmc-cat-chip');
+        if (!b) return;
+        activeCat = b.getAttribute('data-dcat') || '';
+        catBox.querySelectorAll('.dmc-cat-chip').forEach(x => x.classList.toggle('active', x === b));
+        applyDrugFilter();
+        if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('dosis-cat', false);
+      });
+    }
+
+    // Re-sync chips whenever #dosis_paneObat re-renders
+    const obatEl = document.getElementById('dosis_paneObat');
+    if (obatEl && typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => {
+        buildCatChips();
+        applyDrugFilter();
+      });
+      obs.observe(obatEl, { childList: true });
+    }
+    setTimeout(() => { buildCatChips(); applyDrugFilter(); }, 180);
+
+    // Compact sticky header on scroll (Option 3)
+    const sticky = document.querySelector('#pane-dosis .dmc-sticky');
+    window.addEventListener('scroll', () => {
+      if (!sticky) return;
+      const pane = document.getElementById('pane-dosis');
+      if (!pane || !pane.classList.contains('active')) return;
+      sticky.classList.toggle('is-compact', window.scrollY > 150);
+    }, { passive: true });
+  });
+})();
+</script>
 </body>
 </html>
