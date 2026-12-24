@@ -2150,733 +2150,6 @@ header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
 
 
 
-/* === INTRO ANIMATION & LOGIN GATE (PAB IBS) === */
-body.pab-auth-locked {
-  overflow: hidden !important;
-}
-
-#pabAuthOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99990;
-  background: #F4F5F8;
-  font-family: inherit;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 1;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#pabAuthOverlay.pab-auth-exit {
-  opacity: 0;
-  transform: scale(1.03);
-  pointer-events: none;
-}
-
-#pabAuthOverlay.pab-auth-hidden {
-  display: none !important;
-}
-
-.pab-auth-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #F5F6FA;
-}
-
-/* 1. SPLASH LAYER */
-.pab-splash {
-  position: absolute;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
-  background: linear-gradient(145deg, #C4B5FD 0%, #F9A8D4 30%, #FDE68A 60%, #93C5FD 85%, #6EE7B7 100%);
-  background-size: 160% 160%;
-  animation: pabSplashGrad 4s ease infinite;
-  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes pabSplashGrad {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.pab-splash.pab-out {
-  opacity: 0;
-  transform: scale(1.08);
-  pointer-events: none;
-}
-
-.pab-splash-pin {
-  position: relative;
-  width: 92px;
-  height: 92px;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg) scale(0.35);
-  background: #1E1B4B;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 22px 44px -10px rgba(30, 27, 75, 0.35), 0 0 0 8px rgba(255, 255, 255, 0.38);
-  opacity: 0;
-  animation: pabPinPop 0.78s cubic-bezier(0.22, 1.35, 0.36, 1) 0.15s forwards;
-}
-
-.pab-splash-pin-inner {
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  transform: rotate(45deg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 6px;
-}
-
-.pab-splash-pin-inner img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-@keyframes pabPinPop {
-  0%   { opacity: 0; transform: rotate(-45deg) scale(0.35) translateY(24px); }
-  70%  { opacity: 1; transform: rotate(-45deg) scale(1.08) translateY(-4px); }
-  100% { opacity: 1; transform: rotate(-45deg) scale(1) translateY(0); }
-}
-
-.pab-splash-sub {
-  margin-top: 26px;
-  max-width: min(86vw, 320px);
-  font-size: 13.5px;
-  font-weight: 900;
-  letter-spacing: 0.015em;
-  color: #1E1B4B;
-  background: rgba(255, 255, 255, 0.76);
-  padding: 9px 18px;
-  border-radius: 18px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 8px 20px -8px rgba(30, 27, 75, 0.16);
-  opacity: 0;
-  transform: translateY(10px);
-  animation: pabFadeUp 0.55s ease 0.42s forwards;
-  line-height: 1.35;
-}
-
-.pab-splash-sub small {
-  display: block;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #6D28D9;
-  margin-top: 3px;
-}
-
-@keyframes pabFadeUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* 2. ANIMATED VECTOR MAP LAYER */
-.pab-map-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  background: #ECEEF3;
-  overflow: hidden;
-}
-
-.pab-map-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Brand Lockup Over Map */
-.pab-map-brand {
-  position: absolute;
-  left: 50%;
-  top: 21%;
-  transform: translate(-50%, -50%) scale(0.84);
-  z-index: 16;
-  max-width: min(calc(100vw - 32px), 340px);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 15px 9px 10px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1.5px solid rgba(196, 181, 253, 0.58);
-  box-shadow: 0 16px 36px -12px rgba(30, 27, 75, 0.22), 0 4px 12px rgba(15, 23, 42, 0.06);
-  backdrop-filter: blur(10px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1.28, 0.36, 1), top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pab-map-brand.pab-show {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.pab-map-brand.pab-top-mode {
-  top: 10.5%;
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(0.94);
-}
-
-.pab-map-brand.pab-hide {
-  opacity: 0;
-  transform: translate(-50%, -65%) scale(0.86);
-}
-
-.pab-brand-logo-wrap {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #EDE9FE, #FCE7F3);
-  border: 1px solid rgba(196, 181, 253, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  flex-shrink: 0;
-}
-
-.pab-brand-logo-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.pab-brand-txt {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-  min-width: 0;
-}
-
-.pab-brand-title {
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: -0.015em;
-  color: #1E1B4B;
-}
-
-.pab-brand-sub {
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: #6D28D9;
-  margin-top: 2px;
-}
-
-/* 3. WELCOME SHEET — OPSI 1: MINIMALIS TERPUSAT (BERSIH & LAPANG) */
-.pab-welcome-sheet {
-  position: absolute;
-  inset: 0;
-  z-index: 25;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  background-color: #FFFFFF;
-  background-image: radial-gradient(circle at 50% 10%, #F5F3FF 0%, #FDF2F8 30%, #FFFFFF 68%);
-  transform: translateY(105%);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.pab-welcome-sheet.pab-active {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.pab-welcome-inner {
-  width: 100%;
-  max-width: 420px;
-  min-height: 100%;
-  margin: 0 auto;
-  padding: 20px 26px 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  box-sizing: border-box;
-  text-align: center;
-}
-
-.pab-wel-top {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.pab-replay-btn {
-  border: 1px solid rgba(196, 181, 253, 0.45);
-  background: rgba(255, 255, 255, 0.8);
-  color: #6D28D9;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.18s ease, transform 0.16s ease;
-}
-.pab-replay-btn:hover { background: #F5F3FF; }
-.pab-replay-btn:active { transform: scale(0.95); }
-
-.pab-wel-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: auto 0;
-  padding: 12px 0;
-}
-
-.pab-wel-logo-halo {
-  width: 78px;
-  height: 78px;
-  border-radius: 24px;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(196, 181, 253, 0.55);
-  box-shadow: 0 18px 38px -12px rgba(124, 58, 237, 0.24), 0 0 0 8px rgba(245, 243, 255, 0.72);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  margin-bottom: 24px;
-}
-
-.pab-wel-logo-halo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.pab-wel-l1 {
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: #7C3AED;
-  margin-bottom: 6px;
-}
-
-.pab-wel-l2 {
-  font-size: 24px;
-  font-weight: 900;
-  color: #1E1B4B;
-  letter-spacing: -0.025em;
-  line-height: 1.22;
-  margin: 0 0 6px;
-}
-
-.pab-wel-l3 {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #64748B;
-}
-
-.pab-wel-divider {
-  width: 52px;
-  height: 3.5px;
-  border-radius: 999px;
-  background: linear-gradient(110deg, #C4B5FD 0%, #F9A8D4 35%, #FDE68A 68%, #6EE7B7 100%);
-  margin: 22px auto 20px;
-}
-
-/* Clean Borderless Editorial Quote */
-.pab-wel-quote-main {
-  font-size: 15px;
-  font-weight: 800;
-  color: #1E1B4B;
-  line-height: 1.5;
-  margin: 0 0 8px;
-  max-width: 330px;
-}
-
-.pab-wel-quote-sub {
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748B;
-  line-height: 1.55;
-  margin: 0;
-  max-width: 320px;
-}
-
-/* Bottom Anchor: Minimal Dot-Separated Feature Line + CTA */
-.pab-wel-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 12px;
-}
-
-.pab-feat-rotator {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 14px;
-  padding: 6px 0 2px;
-}
-
-.pab-feat-rotator.pab-typing .pab-feat-pill.pab-fp-active {
-  border-color: #A78BFA;
-  box-shadow: 0 6px 18px -6px rgba(124, 58, 237, 0.28), 0 0 0 2.5px rgba(196, 181, 253, 0.26);
-}
-
-.pab-feat-pill-stage {
-  position: relative;
-  height: 40px;
-  min-height: 40px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.pab-feat-pill {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: linear-gradient(110deg, #F5F3FF, #FDF2F8, #EFF6FF);
-  border: 1px solid rgba(196, 181, 253, 0.58);
-  font-size: 12.2px;
-  font-weight: 800;
-  color: #312E81;
-  box-shadow: 0 4px 12px -6px rgba(76, 29, 149, 0.16);
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, calc(-50% + 12px)) scale(0.96);
-  pointer-events: none;
-  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s ease;
-  white-space: nowrap;
-}
-
-.pab-feat-pill.pab-fp-active {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.pab-feat-pill.pab-fp-out {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, calc(-50% - 12px)) scale(0.96);
-}
-
-.pab-feat-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.pab-feat-dots i {
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: #CBD5E1;
-  transition: width 0.28s ease, background-color 0.28s ease;
-}
-
-.pab-feat-dots i.pab-fd-on {
-  width: 16px;
-  background: linear-gradient(90deg, #A78BFA, #F472B6);
-}
-
-/* Primary Pastel Rainbow Button */
-.pab-auth-btn-primary {
-  width: 100%;
-  border: none;
-  border-radius: 16px;
-  padding: 14px 20px;
-  font-size: 15px;
-  font-weight: 800;
-  color: #1E1B4B;
-  background: linear-gradient(110deg, #C4B5FD 0%, #F9A8D4 28%, #FDE68A 55%, #93C5FD 80%, #6EE7B7 100%);
-  box-shadow: 0 12px 26px -10px rgba(124, 58, 237, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 52px;
-  transition: transform 0.18s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.2s ease, filter 0.18s ease;
-}
-
-.pab-auth-btn-primary:hover {
-  filter: brightness(1.03);
-  box-shadow: 0 16px 32px -10px rgba(124, 58, 237, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-.pab-auth-btn-primary:active {
-  transform: scale(0.975);
-}
-
-.pab-auth-btn-primary:disabled {
-  cursor: wait;
-}
-
-/* 4. LOGIN BOTTOM-SHEET OVER MAP */
-.pab-login-sheet-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  pointer-events: none;
-}
-
-.pab-login-sheet {
-  width: 100%;
-  max-width: 460px;
-  max-height: calc(100vh - 108px);
-  overflow-y: auto;
-  background: #FFFFFF;
-  border-radius: 30px 30px 0 0;
-  border-top: 1.5px solid rgba(196, 181, 253, 0.55);
-  box-shadow: 0 -20px 56px -14px rgba(30, 27, 75, 0.22);
-  padding: 14px 24px 26px;
-  box-sizing: border-box;
-  transform: translateY(108%);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
-}
-
-.pab-login-sheet.pab-active {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-@media (min-width: 640px) {
-  .pab-login-sheet-wrap {
-    justify-content: flex-end;
-    padding-bottom: 24px;
-  }
-  .pab-login-sheet {
-    border-radius: 28px;
-    border: 1.5px solid rgba(196, 181, 253, 0.55);
-    box-shadow: 0 28px 64px -18px rgba(30, 27, 75, 0.25);
-  }
-}
-
-.pab-sheet-handle {
-  width: 42px;
-  height: 4.5px;
-  border-radius: 999px;
-  background: #CBD5E1;
-  margin: 0 auto 14px;
-}
-
-.pab-login-eyebrow-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.pab-login-eyebrow {
-  font-size: 9.8px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #7C3AED;
-}
-
-.pab-back-mini {
-  border: none;
-  background: #F5F3FF;
-  color: #4C1D95;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.pab-back-mini:hover { background: #EDE9FE; }
-
-.pab-login-title {
-  font-size: 25px;
-  font-weight: 900;
-  color: #1E1B4B;
-  letter-spacing: -0.025em;
-  margin: 0 0 4px;
-}
-
-.pab-login-sub {
-  font-size: 13px;
-  color: #64748B;
-  margin: 0 0 18px;
-}
-
-.pab-field {
-  margin-bottom: 14px;
-}
-
-.pab-field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #334155;
-  margin-bottom: 6px;
-}
-
-.pab-input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.pab-input-wrap input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px 44px 13px 14px;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: #0F172A;
-  background: #F8FAFC;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 14px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.pab-input-wrap input:focus {
-  background: #FFFFFF;
-  border-color: #A78BFA;
-  box-shadow: 0 0 0 3.5px rgba(196, 181, 253, 0.36), 0 4px 14px -4px rgba(249, 168, 212, 0.26);
-}
-
-.pab-eye-btn {
-  position: absolute;
-  right: 10px;
-  width: 34px;
-  height: 34px;
-  border: none;
-  background: transparent;
-  color: #64748B;
-  border-radius: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: color 0.16s ease, background 0.16s ease;
-}
-.pab-eye-btn:hover { background: #F1F5F9; color: #1E1B4B; }
-
-.pab-login-err {
-  display: none;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 12px;
-  margin-bottom: 14px;
-  border-radius: 12px;
-  background: #FFF1F2;
-  border: 1px solid #FECDD3;
-  color: #BE123C;
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-.pab-login-err.pab-show {
-  display: flex;
-  animation: pabShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
-@keyframes pabShake {
-  10%, 90% { transform: translateX(-2px); }
-  20%, 80% { transform: translateX(4px); }
-  30%, 50%, 70% { transform: translateX(-6px); }
-  40%, 60% { transform: translateX(6px); }
-}
-
-.pab-login-footer {
-  margin-top: 14px;
-  text-align: center;
-  font-size: 11.2px;
-  color: #94A3B8;
-  font-weight: 600;
-}
-
-/* 3-Dot Bouncing Loader inside Login Button */
-.pab-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 20px;
-}
-
-.pab-dots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #1E1B4B;
-  animation: pabDotBounce 0.72s ease-in-out infinite;
-}
-.pab-dots span:nth-child(2) { animation-delay: 0.14s; }
-.pab-dots span:nth-child(3) { animation-delay: 0.28s; }
-
-@keyframes pabDotBounce {
-  0%, 80%, 100% { transform: translateY(0) scale(0.78); opacity: 0.45; }
-  40% { transform: translateY(-6px) scale(1.1); opacity: 1; }
-}
-
-/* Discreet Lock/Logout Button injected into Topbar */
-#btnPabLock {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 5px 9px;
-  border-radius: 10px;
-  border: 1px solid rgba(196, 181, 253, 0.45);
-  background: rgba(255, 255, 255, 0.85);
-  color: #4C1D95;
-  font-size: 11.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.18s ease, transform 0.16s ease;
-}
-#btnPabLock:hover { background: #EDE9FE; }
-#btnPabLock:active { transform: scale(0.95); }
-
-@media print {
-  #pabAuthOverlay,
-  #btnPabLock { display: none !important; }
-  body.pab-auth-locked { overflow: visible !important; }
-}
-/* === END INTRO ANIMATION & LOGIN GATE === */
 
 
 
@@ -3094,221 +2367,22 @@ body[data-active-tab="mutu"] .topbar    { background: linear-gradient(120deg, #F
 /* === END PER-TAB PASTEL THEME BACKGROUND === */
 
 
-/* === FLOATING GLASS PILL TOPBAR === */
+
+
+
+
+
+
+
+
+/* === BANNER REMOVED (ZERO BANNER) === */
 @media screen {
-  .topbar {
-    background: transparent !important;
-    border-bottom: none !important;
-    box-shadow: none !important;
-    padding: 10px 12px 6px !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 45 !important;
-  }
-
-  /* Override per-tab full-width topbar slabs so topbar stays a sleek transparent floating container */
-  body[data-active-tab="beranda"] .topbar,
-  body[data-active-tab="pasien"] .topbar,
-  body[data-active-tab="input"] .topbar,
-  body[data-active-tab="dosis"] .topbar,
-  body[data-active-tab="mutu"] .topbar {
-    background: transparent !important;
-  }
-
-  .topbar-inner-card {
-    background: rgba(255, 255, 255, 0.80) !important;
-    backdrop-filter: blur(18px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-    border-radius: 999px !important;
-    padding: 7px 14px !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 12px 30px -14px rgba(30, 27, 75, 0.18), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
-    transition: border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease !important;
-    min-height: 50px !important;
-  }
-
-  /* Subtle floating pill border/glow tint synchronized with active menu pastel color */
-  body[data-active-tab="beranda"] .topbar-inner-card {
-    border-color: rgba(125, 211, 252, 0.65) !important;
-    box-shadow: 0 12px 28px -12px rgba(56, 189, 248, 0.24), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  }
-  body[data-active-tab="pasien"] .topbar-inner-card {
-    border-color: rgba(249, 168, 212, 0.68) !important;
-    box-shadow: 0 12px 28px -12px rgba(244, 114, 182, 0.24), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  }
-  body[data-active-tab="input"] .topbar-inner-card {
-    border-color: rgba(196, 181, 253, 0.72) !important;
-    box-shadow: 0 12px 28px -12px rgba(139, 92, 246, 0.24), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  }
-  body[data-active-tab="dosis"] .topbar-inner-card {
-    border-color: rgba(110, 231, 183, 0.68) !important;
-    box-shadow: 0 12px 28px -12px rgba(16, 185, 129, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  }
-  body[data-active-tab="mutu"] .topbar-inner-card {
-    border-color: rgba(252, 211, 77, 0.72) !important;
-    box-shadow: 0 12px 28px -12px rgba(245, 158, 11, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  }
-
-  /* Slimmer inner brand pill so header feels airy and compact on mobile */
-  .topbar-inner-card .brand-pill {
-    padding: 2px 6px 2px 2px !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border: none !important;
-  }
-
-  .topbar-inner-card .brand-logo-wrap {
-    width: 34px !important;
-    height: 34px !important;
-    border-radius: 11px !important;
-  }
-
-  @media (max-width: 640px) {
-    .topbar {
-      padding: 8px 10px 4px !important;
-    }
-    .topbar-inner-card {
-      padding: 6px 10px !important;
-      min-height: 46px !important;
-    }
-    .topbar-inner-card .brand-logo-wrap {
-      width: 30px !important;
-      height: 30px !important;
-    }
-  }
-}
-
-@media print {
-  .topbar-inner-card {
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: #FFFFFF !important;
-    border: none !important;
-  }
-}
-/* === END FLOATING GLASS PILL TOPBAR === */
-
-
-
-
-/* === COMPACT TITLE STRIP (OPSI 2) === */
-@media screen {
-  .beranda-hero,
-  .cmd-hero,
-  .dm-hero {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 4px 2px 6px !important;
-    margin: 0 0 10px !important;
-    min-height: 0 !important;
-    text-align: left !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    flex-wrap: wrap !important;
-    gap: 8px 12px !important;
-  }
-
-  .beranda-hero h1,
-  .cmd-hero h1,
-  .dm-hero h1 {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    font-size: 16px !important;
-    font-weight: 800 !important;
-    line-height: 1.25 !important;
-    letter-spacing: -0.015em !important;
-    color: #1E1B4B !important;
-    margin: 0 !important;
-    text-align: left !important;
-  }
-
-  /* Subtle pastel indicator dot matching each tab's active color */
-  .beranda-hero h1::before,
-  .cmd-hero h1::before,
-  .dm-hero h1::before {
-    content: "" !important;
-    width: 8px !important;
-    height: 8px !important;
-    border-radius: 999px !important;
-    flex-shrink: 0 !important;
-    background: #A78BFA !important;
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.22) !important;
-  }
-
-  body[data-active-tab="beranda"] .beranda-hero h1::before {
-    background: #38BDF8 !important;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24) !important;
-  }
-  body[data-active-tab="pasien"] .beranda-hero h1::before {
-    background: #F472B6 !important;
-    box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.24) !important;
-  }
-  body[data-active-tab="input"] .cmd-hero h1::before {
-    background: #A78BFA !important;
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.24) !important;
-  }
-  body[data-active-tab="dosis"] .dm-hero h1::before {
-    background: #34D399 !important;
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24) !important;
-  }
-  body[data-active-tab="mutu"] .cmd-hero h1::before {
-    background: #F59E0B !important;
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24) !important;
-  }
-
-  /* Hide long multi-line subtitles so header stays strictly 1 slim row */
-  .beranda-hero .bh-sub,
-  .beranda-hero p,
-  .cmd-hero p,
-  .dm-hero p {
-    display: none !important;
-  }
-
-  .beranda-period-bar,
-  .beranda-print-bar {
-    margin: 0 !important;
-    width: auto !important;
-    justify-content: flex-end !important;
-  }
-
-  main.content {
-    padding-top: 8px !important;
-  }
-
-  @media (max-width: 640px) {
-    .beranda-hero h1,
-    .cmd-hero h1,
-    .dm-hero h1 {
-      font-size: 15px !important;
-    }
-    .beranda-hero,
-    .cmd-hero,
-    .dm-hero {
-      margin-bottom: 8px !important;
-      gap: 6px 8px !important;
-    }
-  }
-}
-/* === END COMPACT TITLE STRIP === */
-
-
-/* === HIGH-SPECIFICITY BANNER OVERRIDE === */
-@media screen {
-  /* Kill old ::after rainbow bottom strip inside header card */
-  html body header.topbar .topbar-inner-card::after {
-    display: none !important;
-    content: none !important;
-  }
-
-  /* Truly override header.topbar .topbar-inner-card & body:not(.preview-mobile) rules */
+  /* Completely remove top banner card background, border, logo, and title text */
   html body header.topbar {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    padding: 8px 10px 4px !important;
+    padding: 6px 10px 0 !important;
     position: sticky !important;
     top: 0 !important;
     z-index: 45 !important;
@@ -3316,120 +2390,1412 @@ body[data-active-tab="mutu"] .topbar    { background: linear-gradient(120deg, #F
 
   html body header.topbar .topbar-inner-card,
   html body:not(.preview-mobile) header.topbar .topbar-inner-card {
-    display: grid !important;
-    grid-template-columns: 34px minmax(0, 1fr) auto !important;
-    align-items: center !important;
-    gap: 6px 10px !important;
-    min-height: 48px !important;
-    padding: 6px 12px !important;
-    border-radius: 22px !important;
-    background: rgba(255, 255, 255, 0.84) !important;
-    backdrop-filter: blur(18px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-    border: 1.5px solid rgba(196, 181, 253, 0.55) !important;
-    box-shadow: 0 10px 26px -14px rgba(30, 27, 75, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-    overflow: visible !important;
-    transition: border-color 0.4s ease, box-shadow 0.4s ease !important;
-  }
-
-  /* Sync floating pill border tint with active tab color */
-  html body[data-active-tab="beranda"] header.topbar .topbar-inner-card { border-color: rgba(125, 211, 252, 0.72) !important; }
-  html body[data-active-tab="pasien"] header.topbar .topbar-inner-card  { border-color: rgba(249, 168, 212, 0.75) !important; }
-  html body[data-active-tab="input"] header.topbar .topbar-inner-card   { border-color: rgba(196, 181, 253, 0.78) !important; }
-  html body[data-active-tab="dosis"] header.topbar .topbar-inner-card   { border-color: rgba(110, 231, 183, 0.75) !important; }
-  html body[data-active-tab="mutu"] header.topbar .topbar-inner-card    { border-color: rgba(252, 211, 77, 0.78) !important; }
-
-  /* Slim logo from 56px down to 32px */
-  html body header.topbar .topbar-inner-card .brand-logo-wrap,
-  html body:not(.preview-mobile) header.topbar .topbar-inner-card .brand-logo-wrap {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    border-radius: 10px !important;
-  }
-
-  /* Slim giant 20-31px banner title lines down to calm 13-14px */
-  html body header.topbar .topbar-inner-card .brand-text-wrap {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
     display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    text-align: left !important;
-    gap: 0 !important;
-    line-height: 1.16 !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
   }
 
-  html body header.topbar .topbar-inner-card .brand-text-wrap .brand-title-l1 {
-    display: block !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-    line-height: 1.18 !important;
-    letter-spacing: -0.015em !important;
-    color: #1E1B4B !important;
-    background: none !important;
-    -webkit-text-fill-color: #1E1B4B !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    max-width: 100% !important;
+  html body header.topbar .topbar-inner-card::after,
+  html body header.topbar .brand-pill,
+  html body header.topbar .brand-logo-wrap,
+  html body header.topbar .brand-text-wrap {
+    display: none !important;
+    content: none !important;
   }
 
-  html body header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
-    display: block !important;
-    font-size: 10.5px !important;
-    font-weight: 700 !important;
-    line-height: 1.18 !important;
-    letter-spacing: 0.02em !important;
-    color: #64748B !important;
-    background: none !important;
-    -webkit-text-fill-color: #64748B !important;
-    margin-top: 1px !important;
-  }
-
+  /* Keep ONLY the functional utility buttons as a tiny sleek floating pill on the right */
   html body header.topbar .topbar-inner-card .topbar-actions {
-    gap: 4px !important;
-    padding: 3px 5px 3px 8px !important;
-    background: rgba(248, 250, 252, 0.9) !important;
-    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(196, 181, 253, 0.45) !important;
     border-radius: 999px !important;
+    padding: 3px 6px 3px 10px !important;
+    box-shadow: 0 6px 18px -8px rgba(30, 27, 75, 0.16) !important;
+    margin-left: auto !important;
+    position: static !important;
+    transform: none !important;
   }
 
   @media (min-width: 960px) {
     html body:not(.preview-mobile) header.topbar .topbar-inner-card {
-      padding: 8px 18px 10px !important;
-      gap: 8px 14px !important;
-      border-radius: 26px !important;
+      justify-content: space-between !important;
+      padding: 4px 8px 2px !important;
     }
-    html body:not(.preview-mobile) header.topbar .topbar-inner-card .brand-text-wrap .brand-title-l1 {
-      font-size: 14.5px !important;
+    html body:not(.preview-mobile) header.topbar .topbar-inner-card .top-nav-pills {
+      order: 1 !important;
+      margin: 0 !important;
     }
-    html body:not(.preview-mobile) header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
-      font-size: 11px !important;
+    html body:not(.preview-mobile) header.topbar .topbar-inner-card .topbar-actions {
+      order: 2 !important;
+      margin-left: 0 !important;
     }
+  }
+
+  /* Also completely remove all inner hero banners across the 5 tabs */
+  .cmd-hero,
+  .dm-hero,
+  .beranda-hero h1,
+  .beranda-hero p,
+  .beranda-hero > div:not(.beranda-period-bar):not(.beranda-print-bar) {
+    display: none !important;
+  }
+
+  .beranda-hero {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 10px !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
   }
 
   @media (max-width: 640px) {
-    html body header.topbar .topbar-inner-card {
-      grid-template-columns: 28px minmax(0, 1fr) auto !important;
-      padding: 5px 9px !important;
-      min-height: 44px !important;
-      border-radius: 999px !important;
+    .beranda-hero {
+      justify-content: center !important;
     }
-    html body header.topbar .topbar-inner-card .brand-logo-wrap {
-      width: 28px !important;
-      height: 28px !important;
-      min-width: 28px !important;
-    }
-    html body header.topbar .topbar-inner-card .brand-text-wrap .brand-title-l1 {
-      font-size: 11.5px !important;
-    }
-    html body header.topbar .topbar-inner-card .brand-text-wrap .brand-sub-hospital {
-      font-size: 9.5px !important;
+    .beranda-period-bar,
+    .beranda-print-bar {
+      width: 100% !important;
+      justify-content: center !important;
     }
   }
+
+  main.content {
+    padding-top: 8px !important;
+  }
 }
-/* === END HIGH-SPECIFICITY BANNER OVERRIDE === */
+/* === END BANNER REMOVED === */
+
+
+/* === INTRO ANIMATION & LOGIN GATE (PAB IBS — BRIGHT RAINBOW V2) === */
+body.pab-auth-locked {
+  overflow: hidden !important;
+}
+
+#pabAuthOverlay,
+#pabSubmitLoaderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 32%, #FCE7F3 64%, #D1FAE5 100%);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#pabSubmitLoaderOverlay {
+  z-index: 99995;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#pabSubmitLoaderOverlay.pab-loader-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#pabAuthOverlay.pab-auth-exit {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+#pabAuthOverlay.pab-auth-hidden {
+  display: none !important;
+}
+
+/* Soft Shift-Aware Bright Pastel Tints (WIB UTC+7) */
+#pabAuthOverlay[data-shift="pagi"],
+#pabSubmitLoaderOverlay[data-shift="pagi"] {
+  background: linear-gradient(135deg, #E0F2FE 0%, #FEF9C3 38%, #D1FAE5 72%, #EDE9FE 100%);
+}
+
+#pabAuthOverlay[data-shift="siang"],
+#pabSubmitLoaderOverlay[data-shift="siang"] {
+  background: linear-gradient(135deg, #FFEDD5 0%, #FCE7F3 36%, #EDE9FE 70%, #E0F2FE 100%);
+}
+
+#pabAuthOverlay[data-shift="malam"],
+#pabSubmitLoaderOverlay[data-shift="malam"] {
+  background: linear-gradient(135deg, #DBEAFE 0%, #EDE9FE 36%, #D1FAE5 70%, #FCE7F3 100%);
+}
+
+/* Floating Bright Pastel Mesh Orbs */
+.pab-bright-blobs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pab-b-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.72;
+  will-change: transform;
+}
+
+.pab-b-blob-1 {
+  width: min(65vw, 440px); height: min(65vw, 440px);
+  top: -12%; left: -10%;
+  background: rgba(56, 189, 248, 0.55);
+  animation: pabBlobDrift1 9s ease-in-out infinite alternate;
+}
+
+.pab-b-blob-2 {
+  width: min(62vw, 420px); height: min(62vw, 420px);
+  bottom: -14%; right: -10%;
+  background: rgba(244, 114, 182, 0.48);
+  animation: pabBlobDrift2 11s ease-in-out infinite alternate;
+}
+
+.pab-b-blob-3 {
+  width: min(55vw, 380px); height: min(55vw, 380px);
+  top: 40%; left: 60%;
+  background: rgba(52, 211, 153, 0.45);
+  animation: pabBlobDrift3 8.5s ease-in-out infinite alternate;
+}
+
+.pab-b-blob-4 {
+  width: min(50vw, 340px); height: min(50vw, 340px);
+  top: 15%; right: 20%;
+  background: rgba(251, 191, 36, 0.42);
+  animation: pabBlobDrift1 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes pabBlobDrift1 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(38px, 28px, 0) scale(1.12); }
+}
+@keyframes pabBlobDrift2 {
+  from { transform: translate3d(0, 0, 0) scale(1.04); }
+  to { transform: translate3d(-40px, -26px, 0) scale(0.95); }
+}
+@keyframes pabBlobDrift3 {
+  from { transform: translate3d(-50%, -50%, 0) scale(0.95); }
+  to { transform: translate3d(-38%, -60%, 0) scale(1.14); }
+}
+
+/* Fullscreen 60fps Colorful Orbital + Particle Assembly Canvas */
+#pabOrbitalCanvas,
+#pabLoaderCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Soft Bright Flash when Logo Assembles */
+.pab-core-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.96) 0%, rgba(186, 230, 253, 0.46) 36%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.48s ease-out;
+}
+
+#pabAuthOverlay.pab-flash-on .pab-core-flash {
+  opacity: 1;
+}
+
+/* Minimal Top-Left Clock + Shift Pill */
+.pab-orb-hud {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top, 14px));
+  left: 14px;
+  right: 14px;
+  z-index: 24;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.pab-hud-replay {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.80);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #0F172A;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+}
+
+.pab-hud-replay:hover {
+  background: #FFFFFF;
+  transform: rotate(180deg) scale(1.05);
+}
+
+.pab-hud-replay:active {
+  transform: rotate(360deg) scale(0.95);
+}
+
+.pab-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #0F172A;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+.pab-hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10B981, #0EA5E9);
+  box-shadow: 0 0 8px rgba(14, 165, 233, 0.65);
+  flex-shrink: 0;
+  animation: pabDotBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes pabDotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.35); }
+}
+
+/* Central Stage Content */
+.pab-orb-center {
+  position: relative;
+  z-index: 16;
+  width: 100%;
+  max-width: 440px;
+  padding: 54px 20px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* RSUD Sungai Lilin Logo — gradually materializes from converging rainbow light clusters! */
+.pab-rsud-halo {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: scale(0.45);
+  filter: blur(12px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.65s ease;
+  will-change: transform, opacity, filter;
+}
+
+#pabAuthOverlay.pab-logo-forming .pab-rsud-halo {
+  opacity: 0.52;
+  transform: scale(0.84);
+  filter: blur(5px);
+}
+
+#pabAuthOverlay.pab-reveal-ready .pab-rsud-halo,
+#pabSubmitLoaderOverlay.pab-loader-open .pab-rsud-halo {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+#pabAuthOverlay.pab-mode-login .pab-rsud-halo {
+  display: none;
+}
+
+.pab-rainbow-glow {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #EF4444, #F59E0B, #10B981, #06B6D4, #3B82F6, #8B5CF6, #EC4899, #EF4444);
+  filter: blur(18px);
+  opacity: 0.58;
+  animation: pabRainbowSpin 4s linear infinite;
+}
+
+.pab-rainbow-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3.5px solid transparent;
+  background: conic-gradient(from 0deg, #EF4444, #F59E0B, #10B981, #06B6D4, #3B82F6, #8B5CF6, #EC4899, #EF4444) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: pabRainbowSpin 3.2s linear infinite;
+}
+
+.pab-rainbow-ring-outer {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: conic-gradient(from 180deg, #F43F5E, transparent 22%, #10B981 46%, transparent 66%, #38BDF8 86%, transparent) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: pabRainbowSpin 6.5s linear infinite reverse;
+}
+
+@keyframes pabRainbowSpin {
+  to { transform: rotate(360deg); }
+}
+
+.pab-rsud-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #F8FAFC 76%, #E2E8F0 100%);
+  box-shadow:
+    0 18px 42px rgba(15, 23, 42, 0.16),
+    inset 0 2px 8px rgba(255, 255, 255, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px;
+  box-sizing: border-box;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.pab-rsud-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 3-Line Title — BIG & Proportional "PAB"! */
+.pab-brand-lines {
+  margin-bottom: 24px;
+}
+
+#pabAuthOverlay.pab-mode-login .pab-brand-lines {
+  display: none;
+}
+
+.pab-bl-1, .pab-bl-2, .pab-bl-3 {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#pabAuthOverlay.pab-reveal-ready .pab-bl-1 {
+  opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.14s;
+}
+#pabAuthOverlay.pab-reveal-ready .pab-bl-2 {
+  opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.30s;
+}
+#pabAuthOverlay.pab-reveal-ready .pab-bl-3 {
+  opacity: 1; transform: translateY(0); filter: blur(0); transition-delay: 0.46s;
+}
+
+.pab-bl-1 {
+  font-size: clamp(14.5px, 3.8vw, 17px);
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.pab-bl-2 {
+  font-size: clamp(68px, 19vw, 96px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  line-height: 0.96;
+  background: linear-gradient(95deg, #EF4444 0%, #F59E0B 24%, #10B981 48%, #0284C7 72%, #8B5CF6 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 20px rgba(14, 165, 233, 0.22));
+  animation: pabTextShimmer 4.5s linear infinite;
+}
+
+@keyframes pabTextShimmer {
+  to { background-position: 220% center; }
+}
+
+.pab-bl-3 {
+  font-size: clamp(17.5px, 4.6vw, 22px);
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: 0.01em;
+  margin-top: 8px;
+  line-height: 1.25;
+}
+
+/* Minimal Welcome CTA Button ("Masuk") */
+.pab-welcome-cta-wrap {
+  width: 100%;
+  max-width: 220px;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.55s ease 0.62s, transform 0.55s ease 0.62s;
+}
+
+#pabAuthOverlay.pab-reveal-ready:not(.pab-mode-login) .pab-welcome-cta-wrap {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#pabAuthOverlay.pab-mode-login .pab-welcome-cta-wrap {
+  display: none;
+}
+
+.pab-orb-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(100deg, #0EA5E9 0%, #6366F1 50%, #EC4899 100%);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 12px 26px rgba(99, 102, 241, 0.34);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pab-orb-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-24deg);
+  animation: pabSweep 2.8s ease-in-out infinite;
+}
+
+@keyframes pabSweep {
+  0%, 56% { left: -80%; }
+  100% { left: 140%; }
+}
+
+.pab-orb-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(99, 102, 241, 0.44);
+}
+
+.pab-orb-btn:active { transform: scale(0.98); }
+
+/* === BRIGHT CRYSTAL PADLOCK & RAINBOW KEY LOGIN CARD === */
+.pab-login-card {
+  display: none;
+  width: 100%;
+  max-width: 378px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  padding: 18px 18px 19px;
+  box-sizing: border-box;
+  text-align: left;
+  animation: pabCardIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#pabAuthOverlay.pab-mode-login .pab-login-card {
+  display: block;
+}
+
+@keyframes pabCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Pixel-exact centered track so key ALWAYS enters the keyhole on every screen size! */
+.pab-key-stage {
+  position: relative;
+  width: 100%;
+  height: 136px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 45%, #FDF2F8 78%, #ECFDF5 100%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pab-key-track {
+  position: relative;
+  width: 248px;
+  height: 92px;
+  margin-top: -12px;
+}
+
+.pab-magic-key {
+  position: absolute;
+  left: 0px;
+  top: 52px;
+  transform: translateY(-50%) translateX(0px) scaleY(1);
+  display: flex;
+  align-items: center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+}
+
+.pab-key-bow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F59E0B 0%, #EC4899 55%, #8B5CF6 100%);
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pab-key-bow-hole {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #F5F3FF;
+}
+
+.pab-key-shaft {
+  position: relative;
+  width: 80px;
+  height: 9px;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(90deg, #F59E0B, #10B981, #0EA5E9, #8B5CF6);
+  box-shadow: 0 4px 10px rgba(14, 165, 233, 0.28);
+  display: flex;
+  align-items: flex-end;
+  padding-left: 7px;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.pab-key-tooth {
+  width: 5.5px;
+  height: 9px;
+  border-radius: 0 0 3px 3px;
+  transform: translateY(8px) scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pab-key-tooth.pab-tooth-on {
+  transform: translateY(8px) scaleY(1);
+}
+
+/* When key slides straight INSIDE the keyhole (right edge of key tip aligns to keyhole center at x=204px) */
+.pab-key-stage.pab-key-inserted .pab-magic-key {
+  transform: translateY(-50%) translateX(104px) scaleY(1) !important;
+}
+
+/* Turn twist animation right inside the keyhole! */
+.pab-key-stage.pab-key-turning .pab-magic-key {
+  transform: translateY(-50%) translateX(104px) scaleY(0.38) !important;
+}
+
+.pab-key-stage.pab-key-error .pab-magic-key {
+  animation: pabKeyShake 0.36s ease;
+}
+
+@keyframes pabKeyShake {
+  0%, 100% { transform: translateY(-50%) translateX(48px); }
+  25% { transform: translateY(-50%) translateX(34px) rotate(-6deg); }
+  65% { transform: translateY(-50%) translateX(58px) rotate(6deg); }
+}
+
+/* Sparkle ring on successful unlock */
+.pab-unlock-burst {
+  position: absolute;
+  right: 12px;
+  top: 52px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  transform: translateY(-50%) scale(0.3);
+  border: 3px solid #10B981;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.pab-key-stage.pab-lock-open .pab-unlock-burst {
+  animation: pabBurstRing 0.65s ease-out forwards;
+}
+
+@keyframes pabBurstRing {
+  0% { transform: translateY(-50%) scale(0.4); opacity: 0.95; border-color: #10B981; }
+  100% { transform: translateY(-50%) scale(1.85); opacity: 0; border-color: #38BDF8; }
+}
+
+/* Crystal Rainbow Padlock pinned on right of fixed track */
+.pab-crystal-lock {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+.pab-lock-shackle {
+  width: 40px;
+  height: 28px;
+  border: 7px solid #94A3B8;
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  margin-bottom: -6px;
+  transform-origin: right bottom;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
+}
+
+.pab-key-stage.pab-lock-open .pab-lock-shackle {
+  transform: translateY(-11px) rotate(24deg);
+  border-color: #10B981;
+}
+
+.pab-lock-body {
+  position: relative;
+  width: 66px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #38BDF8 0%, #8B5CF6 55%, #EC4899 100%);
+  box-shadow:
+    0 12px 26px rgba(99, 102, 241, 0.35),
+    inset 0 2px 6px rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.pab-key-stage.pab-lock-open .pab-lock-body {
+  background: linear-gradient(145deg, #10B981 0%, #0EA5E9 100%);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+  transform: scale(1.06);
+}
+
+.pab-lock-keyhole {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.pab-lock-keyhole::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 10px;
+  background: #FFFFFF;
+  border-radius: 0 0 3px 3px;
+}
+
+.pab-key-stage.pab-key-turning .pab-lock-keyhole,
+.pab-key-stage.pab-lock-open .pab-lock-keyhole {
+  transform: rotate(90deg);
+}
+
+.pab-lock-status-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #475569;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 7;
+}
+
+.pab-key-stage.pab-lock-open .pab-lock-status-pill {
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: #D1FAE5;
+}
+
+.pab-login-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pab-login-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.pab-back-btn {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(241, 245, 249, 0.9);
+  color: #334155;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pab-back-btn:hover { background: #E2E8F0; }
+
+.pab-field-group { margin-bottom: 11px; }
+
+.pab-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.pab-code-meter {
+  font-size: 10px;
+  font-weight: 800;
+  color: #7C3AED;
+  letter-spacing: 0.05em;
+}
+
+.pab-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pab-field-input {
+  width: 100%;
+  height: 44px;
+  border-radius: 13px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 42px 0 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pab-field-input::placeholder { color: #94A3B8; }
+.pab-field-input:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+}
+
+.pab-eye-btn {
+  position: absolute;
+  right: 7px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pab-eye-btn:hover { background: #F1F5F9; color: #0F172A; }
+
+.pab-login-err {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.pab-login-err.pab-show { display: flex; animation: pabShake 0.36s ease; }
+
+@keyframes pabShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+}
+
+/* === BRIGHT POST-SUBMIT LOADING ILLUSTRATION (SLOW SMOOTH FEATURE SLIDES + QUOTE) === */
+.pab-loader-content {
+  position: relative;
+  z-index: 16;
+  width: 100%;
+  max-width: 430px;
+  padding: 26px 22px;
+  text-align: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pab-loader-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  color: #0369A1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* Smooth Horizontal Sliding Feature Carousel */
+.pab-loader-feat-stage {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.pab-loader-feat-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateX(48px) scale(0.94);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.pab-loader-feat-item.pab-lf-active {
+  opacity: 1;
+  transform: translateX(0px) scale(1);
+}
+
+.pab-loader-feat-item.pab-lf-out {
+  opacity: 0;
+  transform: translateX(-48px) scale(0.94);
+}
+
+.pab-lf-icon {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.pab-lf-title {
+  font-size: clamp(21px, 5.5vw, 25px);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  background: linear-gradient(95deg, #0284C7 0%, #7C3AED 45%, #EC4899 78%, #10B981 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pab-lf-desc {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.38;
+  max-width: 310px;
+}
+
+/* Carousel Indicator Dots */
+.pab-loader-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.pab-loader-dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.28);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.pab-loader-dots i.pab-ld-on {
+  width: 24px;
+  background: linear-gradient(90deg, #0EA5E9, #8B5CF6, #EC4899);
+}
+
+.pab-loader-quote-box {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.pab-loader-quote-1 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+
+.pab-loader-quote-2 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.pab-loader-track {
+  width: 100%;
+  max-width: 260px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+
+.pab-loader-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #EF4444, #F59E0B, #10B981, #0EA5E9, #8B5CF6, #EC4899);
+  transition: width linear;
+}
+
+
+
+#btnPabLock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  background: rgba(255, 255, 255, 0.85);
+  color: #4C1D95;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#btnPabLock:hover { background: #EDE9FE; }
+
+@media (max-height: 670px) {
+  .pab-rsud-halo { width: 100px; height: 100px; margin-bottom: 12px; }
+  .pab-bl-2 { font-size: 58px; }
+  .pab-key-stage { height: 114px; margin-bottom: 10px; }
+}
+
+@media print {
+  #pabAuthOverlay, #pabSubmitLoaderOverlay, #btnPabLock { display: none !important; }
+  body.pab-auth-locked { overflow: visible !important; }
+}
+/* === END INTRO ANIMATION & LOGIN GATE === */
 
 </style>
+
+
+<style id="pabOpeningMapStyle">
+/* === 2-ACT STORY SEQUENCE: NO OVERLAP! === */
+.pab-opening-map-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  filter: none;
+  transition: opacity 0.48s ease, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), filter 0.48s ease;
+}
+.pab-opening-map-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pab-opening-map-layer.pab-map-exit {
+  opacity: 0 !important;
+  transform: scale(1.18) !important;
+  filter: blur(7px) !important;
+}
+
+/* Act 1: Map & Ambulance hold the ENTIRE stage — Act 2 stays completely hidden! */
+#pabAuthOverlay.pab-act-1 #pabOrbitalCanvas,
+#pabAuthOverlay.pab-act-1 .pab-orb-center,
+#pabAuthOverlay.pab-act-1 .pab-core-flash {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease !important;
+}
+
+/* Act 2: Map & Ambulance completely gone — Logo HD & 20 Rainbow Orbits shine cleanly! */
+#pabAuthOverlay.pab-act-2 #pabOrbitalCanvas,
+#pabAuthOverlay.pab-act-2 .pab-orb-center {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Keep top HUD cleanly above both acts */
+#pabAuthOverlay .pab-orb-hud {
+  z-index: 30 !important;
+}
+
+.pab-siren-blue {
+  animation: pabOrigSirenBlue 0.42s ease-in-out infinite alternate;
+}
+.pab-siren-red {
+  animation: pabOrigSirenRed 0.42s ease-in-out 0.21s infinite alternate;
+}
+@keyframes pabOrigSirenBlue {
+  0% { opacity: 0.22; }
+  100% { opacity: 1; }
+}
+@keyframes pabOrigSirenRed {
+  0% { opacity: 0.22; }
+  100% { opacity: 1; }
+}
+.pab-dest-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pabOrigDestPulse 1.3s ease-out infinite;
+}
+@keyframes pabOrigDestPulse {
+  0% { transform: scale(0.5); opacity: 0.92; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+.pab-amb-headlight {
+  opacity: 0.48;
+  transition: opacity 0.35s ease;
+}
+#pabAuthOverlay[data-shift="malam"] .pab-amb-headlight {
+  opacity: 0.88;
+}
+</style>
+
+
+<style id="pabMinimalLoaderStyle">
+#pabSubmitLoaderOverlay #pabLoaderCanvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-wrap {
+  position: relative !important;
+  z-index: 5 !important;
+  width: min(94vw, 390px) !important;
+  max-width: 390px !important;
+  padding: 20px 16px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-status {
+  margin-bottom: 10px !important;
+  padding: 5px 13px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,0.88) !important;
+  border: 1px solid rgba(203,213,225,0.72) !important;
+  color: #334155 !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-stage {
+  position: relative;
+  width: 280px;
+  height: 274px;
+  margin: 0 auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#pabSubmitLoaderOverlay .pab-sol-track {
+  position: absolute;
+  inset: 0;
+  width: 280px;
+  height: 274px;
+  pointer-events: none;
+  animation: pabSolTrackSpin 28s linear infinite;
+}
+@keyframes pabSolTrackSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+#pabSubmitLoaderOverlay .pab-sol-sun-glow {
+  position: absolute;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(14,165,233,0.34), rgba(139,92,246,0.32), rgba(236,72,153,0.32), rgba(251,191,36,0.28), rgba(16,185,129,0.30), rgba(14,165,233,0.34));
+  filter: blur(15px);
+  animation: pabSolSunSpin 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes pabSolSunSpin {
+  from { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.08); }
+  to   { transform: rotate(360deg) scale(1); }
+}
+#pabSubmitLoaderOverlay .pab-sol-sun {
+  position: relative;
+  z-index: 6;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px;
+  box-sizing: border-box;
+  border: 2.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255,255,255,0.95);
+  animation: pabSolBreathe 2.8s ease-in-out infinite;
+}
+#pabSubmitLoaderOverlay .pab-sol-sun img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+@keyframes pabSolBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+#pabSubmitLoaderOverlay .pab-sol-planet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  will-change: transform, opacity;
+  transition: box-shadow 0.35s ease, filter 0.35s ease;
+}
+#pabSubmitLoaderOverlay .pab-sol-planet svg {
+  width: 22px;
+  height: 22px;
+}
+#pabSubmitLoaderOverlay .pab-sp-sky    { background: linear-gradient(135deg, #38BDF8, #0284C7); box-shadow: 0 8px 18px rgba(14,165,233,0.30); }
+#pabSubmitLoaderOverlay .pab-sp-violet { background: linear-gradient(135deg, #A78BFA, #6D28D9); box-shadow: 0 8px 18px rgba(124,58,237,0.30); }
+#pabSubmitLoaderOverlay .pab-sp-rose   { background: linear-gradient(135deg, #F472B6, #DB2777); box-shadow: 0 8px 18px rgba(219,39,119,0.30); }
+#pabSubmitLoaderOverlay .pab-sp-amber  { background: linear-gradient(135deg, #FBBF24, #D97706); box-shadow: 0 8px 18px rgba(217,119,6,0.30); }
+#pabSubmitLoaderOverlay .pab-sp-mint   { background: linear-gradient(135deg, #34D399, #059669); box-shadow: 0 8px 18px rgba(5,150,105,0.30); }
+
+#pabSubmitLoaderOverlay .pab-sol-planet.pab-sp-active {
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.72), 0 14px 28px rgba(15,23,42,0.22);
+}
+
+/* Open, cardless editorial caption right under the orbit! */
+#pabSubmitLoaderOverlay .pab-sol-caption {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 12px;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+#pabSubmitLoaderOverlay .pab-sol-caption.pab-cap-fade {
+  opacity: 0;
+  transform: translateY(8px);
+}
+#pabSubmitLoaderOverlay .pab-sol-pill {
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  background: linear-gradient(90deg, #0EA5E9, #0284C7);
+  box-shadow: 0 4px 12px rgba(14,165,233,0.28);
+}
+#pabSubmitLoaderOverlay .pab-sol-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+#pabSubmitLoaderOverlay .pab-sol-desc {
+  font-size: 12.6px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.4;
+  max-width: 310px;
+}
+#pabSubmitLoaderOverlay .pab-sol-dots {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  margin: 0 0 16px !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-dots i {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 999px !important;
+  background: rgba(100, 116, 139, 0.26) !important;
+  transition: width 0.34s cubic-bezier(0.22, 1.2, 0.36, 1), background 0.32s ease !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-dots i.pab-ld-on {
+  width: 26px !important;
+  background: linear-gradient(90deg, #0EA5E9, #8B5CF6, #EC4899) !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-quote {
+  width: 100%;
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.28) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 10px 0 !important;
+  margin: 0 0 14px !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-quote .pab-loader-quote-1 {
+  font-size: 12.2px !important;
+  font-weight: 700 !important;
+  color: #1E293B !important;
+  line-height: 1.38 !important;
+  margin: 0 0 3px !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-quote .pab-loader-quote-2 {
+  font-size: 10.8px !important;
+  font-weight: 500 !important;
+  color: #64748B !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+#pabSubmitLoaderOverlay .pab-sol-bar {
+  width: 100% !important;
+  max-width: 240px !important;
+  height: 4.5px !important;
+  border-radius: 999px !important;
+  background: rgba(148, 163, 184, 0.22) !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+</style>
+
 </head>
 <body>
 
@@ -6891,511 +7257,6 @@ window.DosisMod = (function(){
 
 
 
-<script id="pabIntroLoginScript">
-(function () {
-  'use strict';
-
-  var AUTH_SESSION_KEY = 'pab_rsud_auth_v1';
-  var VALID_ID = 'FsB';
-  var VALID_PW = 'PAB2027';
-
-  var animRaf = null;
-  var introTimers = [];
-  var featTimer = null;
-  var featIdx = 0;
-
-  function stopFeatRotator() {
-    if (featTimer) { clearInterval(featTimer); featTimer = null; }
-  }
-
-  function startFeatRotator(overlay) {
-    stopFeatRotator();
-    var pills = overlay.querySelectorAll('.pab-feat-pill');
-    var dots = overlay.querySelectorAll('.pab-feat-dots i');
-    if (!pills.length) return;
-    featIdx = 0;
-    for (var i = 0; i < pills.length; i++) {
-      pills[i].classList.remove('pab-fp-active', 'pab-fp-out');
-      if (dots[i]) dots[i].classList.remove('pab-fd-on');
-    }
-    pills[0].classList.add('pab-fp-active');
-    if (dots[0]) dots[0].classList.add('pab-fd-on');
-
-    featTimer = setInterval(function () {
-      var prev = featIdx;
-      featIdx = (featIdx + 1) % pills.length;
-      pills[prev].classList.remove('pab-fp-active');
-      pills[prev].classList.add('pab-fp-out');
-      if (dots[prev]) dots[prev].classList.remove('pab-fd-on');
-
-      pills[featIdx].classList.remove('pab-fp-out');
-      pills[featIdx].classList.add('pab-fp-active');
-      if (dots[featIdx]) dots[featIdx].classList.add('pab-fd-on');
-
-      (function (pEl) {
-        setTimeout(function () { pEl.classList.remove('pab-fp-out'); }, 460);
-      })(pills[prev]);
-    }, 2200);
-  }
-
-  function clearIntroTimers() {
-    while (introTimers.length) clearTimeout(introTimers.pop());
-    if (animRaf) { cancelAnimationFrame(animRaf); animRaf = null; }
-    stopFeatRotator();
-  }
-
-  function getLogoSrc() {
-    var img = document.querySelector('.topbar img, header img, img[src^="data:image/png"]');
-    return img ? img.src : '';
-  }
-
-  function buildOverlay() {
-    if (document.getElementById('pabAuthOverlay')) return document.getElementById('pabAuthOverlay');
-    var logoSrc = getLogoSrc();
-    var logoImgHtml = logoSrc ? '<img src="' + logoSrc + '" alt="RSUD Sungai Lilin">' : '<span style="font-size:20px;font-weight:900;color:#4C1D95;">RS</span>';
-
-    var wrap = document.createElement('div');
-    wrap.id = 'pabAuthOverlay';
-    wrap.setAttribute('role', 'dialog');
-    wrap.setAttribute('aria-modal', 'true');
-    wrap.setAttribute('aria-label', 'Login Pelayanan Anestesi dan Bedah RSUD Sungai Lilin');
-
-    wrap.innerHTML = ''
-      + '<div class="pab-auth-stage">'
-      +   '<!-- 1. SPLASH SCREEN -->'
-      +   '<div class="pab-splash" id="pabSplash">'
-      +     '<div class="pab-splash-pin"><div class="pab-splash-pin-inner">' + logoImgHtml + '</div></div>'
-      +     '<div class="pab-splash-sub">Pelayanan Anestesi dan Bedah<small>RSUD Sungai Lilin</small></div>'
-      +   '</div>'
-
-      +   '<!-- 2. ANIMATED VECTOR MAP + DRIVING AMBULANCE -->'
-      +   '<div class="pab-map-layer" id="pabMapLayer">'
-      +     '<svg class="pab-map-svg" viewBox="0 0 420 840" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
-      +       '<defs>'
-      +         '<linearGradient id="pabRouteGrad" x1="0%" y1="100%" x2="100%" y2="0%">'
-      +           '<stop offset="0%" stop-color="#C4B5FD"/>'
-      +           '<stop offset="45%" stop-color="#F472B6"/>'
-      +           '<stop offset="100%" stop-color="#60A5FA"/>'
-      +         '</linearGradient>'
-      +         '<filter id="pabAmbShadow" x="-40%" y="-40%" width="180%" height="180%">'
-      +           '<feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1E1B4B" flood-opacity="0.24"/>'
-      +         '</filter>'
-      +       '</defs>'
-      +       '<rect width="420" height="840" fill="#EAEDF3"/>'
-      +       '<g fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1">'
-      +         '<rect x="14" y="20" width="96" height="92" rx="10"/>'
-      +         '<rect x="132" y="20" width="60" height="92" rx="10"/>'
-      +         '<rect x="234" y="20" width="76" height="92" rx="10"/>'
-      +         '<rect x="330" y="20" width="76" height="92" rx="10"/>'
-      +         '<rect x="14" y="136" width="96" height="58" rx="10"/>'
-      +         '<rect x="132" y="136" width="60" height="58" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>'
-      +         '<rect x="234" y="136" width="76" height="58" rx="10"/>'
-      +         '<rect x="330" y="136" width="76" height="58" rx="10"/>'
-      +         '<rect x="14" y="266" width="96" height="114" rx="10"/>'
-      +         '<rect x="132" y="266" width="60" height="114" rx="10"/>'
-      +         '<rect x="234" y="220" width="166" height="110" rx="14" fill="#F5F3FF" stroke="#A78BFA" stroke-width="2"/>'
-      +         '<rect x="242" y="228" width="150" height="94" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1"/>'
-      +         '<rect x="14" y="404" width="96" height="108" rx="10"/>'
-      +         '<rect x="132" y="404" width="60" height="108" rx="10"/>'
-      +         '<rect x="234" y="404" width="76" height="108" rx="10"/>'
-      +         '<rect x="330" y="404" width="76" height="108" rx="10"/>'
-      +         '<rect x="14" y="536" width="96" height="122" rx="10" fill="#FFF1F2" stroke="#FECDD3"/>'
-      +         '<rect x="132" y="536" width="60" height="122" rx="10"/>'
-      +         '<rect x="234" y="536" width="76" height="122" rx="10"/>'
-      +         '<rect x="330" y="536" width="76" height="122" rx="10"/>'
-      +         '<rect x="14" y="682" width="96" height="136" rx="10"/>'
-      +         '<rect x="132" y="682" width="60" height="136" rx="10"/>'
-      +         '<rect x="234" y="682" width="76" height="136" rx="10"/>'
-      +         '<rect x="330" y="682" width="76" height="136" rx="10"/>'
-      +       '</g>'
-      +       '<g stroke="#FFFFFF" stroke-linecap="round">'
-      +         '<line x1="213" y1="0" x2="213" y2="840" stroke-width="26"/>'
-      +         '<line x1="0" y1="124" x2="420" y2="124" stroke-width="14"/>'
-      +         '<line x1="0" y1="206" x2="420" y2="206" stroke-width="14"/>'
-      +         '<line x1="0" y1="392" x2="420" y2="392" stroke-width="14"/>'
-      +         '<line x1="0" y1="524" x2="420" y2="524" stroke-width="16"/>'
-      +         '<line x1="0" y1="670" x2="420" y2="670" stroke-width="14"/>'
-      +         '<line x1="121" y1="0" x2="121" y2="840" stroke-width="14"/>'
-      +         '<line x1="320" y1="0" x2="320" y2="840" stroke-width="14"/>'
-      +       '</g>'
-      +       '<g font-family="sans-serif">'
-      +         '<text x="24" y="209" fill="#94A3B8" font-size="8.5" font-weight="700" letter-spacing="0.06em">JL. LINTAS TIMUR</text>'
-      +         '<text x="24" y="527" fill="#94A3B8" font-size="8.5" font-weight="700" letter-spacing="0.06em">IGD &amp; TRIASE</text>'
-      +         '<!-- Landmark: IBS RSUD Sungai Lilin -->'
-      +         '<circle cx="264" cy="256" r="13" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>'
-      +         '<rect x="258" y="253.8" width="12" height="4.4" rx="1.2" fill="#F43F5E"/>'
-      +         '<rect x="261.8" y="250" width="4.4" height="12" rx="1.2" fill="#F43F5E"/>'
-      +         '<text x="283" y="254" fill="#1E1B4B" font-size="11.5" font-weight="900">IBS RSUD</text>'
-      +         '<text x="283" y="269" fill="#6D28D9" font-size="11" font-weight="800">Sungai Lilin</text>'
-      +         '<rect x="252" y="282" width="128" height="24" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>'
-      +         '<text x="316" y="297.5" text-anchor="middle" fill="#4C1D95" font-size="9" font-weight="800" letter-spacing="0.04em">OK 1–3 · ANESTESI</text>'
-      +         '<!-- Drop-off connector line from building to ambulance stop -->'
-      +         '<line x1="226" y1="276" x2="234" y2="276" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>'
-      +       '</g>'
-      +       '<path id="pabIntroPath" d="M 35 670 L 185 670 Q 213 670 213 642 L 213 276" fill="none" stroke="url(#pabRouteGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>'
-      +       '<path id="pabExitPath" d="M 213 276 L 213 -70" fill="none" stroke="none"/>'
-      +       '<circle id="pabDestRing" cx="213" cy="276" r="20" fill="rgba(167,139,250,0.28)" stroke="#A78BFA" stroke-width="1.5" opacity="0"/>'
-      +       '<g id="pabAmbulance" filter="url(#pabAmbShadow)" transform="translate(35,670) rotate(0)">'
-      +         '<rect x="-22" y="-12" width="44" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>'
-      +         '<rect x="-18" y="-10" width="24" height="20" rx="4" fill="#F8FAFC"/>'
-      +         '<path d="M 7 -9 L 15 -7.5 Q 17 0 15 7.5 L 7 9 Z" fill="#1E293B"/>'
-      +         '<path d="M 9 -7 L 13 -6 Q 14.2 0 13 6 L 9 7 Z" fill="#38BDF8" opacity="0.35"/>'
-      +         '<rect x="-10" y="-2.2" width="10" height="4.4" rx="1" fill="#F43F5E"/>'
-      +         '<rect x="-7.2" y="-5" width="4.4" height="10" rx="1" fill="#F43F5E"/>'
-      +         '<rect x="2.5" y="-8.5" width="3.2" height="7" rx="1.4" fill="#38BDF8"/>'
-      +         '<rect x="2.5" y="1.5" width="3.2" height="7" rx="1.4" fill="#FB7185"/>'
-      +         '<rect x="20" y="-8.5" width="2.4" height="4" rx="1" fill="#FDE68A"/>'
-      +         '<rect x="20" y="4.5" width="2.4" height="4" rx="1" fill="#FDE68A"/>'
-      +       '</g>'
-      +     '</svg>'
-
-      +     '<!-- Brand Lockup Over Map -->'
-      +     '<div class="pab-map-brand" id="pabMapBrand">'
-      +       '<div class="pab-brand-logo-wrap">' + logoImgHtml + '</div>'
-      +       '<div class="pab-brand-txt">'
-      +         '<span class="pab-brand-title">Pelayanan Anestesi dan Bedah</span>'
-      +         '<span class="pab-brand-sub">RSUD Sungai Lilin</span>'
-      +       '</div>'
-      +     '</div>'
-      +   '</div>'
-
-      +   '<!-- 3. WELCOME SHEET (OPSI 1: MINIMALIS TERPUSAT) -->'
-      +   '<div class="pab-welcome-sheet" id="pabWelcomeSheet">'
-      +     '<div class="pab-welcome-inner">'
-      +       '<div class="pab-wel-top">'
-      +         '<button type="button" class="pab-replay-btn" id="pabReplayIntroBtn">↻ Putar Intro</button>'
-      +       '</div>'
-
-      +       '<div class="pab-wel-center">'
-      +         '<div class="pab-wel-logo-halo">' + logoImgHtml + '</div>'
-      +         '<div class="pab-wel-l1">Selamat Datang di System</div>'
-      +         '<h1 class="pab-wel-l2">Pelayanan Anestesi dan Bedah</h1>'
-      +         '<div class="pab-wel-l3">RSUD Sungai Lilin</div>'
-      +         '<div class="pab-wel-divider"></div>'
-      +         '<p class="pab-wel-quote-main">&ldquo;Pelayanan yang baik diciptakan oleh sistem yang baik.&rdquo;</p>'
-      +         '<p class="pab-wel-quote-sub">Mari membiasakan yang standar menjadi kebiasaan, bukan yang biasa menjadi standar.</p>'
-      +       '</div>'
-
-      +       '<div class="pab-wel-bottom">'
-      +         '<button type="button" class="pab-auth-btn-primary" id="pabGoLoginBtn">Masuk Aplikasi</button>'
-      +       '</div>'
-      +     '</div>'
-      +   '</div>'
-
-      +   '<!-- 4. LOGIN BOTTOM-SHEET OVER MAP -->'
-      +   '<div class="pab-login-sheet-wrap">'
-      +     '<form class="pab-login-sheet" id="pabLoginForm" autocomplete="off" novalidate>'
-      +       '<div class="pab-sheet-handle"></div>'
-      +       '<div class="pab-login-eyebrow-row">'
-      +         '<span class="pab-login-eyebrow">PELAYANAN ANESTESI DAN BEDAH · RSUD SUNGAI LILIN</span>'
-      +         '<button type="button" class="pab-back-mini" id="pabBackWelcomeBtn">‹ Kembali</button>'
-      +       '</div>'
-      +       '<h2 class="pab-login-title">Siap bertugas?</h2>'
-      +       '<p class="pab-login-sub" style="margin-bottom:10px;">Masuk dengan ID dan kata sandi resmi untuk membuka aplikasi.</p>'
-      +       '<div class="pab-feat-rotator" id="pabFeatRotator">'
-      +         '<div class="pab-feat-pill-stage">'
-      +           '<span class="pab-feat-pill pab-fp-active">📋 Membuat Laporan PAB</span>'
-      +           '<span class="pab-feat-pill">⚡ Input AI Cepat</span>'
-      +           '<span class="pab-feat-pill">📈 Analisa Beban Kerja</span>'
-      +           '<span class="pab-feat-pill">📊 Mutu</span>'
-      +           '<span class="pab-feat-pill">💉 Hitung Dosis</span>'
-      +         '</div>'
-      +         '<div class="pab-feat-dots"><i class="pab-fd-on"></i><i></i><i></i><i></i><i></i></div>'
-      +       '</div>'
-
-      +       '<div class="pab-field">'
-      +         '<label for="pabLoginId">ID Pengguna</label>'
-      +         '<div class="pab-input-wrap">'
-      +           '<input id="pabLoginId" type="text" placeholder="Masukkan ID" autocomplete="username" spellcheck="false" required>'
-      +         '</div>'
-      +       '</div>'
-
-      +       '<div class="pab-field">'
-      +         '<label for="pabLoginPw">Kata Sandi</label>'
-      +         '<div class="pab-input-wrap">'
-      +           '<input id="pabLoginPw" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>'
-      +           '<button type="button" class="pab-eye-btn" id="pabTogglePwBtn" aria-label="Tampilkan kata sandi">'
-      +             '<svg id="pabEyeSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-      +               '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
-      +             '</svg>'
-      +           '</button>'
-      +         '</div>'
-      +       '</div>'
-
-      +       '<div class="pab-login-err" id="pabLoginErr" role="alert">⚠️ <span id="pabLoginErrTxt">ID atau Kata Sandi tidak sesuai.</span></div>'
-
-      +       '<button type="submit" class="pab-auth-btn-primary" id="pabLoginBtn">Masuk</button>'
-      +       '<div class="pab-login-footer">Akses Khusus Tim Pelayanan Anestesi dan Bedah RSUD Sungai Lilin</div>'
-      +     '</form>'
-      +   '</div>'
-      + '</div>';
-
-    document.body.appendChild(wrap);
-    return wrap;
-  }
-
-  function animateAlongPath(pathEl, ambEl, durationMs, drawRoute, onDone) {
-    var totalLen = pathEl.getTotalLength();
-    if (drawRoute) {
-      pathEl.style.strokeDasharray = totalLen;
-      pathEl.style.strokeDashoffset = totalLen;
-    }
-    var startTs = null;
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function step(ts) {
-      if (!startTs) startTs = ts;
-      var raw = Math.min(1, (ts - startTs) / durationMs);
-      var eased = drawRoute ? easeInOutCubic(raw) : (raw * raw * raw);
-      var dist = eased * totalLen;
-      var pt = pathEl.getPointAtLength(dist);
-      var ptAhead = pathEl.getPointAtLength(Math.min(totalLen, dist + 2));
-      var angle = Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * (180 / Math.PI);
-      if (raw >= 0.99 && drawRoute) angle = -90;
-      if (!drawRoute) angle = -90;
-
-      ambEl.setAttribute('transform', 'translate(' + pt.x.toFixed(2) + ',' + pt.y.toFixed(2) + ') rotate(' + angle.toFixed(1) + ')');
-      if (drawRoute) {
-        pathEl.style.strokeDashoffset = (totalLen * (1 - eased)).toFixed(2);
-      }
-
-      if (raw < 1) {
-        animRaf = requestAnimationFrame(step);
-      } else {
-        animRaf = null;
-        if (onDone) onDone();
-      }
-    }
-
-    animRaf = requestAnimationFrame(step);
-  }
-
-  function runIntroSequence(overlay) {
-    clearIntroTimers();
-    var splash = overlay.querySelector('#pabSplash');
-    var brand = overlay.querySelector('#pabMapBrand');
-    var welcome = overlay.querySelector('#pabWelcomeSheet');
-    var loginForm = overlay.querySelector('#pabLoginForm');
-    var introPath = overlay.querySelector('#pabIntroPath');
-    var amb = overlay.querySelector('#pabAmbulance');
-    var destRing = overlay.querySelector('#pabDestRing');
-    var errBox = overlay.querySelector('#pabLoginErr');
-    var btn = overlay.querySelector('#pabLoginBtn');
-
-    overlay.classList.remove('pab-auth-hidden', 'pab-auth-exit');
-    document.body.classList.add('pab-auth-locked');
-    splash.classList.remove('pab-out');
-    brand.classList.remove('pab-show', 'pab-top-mode', 'pab-hide');
-    welcome.classList.remove('pab-active');
-    loginForm.classList.remove('pab-active');
-    errBox.classList.remove('pab-show');
-    btn.disabled = false;
-    btn.textContent = 'Masuk';
-    destRing.setAttribute('opacity', '0');
-
-    amb.setAttribute('transform', 'translate(35,670) rotate(0)');
-    var totalLen = introPath.getTotalLength();
-    introPath.style.strokeDasharray = totalLen;
-    introPath.style.strokeDashoffset = totalLen;
-
-    introTimers.push(setTimeout(function () {
-      splash.classList.add('pab-out');
-
-      introTimers.push(setTimeout(function () {
-        animateAlongPath(introPath, amb, 1850, true, function () {
-          destRing.setAttribute('opacity', '1');
-          brand.classList.add('pab-show');
-
-          introTimers.push(setTimeout(function () {
-            brand.classList.add('pab-hide');
-            welcome.classList.add('pab-active');
-          }, 1100));
-        });
-      }, 220));
-    }, 1350));
-  }
-
-  function openLoginSheet(overlay) {
-    var welcome = overlay.querySelector('#pabWelcomeSheet');
-    var loginForm = overlay.querySelector('#pabLoginForm');
-    var brand = overlay.querySelector('#pabMapBrand');
-    var idInput = overlay.querySelector('#pabLoginId');
-
-    welcome.classList.remove('pab-active');
-    brand.classList.remove('pab-hide');
-    brand.classList.add('pab-top-mode');
-
-    setTimeout(function () {
-      loginForm.classList.add('pab-active');
-      startFeatRotator(overlay);
-      setTimeout(function () {
-        try { idInput.focus(); } catch (e) {}
-      }, 360);
-    }, 140);
-  }
-
-  function backToWelcome(overlay) {
-    var welcome = overlay.querySelector('#pabWelcomeSheet');
-    var loginForm = overlay.querySelector('#pabLoginForm');
-    var brand = overlay.querySelector('#pabMapBrand');
-
-    loginForm.classList.remove('pab-active');
-    stopFeatRotator();
-    brand.classList.remove('pab-top-mode');
-    brand.classList.add('pab-hide');
-    setTimeout(function () {
-      welcome.classList.add('pab-active');
-    }, 180);
-  }
-
-  function runLoginSuccessExit(overlay, userId) {
-    var loginForm = overlay.querySelector('#pabLoginForm');
-    var brand = overlay.querySelector('#pabMapBrand');
-    var exitPath = overlay.querySelector('#pabExitPath');
-    var amb = overlay.querySelector('#pabAmbulance');
-    var btn = overlay.querySelector('#pabLoginBtn');
-
-    btn.disabled = true;
-    btn.innerHTML = '<span class="pab-dots"><span></span><span></span><span></span></span>';
-
-    introTimers.push(setTimeout(function () {
-      loginForm.classList.remove('pab-active');
-      stopFeatRotator();
-      brand.classList.add('pab-hide');
-
-      introTimers.push(setTimeout(function () {
-        animateAlongPath(exitPath, amb, 680, false, function () {
-          try { sessionStorage.setItem(AUTH_SESSION_KEY, userId); } catch (e) {}
-          overlay.classList.add('pab-auth-exit');
-          document.body.classList.remove('pab-auth-locked');
-
-          introTimers.push(setTimeout(function () {
-            overlay.classList.add('pab-auth-hidden');
-            window.dispatchEvent(new Event('resize'));
-            if (window.AppCore && typeof window.AppCore.toast === 'function') {
-              window.AppCore.toast('Selamat bertugas, ' + userId + '!');
-            }
-          }, 460));
-        });
-      }, 280));
-    }, 850));
-  }
-
-  function injectLockButton(overlay) {
-    if (document.getElementById('btnPabLock')) return;
-    var actions = document.querySelector('.topbar-actions');
-    if (!actions) return;
-    var btn = document.createElement('button');
-    btn.id = 'btnPabLock';
-    btn.type = 'button';
-    btn.title = 'Kunci / Keluar Akun';
-    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Kunci</span>';
-    btn.addEventListener('click', function () {
-      try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
-      var idEl = overlay.querySelector('#pabLoginId');
-      var pwEl = overlay.querySelector('#pabLoginPw');
-      if (idEl) idEl.value = '';
-      if (pwEl) pwEl.value = '';
-      runIntroSequence(overlay);
-    });
-    actions.appendChild(btn);
-  }
-
-  function initAuthGate() {
-    var overlay = buildOverlay();
-    injectLockButton(overlay);
-
-    var goLoginBtn = overlay.querySelector('#pabGoLoginBtn');
-    var backBtn = overlay.querySelector('#pabBackWelcomeBtn');
-    var replayBtn = overlay.querySelector('#pabReplayIntroBtn');
-    var form = overlay.querySelector('#pabLoginForm');
-    var idInput = overlay.querySelector('#pabLoginId');
-    var pwInput = overlay.querySelector('#pabLoginPw');
-    var togglePwBtn = overlay.querySelector('#pabTogglePwBtn');
-    var eyeSvg = overlay.querySelector('#pabEyeSvg');
-    var errBox = overlay.querySelector('#pabLoginErr');
-    var errTxt = overlay.querySelector('#pabLoginErrTxt');
-
-    goLoginBtn.addEventListener('click', function () {
-      openLoginSheet(overlay);
-    });
-
-    backBtn.addEventListener('click', function () {
-      backToWelcome(overlay);
-    });
-
-    replayBtn.addEventListener('click', function () {
-      runIntroSequence(overlay);
-    });
-
-    togglePwBtn.addEventListener('click', function () {
-      var isPw = pwInput.type === 'password';
-      pwInput.type = isPw ? 'text' : 'password';
-      eyeSvg.innerHTML = isPw
-        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
-        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
-    });
-
-    function clearErr() {
-      errBox.classList.remove('pab-show');
-    }
-    var rotatorEl = overlay.querySelector('#pabFeatRotator');
-    function setTypingGlow(on) {
-      if (rotatorEl) rotatorEl.classList.toggle('pab-typing', !!on);
-    }
-    idInput.addEventListener('focus', function () { setTypingGlow(true); });
-    pwInput.addEventListener('focus', function () { setTypingGlow(true); });
-    idInput.addEventListener('blur', function () { setTypingGlow(false); });
-    pwInput.addEventListener('blur', function () { setTypingGlow(false); });
-    idInput.addEventListener('input', clearErr);
-    pwInput.addEventListener('input', clearErr);
-
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var uid = (idInput.value || '').trim();
-      var upw = (pwInput.value || '').trim();
-
-      if (!uid || !upw) {
-        errTxt.textContent = 'Mohon isi ID Pengguna dan Kata Sandi.';
-        errBox.classList.remove('pab-show');
-        void errBox.offsetWidth;
-        errBox.classList.add('pab-show');
-        return;
-      }
-
-      if (uid === VALID_ID && upw === VALID_PW) {
-        errBox.classList.remove('pab-show');
-        runLoginSuccessExit(overlay, uid);
-      } else {
-        errTxt.textContent = 'ID atau Kata Sandi salah. Periksa huruf besar/kecil.';
-        errBox.classList.remove('pab-show');
-        void errBox.offsetWidth;
-        errBox.classList.add('pab-show');
-        pwInput.focus();
-      }
-    });
-
-    var authed = null;
-    try { authed = sessionStorage.getItem(AUTH_SESSION_KEY); } catch (e) {}
-
-    if (authed === VALID_ID) {
-      overlay.classList.add('pab-auth-hidden');
-      document.body.classList.remove('pab-auth-locked');
-    } else {
-      runIntroSequence(overlay);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAuthGate);
-  } else {
-    initAuthGate();
-  }
-})();
-</script>
 
 
 
@@ -7827,6 +7688,7 @@ window.DosisMod = (function(){
   function commitTabNow(destTab) {
     if (!destTab || st.internalSwitch) return;
     st.internalSwitch = true;
+    if (window.__pabPlayNavSound) window.__pabPlayNavSound(destTab, true);
 
     var pane = st.targetPane;
     if (pane) {
@@ -8049,6 +7911,69 @@ window.DosisMod = (function(){
 
   var VALID_TABS = ['beranda', 'pasien', 'input', 'dosis', 'mutu'];
 
+  // Unified Web Audio feedback for menu bar clicks, liquid swipes & feature slides
+  var __pabNavAc = null;
+  var __pabNavLastAt = 0;
+  var __pabTabFreqs = {
+    beranda: [523.25, 659.25],
+    pasien:  [587.33, 739.99],
+    input:   [659.25, 830.61],
+    dosis:   [783.99, 987.77],
+    mutu:    [880.00, 1046.50]
+  };
+  function __pabEnsureNavAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!__pabNavAc) __pabNavAc = new AC();
+      if (__pabNavAc.state === 'suspended') {
+        __pabNavAc.resume().catch(function () {});
+      }
+      return __pabNavAc;
+    } catch (e) { return null; }
+  }
+  window.__pabPlayNavSound = function (tabName, isSlide) {
+    var nowMs = Date.now();
+    if (nowMs - __pabNavLastAt < 90) return; // debounce rapid double triggers
+    __pabNavLastAt = nowMs;
+    var ac = __pabEnsureNavAudio();
+    if (!ac) return;
+    var t = ac.currentTime;
+    var pair = __pabTabFreqs[tabName] || [587.33, 783.99];
+    var vol = isSlide ? 0.036 : 0.052;
+    try {
+      // Soft crisp primary chime
+      var osc1 = ac.createOscillator();
+      var g1 = ac.createGain();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(pair[0], t);
+      osc1.frequency.exponentialRampToValueAtTime(pair[1], t + 0.09);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      osc1.connect(g1);
+      g1.connect(ac.destination);
+      osc1.start(t);
+      osc1.stop(t + 0.24);
+
+      // Gentle airy harmonic sparkle
+      var osc2 = ac.createOscillator();
+      var g2 = ac.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(pair[1] * 1.5, t + 0.045);
+      g2.gain.setValueAtTime(0.0001, t + 0.045);
+      g2.gain.exponentialRampToValueAtTime(vol * 0.45, t + 0.06);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      osc2.connect(g2);
+      g2.connect(ac.destination);
+      osc2.start(t + 0.045);
+      osc2.stop(t + 0.30);
+    } catch (e) {}
+  };
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (evName) {
+    document.addEventListener(evName, function () { __pabEnsureNavAudio(); }, { once: false, passive: true });
+  });
+
   function syncActiveTabTheme(tabName) {
     if (!tabName) {
       var activePane = document.querySelector('.tab-pane.active');
@@ -8059,8 +7984,12 @@ window.DosisMod = (function(){
       }
     }
     if (VALID_TABS.indexOf(tabName) === -1) tabName = 'input';
-    if (document.body.getAttribute('data-active-tab') !== tabName) {
+    var prevTab = document.body.getAttribute('data-active-tab');
+    if (prevTab !== tabName) {
       document.body.setAttribute('data-active-tab', tabName);
+      if (prevTab && window.__pabPlayNavSound) {
+        window.__pabPlayNavSound(tabName, false);
+      }
     }
   }
 
@@ -8093,6 +8022,1091 @@ window.DosisMod = (function(){
   } else {
     initTabThemes();
   }
+})();
+</script>
+
+
+
+<script id="pabAmbDriveScript">
+(function () {
+  'use strict';
+  var rafId = null;
+  var exitTimer = null;
+  var act2Timer = null;
+  var pulsePlayed = false;
+
+  // Act 1 timing (total ~3.0s crisp story before Act 2 logo trace launches!)
+  var DRIVE_MS = 2350;
+  var EXIT_AT_MS = 2700;
+  var ACT2_AT_MS = 2980;
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function clearActTimers() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
+    if (act2Timer) { clearTimeout(act2Timer); act2Timer = null; }
+  }
+
+  window.__pabStartTwoAct = function (overlay, runAct2Fn) {
+    if (!overlay) return;
+    clearActTimers();
+    pulsePlayed = false;
+
+    var mapLayer = overlay.querySelector('#pabMapLayer');
+    var path = overlay.querySelector('#pabIntroPath');
+    var amb = overlay.querySelector('#pabAmbulance');
+    var ring = overlay.querySelector('#pabDestRing');
+
+    // If map layer is missing for any reason, go straight to Act 2 safely
+    if (!mapLayer || !path || !amb) {
+      overlay.classList.remove('pab-act-1');
+      overlay.classList.add('pab-act-2');
+      if (typeof runAct2Fn === 'function') runAct2Fn(overlay);
+      return;
+    }
+
+    // Enter Babak 1: Map & Ambulance FULL stage, Act 2 completely hidden!
+    overlay.classList.remove('pab-act-2');
+    overlay.classList.add('pab-act-1');
+    mapLayer.style.display = 'block';
+    mapLayer.classList.remove('pab-map-exit');
+    if (ring) ring.setAttribute('opacity', '0');
+
+    // Keep live WIB clock updated during Babak 1
+    var clockEl = overlay.querySelector('#pabHudClock');
+    if (clockEl && !clockEl.textContent) {
+      try {
+        clockEl.textContent = new Intl.DateTimeFormat('id-ID', {
+          timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit'
+        }).format(new Date()) + ' WIB';
+      } catch (e) {}
+    }
+
+    var totalLen = 0;
+    try { totalLen = path.getTotalLength(); } catch (e) { totalLen = 0; }
+    var startTs = 0;
+
+    function driveFrame(ts) {
+      if (!startTs) startTs = ts;
+      var elapsed = ts - startTs;
+      var rawP = Math.min(1, elapsed / DRIVE_MS);
+      var p = easeInOutCubic(rawP);
+
+      if (totalLen > 1) {
+        var len = p * totalLen;
+        var pt = path.getPointAtLength(len);
+        var ptAhead = path.getPointAtLength(Math.min(totalLen, len + 2.5));
+        var ang = Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * (180 / Math.PI);
+        if (rawP >= 0.999) ang = -90;
+        amb.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+      }
+
+      if (rawP >= 0.94 && ring) {
+        ring.setAttribute('opacity', '0.95');
+        if (!pulsePlayed) {
+          pulsePlayed = true;
+          if (window.__pabPlayNavSound) window.__pabPlayNavSound('dosis', true);
+        }
+      }
+
+      if (rawP < 1) {
+        rafId = requestAnimationFrame(driveFrame);
+      } else {
+        rafId = null;
+      }
+    }
+
+    rafId = requestAnimationFrame(driveFrame);
+
+    // Smooth zoom-in dissolve transition
+    exitTimer = setTimeout(function () {
+      mapLayer.classList.add('pab-map-exit');
+    }, EXIT_AT_MS);
+
+    // Enter Babak 2: Crisp HD Logo Contour + 20 Rainbow Orbits + PAB Greeting!
+    act2Timer = setTimeout(function () {
+      mapLayer.style.display = 'none';
+      overlay.classList.remove('pab-act-1');
+      overlay.classList.add('pab-act-2');
+      if (typeof runAct2Fn === 'function') runAct2Fn(overlay);
+    }, ACT2_AT_MS);
+  };
+})();
+</script>
+
+<script id="pabIntroLoginScript">
+(function () {
+  'use strict';
+
+  var AUTH_SESSION_KEY = 'pab_rsud_auth_v1';
+  var VALID_ID = 'FsB';
+  var VALID_PW = 'PAB2027';
+
+  var introRaf = null;
+  var loaderRaf = null;
+  var introTimers = [];
+  var clockTimer = null;
+  var loaderFeatTimer = null;
+  var loaderFinishCb = null;
+  var audioCtx = null;
+  var introSoundPlayed = false;
+
+  function getAudioCtx() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function playSparkleChime(notes, vol) {
+    var ac = getAudioCtx();
+    if (!ac) return;
+    var now = ac.currentTime;
+    var list = notes || [523.25, 659.25, 783.99, 1046.5];
+    for (var i = 0; i < list.length; i++) {
+      var osc = ac.createOscillator();
+      var gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(list[i], now + i * 0.075);
+      gain.gain.setValueAtTime(0.0001, now + i * 0.075);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.045, now + i * 0.075 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.075 + 0.72);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now + i * 0.075);
+      osc.stop(now + i * 0.075 + 0.75);
+    }
+  }
+
+  function playKeyTick(idx) {
+    var ac = getAudioCtx();
+    if (!ac) return;
+    var now = ac.currentTime;
+    var osc = ac.createOscillator();
+    var gain = ac.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(480 + (idx % 8) * 65, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.032, now + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.075);
+  }
+
+  function detectShiftWIB() {
+    var now = new Date();
+    var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    var wib = new Date(utcMs + 7 * 3600000);
+    var mins = wib.getHours() * 60 + wib.getMinutes();
+    var hh = String(wib.getHours()).padStart(2, '0');
+    var mm = String(wib.getMinutes()).padStart(2, '0');
+    var clockStr = hh + ':' + mm + ' WIB';
+
+    if (mins >= 450 && mins < 840) {
+      return { key: 'pagi', icon: '☀️', label: 'Dinas Pagi', clock: clockStr };
+    }
+    if (mins >= 840 && mins < 1200) {
+      return { key: 'siang', icon: '🌤️', label: 'Dinas Siang', clock: clockStr };
+    }
+    return { key: 'malam', icon: '🌙', label: 'Dinas Malam', clock: clockStr };
+  }
+
+  function clearIntroTimers() {
+    for (var i = 0; i < introTimers.length; i++) clearTimeout(introTimers[i]);
+    introTimers = [];
+    if (introRaf) { cancelAnimationFrame(introRaf); introRaf = null; }
+    if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+  }
+
+  function getLogoSrc() {
+    var img = document.querySelector('.topbar img, header img, img[src^="data:image/png"]');
+    return img ? img.src : '';
+  }
+
+  var RAINBOW = ['#EF4444', '#F97316', '#F59E0B', '#10B981', '#06B6D4', '#3B82F6', '#8B5CF6', '#EC4899'];
+
+  // 1) EXACT RSUD SUNGAI LILIN VECTOR-CONTOUR STROKE TRACE (ZERO white-square box!)
+  //    Extracted directly from the real Red (left) & Green (right) interlocking shapes!
+  var LOGO_RED_CONTOUR = [[-0.2002,-0.2785],[-0.2014,-0.2615],[-0.2019,-0.2483],[-0.2016,-0.2379],[-0.2009,-0.2275],[-0.1998,-0.2165],[-0.1986,-0.2058],[-0.1975,-0.1967],[-0.1966,-0.1893],[-0.2504,-0.1837],[-0.2943,-0.181],[-0.3274,-0.1805],[-0.3532,-0.1803],[-0.373,-0.1797],[-0.3878,-0.1786],[-0.3988,-0.177],[-0.4073,-0.1747],[-0.4139,-0.171],[-0.419,-0.1661],[-0.4225,-0.1607],[-0.4251,-0.1549],[-0.4272,-0.1473],[-0.4293,-0.1358],[-0.4316,-0.1193],[-0.4339,-0.0983],[-0.4362,-0.0755],[-0.4383,-0.0551],[-0.4401,-0.0394],[-0.4419,-0.0264],[-0.4439,-0.0124],[-0.4462,0.0059],[-0.4487,0.0293],[-0.4513,0.0556],[-0.4539,0.0801],[-0.4561,0.0996],[-0.4579,0.1138],[-0.4593,0.124],[-0.46,0.132],[-0.46,0.1391],[-0.4593,0.1458],[-0.4579,0.1519],[-0.4558,0.1572],[-0.4532,0.1616],[-0.449,0.1652],[-0.4388,0.1681],[-0.4161,0.1702],[-0.3765,0.1717],[-0.3214,0.1726],[-0.2599,0.173],[-0.2057,0.1732],[-0.1668,0.1734],[-0.1398,0.1735],[-0.138,0.1832],[-0.1377,0.1946],[-0.1394,0.2127],[-0.1429,0.2416],[-0.1479,0.2809],[-0.1535,0.3248],[-0.1585,0.3643],[-0.1619,0.3935],[-0.1637,0.4117],[-0.1641,0.4217],[-0.1632,0.4277],[-0.1615,0.4327],[-0.159,0.4372],[-0.1557,0.4413],[-0.1519,0.4447],[-0.1463,0.4476],[-0.1364,0.4497],[-0.1193,0.451],[-0.0923,0.4516],[-0.0556,0.4518],[-0.0145,0.4518],[0.0229,0.4514],[0.051,0.4506],[0.0691,0.4495],[0.0799,0.448],[0.0871,0.4462],[0.0933,0.4439],[0.0991,0.4413],[0.1045,0.4382],[0.1094,0.4346],[0.1137,0.4302],[0.1175,0.4252],[0.1207,0.4194],[0.1232,0.4129],[0.1251,0.4054],[0.1262,0.3971],[0.1266,0.388],[0.1263,0.3782],[0.125,0.3677],[0.123,0.3566],[0.1203,0.3454],[0.1174,0.3347],[0.1144,0.325],[0.1113,0.3161],[0.1072,0.3063],[0.1012,0.2934],[0.0926,0.2758],[0.0811,0.2534],[0.0672,0.227],[0.0513,0.1979],[0.0337,0.167],[0.0149,0.1351],[-0.004,0.1039],[-0.0207,0.0761],[-0.0341,0.0535],[-0.044,0.0364],[-0.0514,0.0232],[-0.0578,0.012],[-0.0641,0.0015],[-0.0707,-0.009],[-0.078,-0.0205],[-0.0867,-0.0348],[-0.0971,-0.0527],[-0.1091,-0.0743],[-0.122,-0.0981],[-0.1343,-0.1218],[-0.1454,-0.144],[-0.1549,-0.1644],[-0.1631,-0.1833],[-0.1704,-0.2013],[-0.1768,-0.2187],[-0.1825,-0.2355],[-0.1872,-0.2507],[-0.1912,-0.263],[-0.1953,-0.2719]];
+  var LOGO_GREEN_CONTOUR = [[0.1992,0.2644],[0.2044,0.254],[0.207,0.2458],[0.207,0.2389],[0.2059,0.232],[0.2044,0.2248],[0.2032,0.2175],[0.2025,0.2095],[0.202,0.2012],[0.2016,0.1939],[0.2013,0.1878],[0.2679,0.1813],[0.3216,0.1775],[0.3602,0.1757],[0.3867,0.174],[0.403,0.1717],[0.4119,0.1688],[0.4173,0.1652],[0.4219,0.1605],[0.4255,0.1552],[0.4281,0.1499],[0.4301,0.1439],[0.432,0.1359],[0.4339,0.1245],[0.4356,0.1089],[0.4372,0.0895],[0.4387,0.0687],[0.4401,0.0502],[0.4414,0.0361],[0.4428,0.0249],[0.4445,0.0136],[0.4462,-0.0005],[0.448,-0.0185],[0.4499,-0.0385],[0.4517,-0.0572],[0.4534,-0.0723],[0.455,-0.0836],[0.4565,-0.0925],[0.4577,-0.1013],[0.4587,-0.1115],[0.4594,-0.1231],[0.4599,-0.135],[0.46,-0.1456],[0.4596,-0.1538],[0.4584,-0.1599],[0.4554,-0.165],[0.4502,-0.1695],[0.443,-0.173],[0.4337,-0.1753],[0.4224,-0.1763],[0.4092,-0.1763],[0.3931,-0.1757],[0.3726,-0.175],[0.3464,-0.1745],[0.3135,-0.1742],[0.275,-0.1743],[0.2352,-0.1745],[0.2005,-0.1746],[0.175,-0.1743],[0.1586,-0.1735],[0.1478,-0.1722],[0.1367,-0.1803],[0.1442,-0.2535],[0.1486,-0.2928],[0.1503,-0.3052],[0.151,-0.3106],[0.1515,-0.3159],[0.1517,-0.3211],[0.1522,-0.3262],[0.1529,-0.3312],[0.154,-0.3362],[0.1552,-0.3417],[0.1564,-0.3488],[0.1574,-0.358],[0.1582,-0.3691],[0.1588,-0.381],[0.1596,-0.392],[0.1605,-0.4012],[0.1616,-0.4091],[0.1625,-0.4163],[0.1626,-0.4225],[0.1619,-0.4282],[0.1605,-0.4337],[0.1583,-0.4389],[0.1542,-0.4436],[0.1452,-0.4477],[0.1275,-0.4503],[0.0985,-0.4515],[0.0585,-0.4518],[0.0135,-0.4515],[-0.0271,-0.451],[-0.0572,-0.4502],[-0.076,-0.4493],[-0.0863,-0.4481],[-0.0926,-0.4465],[-0.0978,-0.4443],[-0.1027,-0.4414],[-0.1072,-0.4381],[-0.1113,-0.4343],[-0.1151,-0.4302],[-0.1187,-0.4259],[-0.1218,-0.4212],[-0.1244,-0.4157],[-0.1264,-0.4091],[-0.1273,-0.4017],[-0.1276,-0.3941],[-0.1274,-0.3857],[-0.1268,-0.3762],[-0.1256,-0.3658],[-0.1235,-0.3548],[-0.1205,-0.3433],[-0.1169,-0.3319],[-0.113,-0.3214],[-0.109,-0.3121],[-0.1051,-0.304],[-0.1011,-0.2967],[-0.0971,-0.2891],[-0.093,-0.2807],[-0.0888,-0.2714],[-0.0847,-0.262],[-0.0807,-0.2534],[-0.0769,-0.2462],[-0.0732,-0.2405],[-0.0699,-0.2357],[-0.0669,-0.2311],[-0.0644,-0.2262],[-0.0624,-0.2208],[-0.0605,-0.2151],[-0.0583,-0.2096],[-0.0556,-0.2042],[-0.0523,-0.1992],[-0.0488,-0.1943],[-0.0455,-0.1895],[-0.0426,-0.1847],[-0.0403,-0.1799],[-0.038,-0.1749],[-0.0351,-0.1696],[-0.0309,-0.1636],[-0.0262,-0.1569],[-0.0217,-0.1495],[-0.0176,-0.1415],[-0.0133,-0.1335],[-0.0085,-0.1255],[-0.0033,-0.1172],[0.0015,-0.1092],[0.0056,-0.1021],[0.0089,-0.0961],[0.0117,-0.0907],[0.0146,-0.0855],[0.0181,-0.0803],[0.0222,-0.0749],[0.0266,-0.0692],[0.0312,-0.0629],[0.0358,-0.0559],[0.0403,-0.0482],[0.0446,-0.0404],[0.0486,-0.0334],[0.0524,-0.0276],[0.0562,-0.0225],[0.0602,-0.0169],[0.0642,-0.0101],[0.0682,-0.0026],[0.0725,0.0049],[0.0775,0.0125],[0.083,0.0203],[0.088,0.0278],[0.0918,0.0344],[0.0945,0.04],[0.0965,0.045],[0.0989,0.0502],[0.102,0.0557],[0.1059,0.0618],[0.1101,0.0682],[0.114,0.0744],[0.1171,0.0804],[0.1194,0.0859],[0.1212,0.0911],[0.1234,0.0962],[0.1266,0.1015],[0.1306,0.1076],[0.1343,0.1141],[0.1372,0.1204],[0.1397,0.1257],[0.1426,0.1308],[0.1461,0.1363],[0.1495,0.1425],[0.1524,0.1487],[0.1549,0.1542],[0.1576,0.1596],[0.1608,0.1651],[0.1641,0.1709],[0.1671,0.1766],[0.1694,0.182],[0.1712,0.1879],[0.1727,0.1942],[0.1744,0.2],[0.1764,0.2052],[0.1787,0.2109],[0.1813,0.2175],[0.184,0.2254],[0.1868,0.2345],[0.1897,0.2438],[0.1925,0.252],[0.1956,0.2587]];
+  var LOGO_RED_RGB = "rgb(229,53,54)";
+  var LOGO_GREEN_RGB = "rgb(105,166,80)";
+
+  function traceSmoothPath(ctx, pts, drawCount, cx, cy, spanPx, closeIt) {
+    if (!pts || drawCount < 2) return { x: cx, y: cy };
+    ctx.beginPath();
+    var x0 = cx + pts[0][0] * spanPx;
+    var y0 = cy + pts[0][1] * spanPx;
+    ctx.moveTo(x0, y0);
+    var lx = x0, ly = y0;
+    for (var i = 1; i < drawCount; i++) {
+      lx = cx + pts[i][0] * spanPx;
+      ly = cy + pts[i][1] * spanPx;
+      ctx.lineTo(lx, ly);
+    }
+    if (closeIt) ctx.closePath();
+    return { x: lx, y: ly };
+  }
+
+  function drawContourTrace(ctx, pts, cx, cy, spanPx, prog, baseColor, glowColor, fillAlpha) {
+    if (!pts || pts.length < 3) return;
+    var n = pts.length;
+    var drawCount = Math.max(2, Math.floor(Math.min(1, prog) * n));
+    var isClosed = prog >= 0.985;
+
+    // 1) Solid crisp color fill inside exact HD silhouette
+    if (fillAlpha > 0.01) {
+      ctx.save();
+      traceSmoothPath(ctx, pts, n, cx, cy, spanPx, true);
+      ctx.globalAlpha = fillAlpha;
+      ctx.fillStyle = baseColor;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 2) Crisp 3-Layer Architectural Vector Laser Stroke (tight glow + bold core + specular spine)
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Layer A: Controlled luminous outer aura (never muddy/blurry)
+    traceSmoothPath(ctx, pts, drawCount, cx, cy, spanPx, isClosed);
+    ctx.strokeStyle = glowColor;
+    ctx.globalAlpha = 0.34;
+    ctx.lineWidth = 9.0;
+    ctx.shadowColor = glowColor;
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+
+    // Layer B: Bold, authoritative crisp vector edge
+    traceSmoothPath(ctx, pts, drawCount, cx, cy, spanPx, isClosed);
+    ctx.strokeStyle = baseColor;
+    ctx.globalAlpha = 1.0;
+    ctx.lineWidth = 5.0;
+    ctx.shadowColor = baseColor;
+    ctx.shadowBlur = 4;
+    ctx.stroke();
+
+    // Layer C: Razor-sharp white specular highlight right down the center
+    var tip = traceSmoothPath(ctx, pts, drawCount, cx, cy, spanPx, isClosed);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.globalAlpha = 0.90;
+    ctx.lineWidth = 1.45;
+    ctx.shadowBlur = 0;
+    ctx.stroke();
+
+    // Crisp 4-point star glint tip dot while actively tracing
+    if (prog > 0.01 && prog < 0.985) {
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = glowColor;
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(tip.x, tip.y, 4.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+      ctx.lineWidth = 1.5;
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.moveTo(tip.x - 9.5, tip.y);
+      ctx.lineTo(tip.x + 9.5, tip.y);
+      ctx.moveTo(tip.x, tip.y - 9.5);
+      ctx.lineTo(tip.x, tip.y + 9.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 2) 28 Colorful 3D Orbital Ribbons that circle the logo continuously!
+  function createRainbowOrbits(count) {
+    var list = [];
+    for (var i = 0; i < count; i++) {
+      list.push({
+        color: RAINBOW[i % RAINBOW.length],
+        delayMs: i * 48,
+        entryAngle: (i * 2.39996) % (Math.PI * 2),
+        tiltX: (i / count) * Math.PI + (Math.random() - 0.5) * 0.35,
+        tiltY: (i * 1.9) % (Math.PI * 2),
+        phase: Math.random() * Math.PI * 2,
+        speed: 1.55 + Math.random() * 1.05,
+        tailLen: 0.95 + Math.random() * 0.55,
+        dir: i % 2 === 0 ? 1 : -1,
+        widthBoost: 0.8 + Math.random() * 0.5
+      });
+    }
+    return list;
+  }
+
+  function drawRainbowOrbitEngine(ctx, W, H, orbits, cx, cy, targetR, elapsed, orbitMode) {
+    var fov = 480;
+    var segs = 20;
+    for (var i = 0; i < orbits.length; i++) {
+      var ob = orbits[i];
+      var localT = elapsed - ob.delayMs;
+      if (localT <= 0) continue;
+
+      var cosX = Math.cos(ob.tiltX);
+      var sinX = Math.sin(ob.tiltX);
+      var cosY = Math.cos(ob.tiltY + elapsed * 0.00055);
+      var sinY = Math.sin(ob.tiltY + elapsed * 0.00055);
+
+      var arriveProg = Math.min(1, localT / 820);
+      var easeArrive = 1 - Math.pow(1 - arriveProg, 3);
+      var startDist = Math.max(W, H) * 0.7;
+
+      var rNow = orbitMode === 'surround'
+        ? targetR * (1.06 + 0.14 * Math.sin(elapsed * 0.0018 + i))
+        : (startDist * (1 - easeArrive) + targetR * easeArrive);
+
+      var headAngle = ob.phase + ob.entryAngle * (1 - easeArrive) + elapsed * 0.001 * ob.speed * ob.dir;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      var hx = cx, hy = cy, hsc = 1;
+      for (var s = 0; s < segs; s++) {
+        var f0 = s / segs;
+        var f1 = (s + 1) / segs;
+        var a0 = headAngle - (1 - f0) * ob.tailLen * ob.dir;
+        var a1 = headAngle - (1 - f1) * ob.tailLen * ob.dir;
+
+        function proj(ang) {
+          var lx = Math.cos(ang) * rNow;
+          var ly = Math.sin(ang) * rNow;
+          var y1 = ly * cosX;
+          var z1 = ly * sinX;
+          var x2 = lx * cosY + z1 * sinY;
+          var z2 = -lx * sinY + z1 * cosY;
+          var sc = fov / (fov + z2 + 120);
+          return { x: cx + x2 * sc, y: cy + y1 * sc, sc: sc };
+        }
+
+        var p0 = proj(a0);
+        var p1 = proj(a1);
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = ob.color;
+        ctx.globalAlpha = Math.pow(f1, 1.8) * (orbitMode === 'surround' ? 0.56 : 0.85);
+        ctx.lineWidth = (1.1 + f1 * 2.8) * ob.widthBoost * p1.sc;
+        ctx.stroke();
+
+        if (s === segs - 1) { hx = p1.x; hy = p1.y; hsc = p1.sc; }
+      }
+
+      ctx.globalAlpha = orbitMode === 'surround' ? 0.84 : 0.96;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = ob.color;
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 3.0 * ob.widthBoost * hsc, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function buildKeyTeethHtml() {
+    var html = '';
+    for (var i = 0; i < 8; i++) {
+      html += '<span class="pab-key-tooth" data-tooth="' + i + '" style="background:' + RAINBOW[i % RAINBOW.length] + ';"></span>';
+    }
+    return html;
+  }
+
+  function buildOverlays() {
+    var logoSrc = getLogoSrc();
+    var logoImgHtml = logoSrc
+      ? '<img src="' + logoSrc + '" alt="RSUD Sungai Lilin">'
+      : '<span style="font-size:20px;font-weight:900;color:#0F172A;">RS</span>';
+    var shift = detectShiftWIB();
+
+    var wrap = document.getElementById('pabAuthOverlay');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'pabAuthOverlay';
+      wrap.setAttribute('data-shift', shift.key);
+      wrap.innerHTML = [
+        '<div class="pab-bright-blobs">',
+        '  <div class="pab-b-blob pab-b-blob-1"></div>',
+        '  <div class="pab-b-blob pab-b-blob-2"></div>',
+        '  <div class="pab-b-blob pab-b-blob-3"></div>',
+        '  <div class="pab-b-blob pab-b-blob-4"></div>',
+        '</div>',
+        '<div class="pab-opening-map-layer" id="pabMapLayer" aria-hidden="true">','  <svg class="pab-map-svg" viewBox="0 0 420 840" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">','    <defs>','      <linearGradient id="pabRouteGrad" x1="0%" y1="100%" x2="100%" y2="0%">','        <stop offset="0%" stop-color="#C4B5FD"/>','        <stop offset="45%" stop-color="#F472B6"/>','        <stop offset="100%" stop-color="#60A5FA"/>','      </linearGradient>','      <linearGradient id="pabBeamGrad" x1="0%" y1="50%" x2="100%" y2="50%">','        <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.88"/>','        <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>','      </linearGradient>','      <filter id="pabAmbShadow" x="-40%" y="-40%" width="180%" height="180%">','        <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1E1B4B" flood-opacity="0.24"/>','      </filter>','    </defs>','    <rect width="420" height="840" fill="rgba(234,237,243,0.42)"/>','    <g fill="rgba(248,250,252,0.72)" stroke="rgba(226,232,240,0.85)" stroke-width="1">','      <rect x="14" y="20" width="96" height="92" rx="10"/>','      <rect x="132" y="20" width="60" height="92" rx="10"/>','      <rect x="234" y="20" width="76" height="92" rx="10"/>','      <rect x="330" y="20" width="76" height="92" rx="10"/>','      <rect x="14" y="136" width="96" height="58" rx="10"/>','      <rect x="132" y="136" width="60" height="58" rx="10" fill="rgba(240,253,244,0.82)" stroke="#BBF7D0"/>','      <rect x="234" y="136" width="76" height="58" rx="10"/>','      <rect x="330" y="136" width="76" height="58" rx="10"/>','      <rect x="14" y="266" width="96" height="114" rx="10"/>','      <rect x="132" y="266" width="60" height="114" rx="10"/>','      <rect x="234" y="220" width="166" height="110" rx="14" fill="rgba(245,243,255,0.86)" stroke="#A78BFA" stroke-width="2"/>','      <rect x="242" y="228" width="150" height="94" rx="10" fill="rgba(255,255,255,0.92)" stroke="#DDD6FE" stroke-width="1"/>','      <rect x="14" y="404" width="96" height="108" rx="10"/>','      <rect x="132" y="404" width="60" height="108" rx="10"/>','      <rect x="234" y="404" width="76" height="108" rx="10"/>','      <rect x="330" y="404" width="76" height="108" rx="10"/>','      <rect x="14" y="536" width="96" height="122" rx="10" fill="rgba(255,241,242,0.82)" stroke="#FECDD3"/>','      <rect x="132" y="536" width="60" height="122" rx="10"/>','      <rect x="234" y="536" width="76" height="122" rx="10"/>','      <rect x="330" y="536" width="76" height="122" rx="10"/>','      <rect x="14" y="682" width="96" height="136" rx="10"/>','      <rect x="132" y="682" width="60" height="136" rx="10"/>','      <rect x="234" y="682" width="76" height="136" rx="10"/>','      <rect x="330" y="682" width="76" height="136" rx="10"/>','    </g>','    <g stroke="rgba(255,255,255,0.90)" stroke-linecap="round">','      <line x1="213" y1="0" x2="213" y2="840" stroke-width="26"/>','      <line x1="0" y1="124" x2="420" y2="124" stroke-width="14"/>','      <line x1="0" y1="206" x2="420" y2="206" stroke-width="14"/>','      <line x1="0" y1="392" x2="420" y2="392" stroke-width="14"/>','      <line x1="0" y1="524" x2="420" y2="524" stroke-width="16"/>','      <line x1="0" y1="670" x2="420" y2="670" stroke-width="14"/>','      <line x1="121" y1="0" x2="121" y2="840" stroke-width="14"/>','      <line x1="320" y1="0" x2="320" y2="840" stroke-width="14"/>','    </g>','    <g font-family="sans-serif">','      <text x="24" y="209" fill="#64748B" font-size="8.5" font-weight="700" letter-spacing="0.06em">JL. LINTAS TIMUR</text>','      <text x="24" y="527" fill="#64748B" font-size="8.5" font-weight="700" letter-spacing="0.06em">IGD &amp; TRIASE</text>','      <circle cx="264" cy="256" r="13" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>','      <rect x="258" y="253.8" width="12" height="4.4" rx="1.2" fill="#F43F5E"/>','      <rect x="261.8" y="250" width="4.4" height="12" rx="1.2" fill="#F43F5E"/>','      <text x="283" y="254" fill="#1E1B4B" font-size="11.5" font-weight="900">IBS RSUD</text>','      <text x="283" y="269" fill="#6D28D9" font-size="11" font-weight="800">Sungai Lilin</text>','      <rect x="252" y="282" width="128" height="24" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1"/>','      <text x="316" y="297.5" text-anchor="middle" fill="#4C1D95" font-size="8.5" font-weight="800" letter-spacing="0.04em">ANESTESI &amp; BEDAH</text>','      <line x1="226" y1="276" x2="234" y2="276" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>','    </g>','    <path id="pabIntroPath" d="M 35 670 L 185 670 Q 213 670 213 642 L 213 276" fill="none" stroke="url(#pabRouteGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>','    <circle id="pabDestRing" class="pab-dest-pulse" cx="213" cy="276" r="20" fill="rgba(167,139,250,0.28)" stroke="#A78BFA" stroke-width="1.8" opacity="0"/>','    <g id="pabAmbulance" filter="url(#pabAmbShadow)" transform="translate(35,670) rotate(0)">','      <polygon class="pab-amb-headlight" points="21,-8 82,-24 82,24 21,8" fill="url(#pabBeamGrad)"/>','      <rect x="-22" y="-12" width="44" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>','      <rect x="-18" y="-10" width="24" height="20" rx="4" fill="#F8FAFC"/>','      <path d="M 7 -9 L 15 -7.5 Q 17 0 15 7.5 L 7 9 Z" fill="#1E293B"/>','      <path d="M 9 -7 L 13 -6 Q 14.2 0 13 6 L 9 7 Z" fill="#38BDF8" opacity="0.35"/>','      <rect x="-10" y="-2.2" width="10" height="4.4" rx="1" fill="#F43F5E"/>','      <rect x="-7.2" y="-5" width="4.4" height="10" rx="1" fill="#F43F5E"/>','      <rect x="2.5" y="-8.5" width="3.2" height="7" rx="1.4" fill="#38BDF8" class="pab-siren-blue"/>','      <rect x="2.5" y="1.5" width="3.2" height="7" rx="1.4" fill="#FB7185" class="pab-siren-red"/>','      <rect x="20" y="-8.5" width="2.4" height="4" rx="1" fill="#FDE68A"/>','      <rect x="20" y="4.5" width="2.4" height="4" rx="1" fill="#FDE68A"/>','    </g>','  </svg>','</div>',
+        '<canvas id="pabOrbitalCanvas"></canvas>',
+        '<div class="pab-core-flash"></div>',
+        '<div class="pab-orb-hud">',
+        '  <div class="pab-hud-pill"><span class="pab-hud-dot"></span><span id="pabHudClock">' + shift.clock + ' · ' + shift.icon + ' ' + shift.label + '</span></div>',
+        '  <button type="button" class="pab-hud-replay" id="pabReplayBtn" title="Putar Ulang Animasi" aria-label="Putar Ulang Animasi">↻</button>',
+        '</div>',
+        '<div class="pab-orb-center">',
+        '  <div class="pab-rsud-halo">',
+        '    <div class="pab-rainbow-glow"></div>',
+        '    <div class="pab-rainbow-ring-outer"></div>',
+        '    <div class="pab-rainbow-ring"></div>',
+        '    <div class="pab-rsud-core">' + logoImgHtml + '</div>',
+        '  </div>',
+        '  <div class="pab-brand-lines">',
+        '    <div class="pab-bl-1">Selamat datang di Aplikasi</div>',
+        '    <div class="pab-bl-2">PAB</div>',
+        '    <div class="pab-bl-3">Pelayanan Anestesi dan Bedah</div>',
+        '  </div>',
+        '  <div class="pab-welcome-cta-wrap">',
+        '    <button type="button" class="pab-orb-btn" id="pabGoLoginBtn">',
+        '      <span>Masuk</span>',
+        '      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+        '    </button>',
+        '  </div>',
+        '  <div class="pab-login-card">',
+        '    <div class="pab-key-stage" id="pabKeyStage">',
+        '      <div class="pab-key-track">',
+        '        <div class="pab-magic-key" id="pabMagicKey">',
+        '          <div class="pab-key-bow"><div class="pab-key-bow-hole"></div></div>',
+        '          <div class="pab-key-shaft">' + buildKeyTeethHtml() + '</div>',
+        '        </div>',
+        '        <div class="pab-crystal-lock">',
+        '          <div class="pab-lock-shackle"></div>',
+        '          <div class="pab-lock-body"><div class="pab-lock-keyhole"></div></div>',
+        '        </div>',
+        '        <div class="pab-unlock-burst"></div>',
+        '      </div>',
+        '      <div class="pab-lock-status-pill" id="pabLockStatus">Masukkan Kunci</div>',
+        '    </div>',
+        '    <div class="pab-login-head">',
+        '      <div class="pab-login-title">Akses Sistem PAB</div>',
+        '      <button type="button" class="pab-back-btn" id="pabBackWelcomeBtn">← Kembali</button>',
+        '    </div>',
+        '    <form id="pabLoginForm" autocomplete="off">',
+        '      <div class="pab-field-group">',
+        '        <label class="pab-field-label" for="pabLoginId"><span>ID Pengguna</span><span class="pab-code-meter" id="pabIdMeter"></span></label>',
+        '        <div class="pab-input-wrap">',
+        '          <input class="pab-field-input" id="pabLoginId" type="text" placeholder="Masukkan ID Pengguna" autocomplete="username" autocapitalize="none" spellcheck="false">',
+        '        </div>',
+        '      </div>',
+        '      <div class="pab-field-group">',
+        '        <label class="pab-field-label" for="pabLoginPw"><span>Kata Sandi</span><span class="pab-code-meter" id="pabPwMeter">0 DIGIT</span></label>',
+        '        <div class="pab-input-wrap">',
+        '          <input class="pab-field-input" id="pabLoginPw" type="password" placeholder="Masukkan Kata Sandi" autocomplete="current-password">',
+        '          <button type="button" class="pab-eye-btn" id="pabEyeBtn" aria-label="Tampilkan sandi">',
+        '            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+        '          </button>',
+        '        </div>',
+        '      </div>',
+        '      <div class="pab-login-err" id="pabLoginErr"><span>⚠️</span><span id="pabLoginErrTxt"></span></div>',
+        '      <button type="submit" class="pab-orb-btn" id="pabSubmitLoginBtn">Putar Kunci &amp; Masuk →</button>',
+        '    </form>',
+        '  </div>',
+        '</div>'
+      ].join('\n');
+      document.body.appendChild(wrap);
+    }
+
+    var loader = document.getElementById('pabSubmitLoaderOverlay');
+    if (!loader) {
+      loader = document.createElement('div');
+      loader.id = 'pabSubmitLoaderOverlay';
+      loader.setAttribute('data-shift', shift.key);
+      loader.innerHTML = [
+        '<div class="pab-bright-blobs">',
+        '  <div class="pab-b-blob pab-b-blob-1"></div>',
+        '  <div class="pab-b-blob pab-b-blob-2"></div>',
+        '  <div class="pab-b-blob pab-b-blob-3"></div>',
+        '</div>',
+        '<canvas id="pabLoaderCanvas" style="display:block;"></canvas>',
+        '<div class="pab-loader-content pab-sol-wrap">',
+        '  <div class="pab-loader-status pab-sol-status"><span class="pab-hud-dot"></span><span id="pabLoaderLabel">Memproses &amp; Mengirim Data…</span></div>',
+        '  <div class="pab-sol-stage" id="pabSolStage">',
+        '    <svg class="pab-sol-track" viewBox="0 0 280 280" aria-hidden="true">',
+        '      <circle cx="140" cy="140" r="104" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.4" stroke-dasharray="5 7"/>',
+        '      <circle cx="140" cy="140" r="72" fill="none" stroke="rgba(196,181,253,0.26)" stroke-width="1.1"/>',
+        '    </svg>',
+        '    <div class="pab-sol-sun-glow"></div>',
+        '    <div class="pab-sol-sun pab-sc-logo-plate">' + logoImgHtml + '</div>',
+        '    <div class="pab-sol-planet pab-sp-sky" data-sp="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></div>',
+        '    <div class="pab-sol-planet pab-sp-violet" data-sp="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg></div>',
+        '    <div class="pab-sol-planet pab-sp-rose" data-sp="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg></div>',
+        '    <div class="pab-sol-planet pab-sp-amber" data-sp="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>',
+        '    <div class="pab-sol-planet pab-sp-mint" data-sp="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></div>',
+        '  </div>',
+        '  <div class="pab-sol-caption" id="pabLoaderFeatStage">',
+        '    <span class="pab-sol-pill" id="pabSolPill">FITUR 1 / 5</span>',
+        '    <div class="pab-sol-title" id="pabSolTitle">Laporan PAB</div>',
+        '    <div class="pab-sol-desc" id="pabSolDesc">Catat &amp; rekap tindakan anestesi-bedah rapi &amp; cepat.</div>',
+        '  </div>',
+        '  <div class="pab-loader-dots pab-sol-dots" id="pabLoaderDots"><i class="pab-ld-on"></i><i></i><i></i><i></i><i></i></div>',
+        '  <div class="pab-loader-quote-box pab-sol-quote">',
+        '    <p class="pab-loader-quote-1">“Pelayanan yang Baik<br>diciptakan oleh System yang Baik.”</p>',
+        '    <p class="pab-loader-quote-2">Membiasakan yang standar menjadi kebiasaan,<br>bukan yang biasa menjadi standar.</p>',
+        '  </div>',
+        '  <div class="pab-loader-bar pab-sol-bar"><div class="pab-loader-fill" id="pabLoaderFill"></div></div>',
+        '</div>'
+      ].join('\n');
+      document.body.appendChild(loader);
+    }
+
+    return { overlay: wrap, loader: loader };
+  }
+
+  function startLoaderFeatureCycle(loader, intervalMs) {
+    if (loaderFeatTimer) { clearInterval(loaderFeatTimer); loaderFeatTimer = null; }
+    var items = loader.querySelectorAll('.pab-loader-feat-item');
+    var dots = loader.querySelectorAll('.pab-loader-dots i');
+    if (!items.length) return;
+    var idx = 0;
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove('pab-lf-active', 'pab-lf-out');
+      if (dots[i]) dots[i].classList.remove('pab-ld-on');
+    }
+    items[0].classList.add('pab-lf-active');
+    if (dots[0]) dots[0].classList.add('pab-ld-on');
+
+    loaderFeatTimer = setInterval(function () {
+      var prev = idx;
+      idx = (idx + 1) % items.length;
+      items[prev].classList.remove('pab-lf-active');
+      items[prev].classList.add('pab-lf-out');
+      items[idx].classList.remove('pab-lf-out');
+      items[idx].classList.add('pab-lf-active');
+      if (dots[prev]) dots[prev].classList.remove('pab-ld-on');
+      if (dots[idx]) dots[idx].classList.add('pab-ld-on');
+      if (window.__pabPlayNavSound) {
+        var slideKeys = ['input', 'beranda', 'pasien', 'mutu', 'dosis'];
+        window.__pabPlayNavSound(slideKeys[idx % slideKeys.length], true);
+      }
+      setTimeout(function () { items[prev].classList.remove('pab-lf-out'); }, 660);
+    }, intervalMs || 1650);
+  }
+
+  function finishLoaderNow() {
+    if (window.__pabStopEkgLoader) window.__pabStopEkgLoader();
+    var loader = document.getElementById('pabSubmitLoaderOverlay');
+    if (loaderRaf) { cancelAnimationFrame(loaderRaf); loaderRaf = null; }
+    if (loaderFeatTimer) { clearInterval(loaderFeatTimer); loaderFeatTimer = null; }
+    if (loader) loader.classList.remove('pab-loader-open');
+    var cb = loaderFinishCb;
+    loaderFinishCb = null;
+    if (cb) cb();
+  }
+
+  function showSubmitLoader(labelText, durationMs, slideIntervalMs, onDone) {
+    var loader = document.getElementById('pabSubmitLoaderOverlay');
+    if (!loader) { if (onDone) onDone(); return; }
+    loader.setAttribute('data-shift', detectShiftWIB().key);
+    loaderFinishCb = onDone || null;
+    var lbl = loader.querySelector('#pabLoaderLabel');
+    var fill = loader.querySelector('#pabLoaderFill');
+    var canvas = loader.querySelector('#pabLoaderCanvas');
+    var nowBtn = loader.querySelector('#pabLoaderNowBtn');
+    var statusPill = loader.querySelector('.pab-loader-status');
+    if (statusPill) {
+      if (labelText) {
+        statusPill.style.display = 'inline-flex';
+        if (lbl) lbl.textContent = labelText;
+      } else {
+        statusPill.style.display = 'none';
+      }
+    }
+    if (nowBtn) nowBtn.onclick = finishLoaderNow;
+    if (fill) {
+      fill.style.transitionDuration = '0ms';
+      fill.style.width = '0%';
+      void fill.offsetWidth;
+      fill.style.transitionDuration = Math.max(400, durationMs - 100) + 'ms';
+      fill.style.width = '100%';
+    }
+
+    loader.classList.add('pab-loader-open');
+    if (window.__pabStartEkgLoader) {
+      window.__pabStartEkgLoader(loader, durationMs || 8250);
+    } else {
+      startLoaderFeatureCycle(loader, slideIntervalMs || 1650);
+    }
+
+    if (loaderRaf) { cancelAnimationFrame(loaderRaf); loaderRaf = null; }
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var orbits = createRainbowOrbits(18);
+    var startTs = performance.now();
+    var targetR = Math.min(W, H) * 0.28;
+
+    function tickLoader(now) {
+      var el = now - startTs;
+      ctx.clearRect(0, 0, W, H);
+      var lHalo = loader.querySelector('.pab-sc-logo-plate') || loader.querySelector('.pab-rsud-halo');
+      var lcx = W * 0.5, lcy = H * 0.34, lR = targetR;
+      if (lHalo) {
+        var lr = lHalo.getBoundingClientRect();
+        if (lr.width > 10) {
+          lcx = lr.left + lr.width * 0.5;
+          lcy = lr.top + lr.height * 0.5;
+          lR = (lHalo.offsetWidth || 84) * 0.5 + 82;
+        }
+      }
+      drawRainbowOrbitEngine(ctx, W, H, orbits, lcx, lcy, lR, el + 2000, 'surround');
+      if (el < durationMs) {
+        loaderRaf = requestAnimationFrame(tickLoader);
+      } else {
+        finishLoaderNow();
+      }
+    }
+    loaderRaf = requestAnimationFrame(tickLoader);
+  }
+  window.pabShowSubmitLoader = function (msg, ms) {
+    showSubmitLoader(msg || 'Mengirim Laporan PAB…', ms || 4200, 1400, null);
+  };
+
+  function resetKeyLock(overlay) {
+    var stage = overlay.querySelector('#pabKeyStage');
+    var keyEl = overlay.querySelector('#pabMagicKey');
+    var status = overlay.querySelector('#pabLockStatus');
+    var idMeter = overlay.querySelector('#pabIdMeter');
+    var pwMeter = overlay.querySelector('#pabPwMeter');
+    if (stage) stage.classList.remove('pab-key-inserted', 'pab-key-turning', 'pab-lock-open', 'pab-key-error');
+    if (keyEl) keyEl.style.transform = 'translateY(-50%) translateX(0px) scaleY(1)';
+    if (status) status.textContent = 'Masukkan Kunci';
+    if (idMeter) idMeter.textContent = '';
+    if (pwMeter) pwMeter.textContent = '0 DIGIT';
+    var teeth = overlay.querySelectorAll('.pab-key-tooth');
+    for (var i = 0; i < teeth.length; i++) teeth[i].classList.remove('pab-tooth-on');
+  }
+
+  function injectLockButton(overlay) {
+    if (document.getElementById('btnPabLock')) return;
+    var actions = document.querySelector('.topbar-actions');
+    if (!actions) return;
+    var btn = document.createElement('button');
+    btn.id = 'btnPabLock';
+    btn.type = 'button';
+    btn.title = 'Kunci / Putar Ulang Intro';
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Kunci</span>';
+    btn.addEventListener('click', function () {
+      try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+      var idEl = overlay.querySelector('#pabLoginId');
+      var pwEl = overlay.querySelector('#pabLoginPw');
+      if (idEl) idEl.value = '';
+      if (pwEl) pwEl.value = '';
+      resetKeyLock(overlay);
+      if (window.__pabStartTwoAct) window.__pabStartTwoAct(overlay, runIntroSequence); else runIntroSequence(overlay);
+    });
+    actions.appendChild(btn);
+  }
+
+  function runIntroSequence(overlay) {
+    clearIntroTimers();
+
+    var shift = detectShiftWIB();
+    overlay.setAttribute('data-shift', shift.key);
+    var clockEl = overlay.querySelector('#pabHudClock');
+    if (clockEl) clockEl.textContent = shift.clock + ' · ' + shift.icon + ' ' + shift.label;
+
+    clockTimer = setInterval(function () {
+      var s = detectShiftWIB();
+      if (clockEl) clockEl.textContent = s.clock + ' · ' + s.icon + ' ' + s.label;
+    }, 15000);
+
+    overlay.classList.remove('pab-auth-hidden', 'pab-auth-exit', 'pab-logo-forming', 'pab-reveal-ready', 'pab-flash-on', 'pab-mode-login');
+    document.body.classList.add('pab-auth-locked');
+
+    var errBox = overlay.querySelector('#pabLoginErr');
+    if (errBox) errBox.classList.remove('pab-show');
+
+    introSoundPlayed = false;
+    playSparkleChime([523.25, 659.25, 783.99], 0.036);
+
+    var canvas = overlay.querySelector('#pabOrbitalCanvas');
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Measure EXACT live center & true unscaled inner logo size from DOM (0px drift!)
+    function measureLogoBox() {
+      var halo = overlay.querySelector('.pab-rsud-halo');
+      if (halo) {
+        var r = halo.getBoundingClientRect();
+        var cx = r.left + r.width * 0.5;
+        var cy = r.top + r.height * 0.5;
+        var fullW = halo.offsetWidth || 132;
+        var span = Math.max(70, fullW - 26); // matches 13px padding around <img>
+        if (cx > 0 && cy > 0) {
+          return { cx: cx, cy: cy, span: span, haloR: fullW * 0.5 };
+        }
+      }
+      return { cx: W * 0.5, cy: H * 0.34, span: 106, haloR: 66 };
+    }
+
+    var orbits = createRainbowOrbits(20);
+    var startTs = performance.now();
+    var revealed = false;
+
+    function tick(now) {
+      if (overlay.classList.contains('pab-auth-hidden')) {
+        introRaf = null;
+        return;
+      }
+      var el = now - startTs;
+      ctx.clearRect(0, 0, W, H);
+
+      var m = measureLogoBox();
+      var cx = m.cx;
+      var cy = m.cy;
+
+      if (!revealed) {
+        // Soft luminous white circular plate behind the traced Red/Green emblem
+        var plateAlpha = Math.min(1, el / 750) * 0.94;
+        ctx.save();
+        ctx.globalAlpha = plateAlpha;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.shadowColor = 'rgba(148, 163, 184, 0.25)';
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.arc(cx, cy, m.haloR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Phase 1 (0..1.55s): Trace exact LEFT (Red) & RIGHT (Green) contours cleanly (ZERO square dots!)
+        var traceProg = Math.min(1, el / 1750);
+        // Phase 2 (1.05..2.05s): Smoothly fill real Red & Green colors inside exact traced outlines
+        var fillAlpha = el > 1350 ? Math.min(1, (el - 1350) / 880) : 0;
+
+        drawContourTrace(ctx, LOGO_RED_CONTOUR, cx, cy, m.span, traceProg, '#DC2626', '#FB7185', fillAlpha);
+        drawContourTrace(ctx, LOGO_GREEN_CONTOUR, cx, cy, m.span, traceProg, '#059669', '#34D399', fillAlpha);
+
+        // Gentle rainbow orbits circling symmetrically right around the outer white ring
+        drawRainbowOrbitEngine(ctx, W, H, orbits, cx, cy, m.haloR + 24, el, 'surround');
+
+        if (el >= 2550) {
+          revealed = true;
+          playSparkleChime([523.25, 659.25, 783.99, 1046.5], 0.05);
+          overlay.classList.add('pab-flash-on');
+          introTimers.push(setTimeout(function () {
+            overlay.classList.remove('pab-flash-on');
+            overlay.classList.add('pab-reveal-ready');
+          }, 110));
+        }
+      } else {
+        // Keep colorful orbits dead-center around the sharp RSUD Sungai Lilin logo during greeting!
+        if (!overlay.classList.contains('pab-mode-login')) {
+          drawRainbowOrbitEngine(ctx, W, H, orbits, cx, cy, m.haloR + 28, el, 'surround');
+        } else {
+          drawRainbowOrbitEngine(ctx, W, H, orbits.slice(0, 14), W * 0.5, H * 0.5, Math.min(W, H) * 0.46, el, 'surround');
+        }
+      }
+      introRaf = requestAnimationFrame(tick);
+    }
+    introRaf = requestAnimationFrame(tick);
+  }
+
+  function hookReportSubmitButtons() {
+    var targetIds = ['inp_btnSave', 'inp_btnQuickSave', 'inp_btnSaveAllMulti'];
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+      if (!btn || targetIds.indexOf(btn.id) === -1) return;
+      var msg = btn.id === 'inp_btnSaveAllMulti' ? 'Menyimpan Semua Laporan…' : 'Mengirim Laporan PAB…';
+      setTimeout(function () {
+        showSubmitLoader(msg, 4800, 1400, null);
+      }, 120);
+    }, false);
+  }
+
+  function initAuthGate() {
+    var els = buildOverlays();
+    var overlay = els.overlay;
+    injectLockButton(overlay);
+    hookReportSubmitButtons();
+
+    var unlockAudioOnce = function () {
+      var ac = getAudioCtx();
+      if (ac && !introSoundPlayed && !overlay.classList.contains('pab-auth-hidden')) {
+        introSoundPlayed = true;
+        playSparkleChime([523.25, 659.25, 783.99], 0.03);
+      }
+      document.removeEventListener('pointerdown', unlockAudioOnce);
+      document.removeEventListener('keydown', unlockAudioOnce);
+    };
+    document.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+    document.addEventListener('keydown', unlockAudioOnce, { once: true });
+
+    var goLoginBtn = overlay.querySelector('#pabGoLoginBtn');
+    var replayBtn = overlay.querySelector('#pabReplayBtn');
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        resetKeyLock(overlay);
+        if (window.__pabStartTwoAct) window.__pabStartTwoAct(overlay, runIntroSequence); else runIntroSequence(overlay);
+      });
+    }
+    var backBtn = overlay.querySelector('#pabBackWelcomeBtn');
+    var loginForm = overlay.querySelector('#pabLoginForm');
+    var idInput = overlay.querySelector('#pabLoginId');
+    var pwInput = overlay.querySelector('#pabLoginPw');
+    var eyeBtn = overlay.querySelector('#pabEyeBtn');
+    var errBox = overlay.querySelector('#pabLoginErr');
+    var errTxt = overlay.querySelector('#pabLoginErrTxt');
+    var keyStage = overlay.querySelector('#pabKeyStage');
+    var magicKey = overlay.querySelector('#pabMagicKey');
+    var lockStatus = overlay.querySelector('#pabLockStatus');
+    var idMeter = overlay.querySelector('#pabIdMeter');
+    var pwMeter = overlay.querySelector('#pabPwMeter');
+
+    function updateMagicKey() {
+      if (!keyStage || keyStage.classList.contains('pab-lock-open')) return;
+      var lenId = idInput ? idInput.value.length : 0;
+      var lenPw = pwInput ? pwInput.value.length : 0;
+      var total = lenId + lenPw;
+
+      if (idMeter) idMeter.textContent = lenId ? (lenId + ' KAR') : '';
+      if (pwMeter) pwMeter.textContent = lenPw + ' DIGIT';
+
+      // Slide key steadily straight toward the keyhole (up to x=72px while typing!)
+      var slidePx = Math.min(72, total * 7.2);
+      if (magicKey) magicKey.style.transform = 'translateY(-50%) translateX(' + slidePx + 'px) scaleY(1)';
+
+      var teeth = overlay.querySelectorAll('.pab-key-tooth');
+      for (var i = 0; i < teeth.length; i++) {
+        teeth[i].classList.toggle('pab-tooth-on', i < Math.min(8, total));
+      }
+
+      if (lockStatus) {
+        if (lenId > 0 && lenPw > 0) lockStatus.textContent = 'Kunci Siap Dimasukkan!';
+        else if (total > 0) lockStatus.textContent = 'Membentuk Gigi Kunci…';
+        else lockStatus.textContent = 'Masukkan Kunci';
+      }
+      if (total > 0) playKeyTick(total);
+    }
+
+    if (idInput) idInput.addEventListener('input', updateMagicKey);
+    if (pwInput) pwInput.addEventListener('input', updateMagicKey);
+
+    if (goLoginBtn) {
+      goLoginBtn.addEventListener('click', function () {
+        resetKeyLock(overlay);
+        overlay.classList.add('pab-reveal-ready', 'pab-mode-login');
+        playSparkleChime([659.25, 880], 0.032);
+        setTimeout(function () { if (idInput) idInput.focus(); }, 180);
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        overlay.classList.remove('pab-mode-login');
+      });
+    }
+
+    if (eyeBtn && pwInput) {
+      eyeBtn.addEventListener('click', function () {
+        pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+      });
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var uid = (idInput.value || '').trim();
+        var upw = (pwInput.value || '').trim();
+        if (!uid || !upw) {
+          errTxt.textContent = 'Mohon isi ID Pengguna dan Kata Sandi.';
+          errBox.classList.remove('pab-show');
+          void errBox.offsetWidth;
+          errBox.classList.add('pab-show');
+          return;
+        }
+        if (uid === VALID_ID && upw === VALID_PW) {
+          errBox.classList.remove('pab-show');
+          // Step 1: Key slides straight ALL THE WAY inside the keyhole!
+          if (lockStatus) lockStatus.textContent = 'Memasukkan Kunci…';
+          if (keyStage) keyStage.classList.add('pab-key-inserted');
+
+          // Step 2: Key twists inside keyhole!
+          setTimeout(function () {
+            if (lockStatus) lockStatus.textContent = 'Memutar Kunci…';
+            if (keyStage) keyStage.classList.add('pab-key-turning');
+            playKeyTick(6);
+          }, 380);
+
+          // Step 3: Crystal padlock pops open brightly with emerald burst!
+          setTimeout(function () {
+            if (keyStage) keyStage.classList.add('pab-lock-open');
+            if (lockStatus) lockStatus.textContent = 'Terbuka! ✓';
+            playSparkleChime([523.25, 659.25, 783.99, 1046.5], 0.052);
+            if (navigator.vibrate) {
+              try { navigator.vibrate([12, 30, 18]); } catch (e) {}
+            }
+          }, 760);
+
+          // Step 4: Slow, smooth 5-slide feature showcase (1.65s per slide = 8.25s total) + Quote!
+          setTimeout(function () {
+            showSubmitLoader('', 8250, 1650, function () {
+              try { sessionStorage.setItem(AUTH_SESSION_KEY, uid); } catch (e) {}
+              overlay.classList.add('pab-auth-exit');
+              document.body.classList.remove('pab-auth-locked');
+              setTimeout(function () {
+                clearIntroTimers();
+                overlay.classList.add('pab-auth-hidden');
+                overlay.classList.remove('pab-auth-exit');
+              }, 560);
+            });
+          }, 1480);
+        } else {
+          if (keyStage) {
+            keyStage.classList.remove('pab-key-error');
+            void keyStage.offsetWidth;
+            keyStage.classList.add('pab-key-error');
+          }
+          if (lockStatus) lockStatus.textContent = 'Kunci Tidak Cocok';
+          errTxt.textContent = 'ID atau Kata Sandi salah. Periksa huruf besar/kecil.';
+          errBox.classList.remove('pab-show');
+          void errBox.offsetWidth;
+          errBox.classList.add('pab-show');
+          if (navigator.vibrate) {
+            try { navigator.vibrate([30, 30, 30]); } catch (e) {}
+          }
+          pwInput.focus();
+        }
+      });
+    }
+
+    var authed = null;
+    try { authed = sessionStorage.getItem(AUTH_SESSION_KEY); } catch (e) {}
+    if (authed === VALID_ID) {
+      overlay.classList.add('pab-auth-hidden');
+      document.body.classList.remove('pab-auth-locked');
+    } else {
+      if (window.__pabStartTwoAct) window.__pabStartTwoAct(overlay, runIntroSequence); else runIntroSequence(overlay);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAuthGate);
+  } else {
+    initAuthGate();
+  }
+})();
+</script>
+
+
+<script id="pabEkgLoaderScript">
+(function () {
+  'use strict';
+  var rafId = null;
+  var FEATS = [
+    { pill: 'FITUR 1 / 5', title: 'Laporan PAB', desc: 'Catat & rekap tindakan anestesi-bedah rapi & cepat.', grad: 'linear-gradient(90deg, #0EA5E9, #0284C7)', key: 'beranda' },
+    { pill: 'FITUR 2 / 5', title: 'Input AI Cepat', desc: 'Tempel pesan WhatsApp, otomatis terisi ke formulir.', grad: 'linear-gradient(90deg, #8B5CF6, #6D28D9)', key: 'input' },
+    { pill: 'FITUR 3 / 5', title: 'Analisa Data Operasi', desc: 'Pantau tren kasus, beban kerja & grafik bulanan.', grad: 'linear-gradient(90deg, #EC4899, #DB2777)', key: 'pasien' },
+    { pill: 'FITUR 4 / 5', title: 'Indikator Mutu', desc: 'Evaluasi 12 indikator mutu IBS secara instan.', grad: 'linear-gradient(90deg, #F59E0B, #D97706)', key: 'mutu' },
+    { pill: 'FITUR 5 / 5', title: 'Hitung Dosis Rapid-OK', desc: 'Kalkulator 32 obat & 5 syringe pump siap pakai.', grad: 'linear-gradient(90deg, #10B981, #059669)', key: 'dosis' }
+  ];
+
+  window.__pabStopEkgLoader = function () {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  };
+
+  window.__pabStartEkgLoader = function (loader, durationMs) {
+    window.__pabStopEkgLoader();
+    if (!loader) return;
+    var planets = loader.querySelectorAll('.pab-sol-planet');
+    var dots = loader.querySelectorAll('#pabLoaderDots i');
+    var cap = loader.querySelector('#pabLoaderFeatStage');
+    var pillEl = loader.querySelector('#pabSolPill');
+    var titleEl = loader.querySelector('#pabSolTitle');
+    var descEl = loader.querySelector('#pabSolDesc');
+    var n = planets.length;
+    if (!n) return;
+
+    var rx = 104;
+    var ry = 98;
+    var baseFront = Math.PI * 0.5; // bottom-center spotlight!
+    var stepAngle = (Math.PI * 2) / n;
+    var dur = Math.max(2500, durationMs || 8250);
+    var startTs = 0;
+    var lastIdx = -1;
+
+    function updateCaption(idx) {
+      var f = FEATS[idx % FEATS.length];
+      if (!cap) return;
+      cap.classList.add('pab-cap-fade');
+      setTimeout(function () {
+        if (pillEl) {
+          pillEl.textContent = f.pill;
+          pillEl.style.background = f.grad;
+        }
+        if (titleEl) titleEl.textContent = f.title;
+        if (descEl) descEl.textContent = f.desc;
+        cap.classList.remove('pab-cap-fade');
+      }, 170);
+      for (var d = 0; d < dots.length; d++) {
+        dots[d].classList.toggle('pab-ld-on', d === idx);
+      }
+      if (lastIdx !== -1 && window.__pabPlayNavSound) {
+        window.__pabPlayNavSound(f.key, true);
+      }
+    }
+
+    function tick(ts) {
+      if (!startTs) startTs = ts;
+      var elapsed = ts - startTs;
+      var p = elapsed / dur;
+      // Continuous smooth orbit angle bringing each planet cleanly to bottom spotlight!
+      var orbitPhase = Math.min(n - 0.001, p * n);
+      var activeIdx = Math.floor(orbitPhase) % n;
+      var globalRot = p * Math.PI * 2;
+
+      for (var i = 0; i < n; i++) {
+        var theta = baseFront + (i * stepAngle) - globalRot;
+        var x = Math.cos(theta) * rx;
+        var y = Math.sin(theta) * ry;
+        // depth: +1 at front bottom (sin=1), -1 at back top (sin=-1)
+        var depth = (Math.sin(theta) + 1) * 0.5;
+        var isFront = i === activeIdx;
+        var scale = 0.72 + depth * 0.42 + (isFront ? 0.14 : 0);
+        var op = 0.52 + depth * 0.48;
+        planets[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
+        planets[i].style.opacity = isFront ? '1' : op.toFixed(2);
+        planets[i].style.zIndex = isFront ? '12' : String(Math.round(depth * 8) + 1);
+        planets[i].classList.toggle('pab-sp-active', isFront);
+      }
+
+      if (activeIdx !== lastIdx) {
+        if (lastIdx === -1) {
+          lastIdx = activeIdx;
+          var f0 = FEATS[activeIdx % FEATS.length];
+          if (pillEl) { pillEl.textContent = f0.pill; pillEl.style.background = f0.grad; }
+          if (titleEl) titleEl.textContent = f0.title;
+          if (descEl) descEl.textContent = f0.desc;
+          for (var d = 0; d < dots.length; d++) dots[d].classList.toggle('pab-ld-on', d === activeIdx);
+        } else {
+          lastIdx = activeIdx;
+          updateCaption(activeIdx);
+        }
+      }
+
+      if (elapsed < dur + 400) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  };
 })();
 </script>
 
