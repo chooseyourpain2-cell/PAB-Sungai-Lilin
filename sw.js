@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pab-rsud-sungai-lilin-v1';
+const CACHE_NAME = 'pab-rsud-sungai-lilin-v2';
 const CORE_ASSETS = [
   './',
   './index.html',

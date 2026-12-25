@@ -6669,7 +6669,420 @@ body {
   bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
+
+
+/* === MULTI-SELECT CHIPS FOR PENATA ANESTESI & SMART STAFF DROPDOWN === */
+#pane-input .pm-hidden-src {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+
+#pane-input .pm-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#pane-input .pm-box:focus-within {
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.11);
+}
+
+#pane-input .pm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#pane-input .pm-chips:empty {
+  display: none;
+}
+
+#pane-input .pm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #EDE9FE 0%, #E0F2FE 100%);
+  border: 1px solid rgba(91, 33, 182, 0.20);
+  color: #4C1D95;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#pane-input .pm-chip-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(91, 33, 182, 0.14);
+  color: #4C1D95;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#pane-input .pm-chip-del:hover {
+  background: #BE123C;
+  color: #FFFFFF;
+}
+
+#pane-input .pm-input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#pane-input .pm-type-inp {
+  flex: 1;
+  min-width: 0;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  padding: 4px 2px !important;
+  font-size: 13.5px !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+#pane-input .pm-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(91, 33, 182, 0.22);
+  background: var(--p-lav-soft);
+  color: var(--p-lav-ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#pane-input .pm-add-btn:hover {
+  background: var(--p-lav);
+}
+
+#pane-input .pm-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: var(--ink-2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#pane-input .pm-box .sd-menu {
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+}
+
+#pane-input .pm-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
 </style>
+
+<style id="pab-dup-big-modal-css">
+#pabDupBigModal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+#pabDupBigModal.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#pabDupBigModal .pab-dup-sheet {
+  width: 100%;
+  max-width: 430px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.28), 0 4px 16px rgba(15, 23, 42, 0.08);
+  padding: 20px 20px 18px;
+  text-align: center;
+  position: relative;
+  transform: translateY(22px) scale(0.94);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#pabDupBigModal.show .pab-dup-sheet {
+  transform: translateY(0) scale(1);
+}
+#pabDupBigModal .pab-dup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  color: #92400E;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(217, 119, 6, 0.22);
+  margin-bottom: 10px;
+}
+#pabDupBigModal .pab-dup-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 2px auto 8px;
+}
+#pabDupBigModal .pab-dup-bubble {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #ECFEFF 0%, #E0F2FE 100%);
+  color: #0F766E;
+  border: 1.5px solid #99F6E4;
+  border-radius: 16px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.12);
+  margin-bottom: 6px;
+  animation: pabDupFloat 2.8s ease-in-out infinite;
+}
+#pabDupBigModal .pab-dup-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: #E0F2FE;
+  border-right: 1.5px solid #99F6E4;
+  border-bottom: 1.5px solid #99F6E4;
+}
+#pabDupBigModal .pab-dup-avatar-wrap {
+  width: 248px;
+  max-width: 82%;
+  aspect-ratio: 480 / 335;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #D1FAE5 0%, #E0F2FE 60%, #FFEDD5 100%);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 14px 30px rgba(13, 148, 136, 0.18), 0 0 0 1px rgba(45, 212, 191, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: pabNurseBob 3.2s ease-in-out infinite;
+}
+#pabDupBigModal .pab-dup-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#pabDupBigModal .pab-nurse-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pabNurseBlink 4.2s ease-in-out infinite;
+}
+#pabDupBigModal .pab-nurse-hand {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: pabNurseWave 2.4s ease-in-out infinite;
+}
+@keyframes pabDupFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes pabNurseBob {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes pabNurseBlink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.12); }
+}
+@keyframes pabNurseWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-7deg); }
+  55% { transform: rotate(5deg); }
+}
+#pabDupBigModal .pab-dup-title {
+  margin: 4px 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+#pabDupBigModal .pab-dup-sub {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #475569;
+}
+#pabDupBigModal .pab-dup-info {
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 12px 14px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+#pabDupBigModal .pab-dup-patient-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #CBD5E1;
+}
+#pabDupBigModal .pab-dup-patient-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+}
+#pabDupBigModal .pab-dup-patient-rm {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0F766E;
+  background: #CCFBF1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#pabDupBigModal .pab-dup-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 10px;
+}
+#pabDupBigModal .pab-dup-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#pabDupBigModal .pab-dup-meta-item.span-2 {
+  grid-column: 1 / -1;
+}
+#pabDupBigModal .pab-dup-meta-item span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+#pabDupBigModal .pab-dup-meta-item strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.3;
+  word-break: break-word;
+}
+#pabDupBigModal .pab-dup-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#pabDupBigModal .pab-dup-btn {
+  appearance: none;
+  border: none;
+  border-radius: 16px;
+  padding: 13px 14px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+#pabDupBigModal .pab-dup-btn:active {
+  transform: scale(0.97);
+}
+#pabDupBigModal .pab-dup-btn-cancel {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1.5px solid #FECACA;
+}
+#pabDupBigModal .pab-dup-btn-cancel:hover {
+  background: #FEE2E2;
+}
+#pabDupBigModal .pab-dup-btn-keep {
+  background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 20px rgba(13, 148, 136, 0.26);
+}
+#pabDupBigModal .pab-dup-btn-keep:hover {
+  filter: brightness(1.04);
+}
+#pabDupBigModal .pab-dup-secondary {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+#pabDupBigModal .pab-dup-edit-link {
+  background: transparent;
+  border: none;
+  color: #0284C7;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+#pabDupBigModal .pab-dup-edit-link:hover {
+  background: #E0F2FE;
+}
+</style>
+
 </head>
 <body>
 
@@ -8343,7 +8756,7 @@ body {
     const nama = document.getElementById('inp_nama').value.trim().toLowerCase();
     const tgl = document.getElementById('inp_tanggal').value;
     const card = document.getElementById('inp_dupCard');
-    if (dupIgnored || !tgl || (!rm && !nama)) { card.classList.remove('show'); dupMatchId = null; return; }
+    if (dupIgnored || !tgl || (!rm && !nama)) { card.classList.remove('show'); dupMatchId = null; if (typeof window.__pabHideDupBigModal === 'function') window.__pabHideDupBigModal(true); return; }
     const hit = loadAll().find(r => {
       if (r.id === editId || r.tanggal !== tgl) return false;
       if (rm && (r.norm || '').trim().toLowerCase() === rm) return true;
@@ -8377,9 +8790,11 @@ body {
         + dItem('Catatan Mutu Pelayanan', mutuText, true)
         + '</div>';
       card.classList.add('show');
+      if (typeof window.__pabShowDupBigModal === 'function') window.__pabShowDupBigModal(hit, false);
     } else {
       dupMatchId = null;
       card.classList.remove('show');
+      if (typeof window.__pabHideDupBigModal === 'function') window.__pabHideDupBigModal(true);
     }
   }
 
@@ -8480,8 +8895,8 @@ body {
         const card = document.getElementById('inp_dupCard');
         if (card) {
           card.classList.add('show');
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
+        if (typeof window.__pabShowDupBigModal === 'function') window.__pabShowDupBigModal(dup, true);
         AppCore.toast('Data pasien sudah terdeteksi! Pilih Tetap Input atau Batal Input.');
         return false;
       }
@@ -13932,7 +14347,6 @@ window.DosisMod = (function(){
 (function() {
   const TARGETS = [
     { inputId: 'inp_dpjp', dlId: 'dl_dpjp' },
-    { inputId: 'inp_penata', dlId: 'dl_penata' },
     { inputId: 'inp_asisten', dlId: 'dl_asisten' },
     { inputId: 'inp_instrumen', dlId: 'dl_instrumen' },
     { inputId: 'inp_sirkuler', dlId: 'dl_sirkuler' }
@@ -13940,6 +14354,12 @@ window.DosisMod = (function(){
 
   function closeAll() {
     document.querySelectorAll('#pane-input .sd-menu.open').forEach(m => m.classList.remove('open'));
+  }
+
+  function getDatalistOptions(dlId) {
+    const dl = document.getElementById(dlId);
+    const opts = dl ? Array.from(dl.querySelectorAll('option')).map(o => String(o.value || '').trim()).filter(Boolean) : [];
+    return Array.from(new Set(opts));
   }
 
   function enhanceStaffField(inputId, dlId) {
@@ -13963,13 +14383,22 @@ window.DosisMod = (function(){
     menu.className = 'sd-menu';
     wrap.appendChild(menu);
 
-    function renderMenu() {
-      const dl = document.getElementById(dlId);
-      const opts = dl ? Array.from(dl.querySelectorAll('option')).map(o => o.value).filter(Boolean) : [];
-      const uniq = Array.from(new Set(opts));
-      menu.innerHTML = uniq.length
-        ? uniq.map(v => '<button type="button" class="sd-opt" data-val="' + v.replace(/"/g, '&quot;') + '">' + v.replace(/</g, '&lt;') + '</button>').join('')
-        : '<div style="padding:8px 10px;font-size:12px;color:#64748B;">Belum ada daftar nama</div>';
+    function renderMenu(filterQuery) {
+      const uniq = getDatalistOptions(dlId);
+      const q = String(filterQuery || '').trim().toLowerCase();
+      const filtered = q ? uniq.filter(v => v.toLowerCase().includes(q)) : uniq;
+      if (!filtered.length) {
+        menu.innerHTML = '';
+        return 0;
+      }
+      menu.innerHTML = filtered.map(v => '<button type="button" class="sd-opt" data-val="' + v.replace(/"/g, '&quot;') + '">' + v.replace(/</g, '&lt;') + '</button>').join('');
+      return filtered.length;
+    }
+
+    function isExactMatch(val) {
+      const low = String(val || '').trim().toLowerCase();
+      if (!low) return false;
+      return getDatalistOptions(dlId).some(o => o.toLowerCase() === low);
     }
 
     btn.addEventListener('click', e => {
@@ -13977,27 +14406,231 @@ window.DosisMod = (function(){
       const willOpen = !menu.classList.contains('open');
       closeAll();
       if (willOpen) {
-        renderMenu();
-        menu.classList.add('open');
+        if (renderMenu('') > 0) menu.classList.add('open');
       }
     });
+
     inp.addEventListener('focus', () => {
       closeAll();
-      renderMenu();
-      menu.classList.add('open');
+      // Jika sudah cocok persis dengan isi dropdown, jangan buka paksa lagi saat fokus
+      if (isExactMatch(inp.value)) return;
+      if (renderMenu(inp.value) > 0) menu.classList.add('open');
     });
+
+    function handleTypingOrPick() {
+      const val = String(inp.value || '').trim();
+      if (isExactMatch(val)) {
+        // Begitu teks cocok persis (dari ketik atau klik sugesti keyboard), dropdown langsung hilang!
+        menu.classList.remove('open');
+        return;
+      }
+      const cnt = renderMenu(val);
+      if (cnt > 0 && document.activeElement === inp) {
+        menu.classList.add('open');
+      } else {
+        menu.classList.remove('open');
+      }
+    }
+
+    inp.addEventListener('input', handleTypingOrPick);
+    inp.addEventListener('change', () => {
+      if (isExactMatch(inp.value)) menu.classList.remove('open');
+    });
+
     menu.addEventListener('click', e => {
       const opt = e.target.closest('.sd-opt');
       if (!opt) return;
       inp.value = opt.getAttribute('data-val') || '';
+      menu.classList.remove('open');
       inp.dispatchEvent(new Event('input', { bubbles: true }));
       inp.dispatchEvent(new Event('change', { bubbles: true }));
-      menu.classList.remove('open');
       if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('sd-pick', false);
     });
   }
 
+  function enhanceMultiPenataField() {
+    const srcInp = document.getElementById('inp_penata');
+    if (!srcInp || srcInp.dataset.sdMultiPenata === '1') return;
+    srcInp.dataset.sdMultiPenata = '1';
+    srcInp.classList.add('pm-hidden-src');
+
+    const box = document.createElement('div');
+    box.className = 'pm-box';
+    srcInp.parentNode.insertBefore(box, srcInp.nextSibling);
+
+    const chipsEl = document.createElement('div');
+    chipsEl.className = 'pm-chips';
+    box.appendChild(chipsEl);
+
+    const row = document.createElement('div');
+    row.className = 'pm-input-row';
+    box.appendChild(row);
+
+    const typeInp = document.createElement('input');
+    typeInp.type = 'text';
+    typeInp.className = 'pm-type-inp';
+    typeInp.setAttribute('list', 'dl_penata');
+    typeInp.placeholder = 'Pilih / ketik Penata Anestesi (bisa >1)...';
+    row.appendChild(typeInp);
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'pm-add-btn';
+    addBtn.textContent = '+ Tambah';
+    row.appendChild(addBtn);
+
+    const ddBtn = document.createElement('button');
+    ddBtn.type = 'button';
+    ddBtn.className = 'pm-dd-btn';
+    ddBtn.setAttribute('aria-label', 'Pilih daftar Penata Anestesi');
+    ddBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    row.appendChild(ddBtn);
+
+    const menu = document.createElement('div');
+    menu.className = 'sd-menu';
+    box.appendChild(menu);
+
+    const hint = document.createElement('div');
+    hint.className = 'pm-hint';
+    hint.textContent = 'Bisa pilih lebih dari 1 penata. Klik × pada nama untuk menghapus.';
+    srcInp.parentNode.insertBefore(hint, box.nextSibling);
+
+    let selected = [];
+
+    function parseNames(rawStr) {
+      const s = String(rawStr || '').trim();
+      if (!s) return [];
+      return s.split(/\s*[;|\/&]\s*|\s+\+\s+/).map(x => x.trim()).filter(Boolean);
+    }
+
+    function syncToSource() {
+      const joined = selected.join('; ');
+      if (srcInp.value !== joined) {
+        srcInp.value = joined;
+        srcInp.dispatchEvent(new Event('input', { bubbles: true }));
+        srcInp.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = selected.map((name, idx) =>
+        '<span class="pm-chip">' +
+          '<span>' + name.replace(/</g, '&lt;') + '</span>' +
+          '<button type="button" class="pm-chip-del" data-idx="' + idx + '" aria-label="Hapus">&times;</button>' +
+        '</span>'
+      ).join('');
+      typeInp.placeholder = selected.length
+        ? 'Tambah penata lagi (opsional)...'
+        : 'Pilih / ketik Penata Anestesi (bisa >1)...';
+    }
+
+    function addPenata(rawName) {
+      const nm = String(rawName || '').trim();
+      if (!nm) return false;
+      const exists = selected.some(s => s.toLowerCase() === nm.toLowerCase());
+      if (!exists) {
+        selected.push(nm);
+        renderChips();
+        syncToSource();
+      }
+      typeInp.value = '';
+      menu.classList.remove('open');
+      return true;
+    }
+
+    function renderMenu(filterQuery) {
+      const opts = getDatalistOptions('dl_penata').filter(o => !selected.some(s => s.toLowerCase() === o.toLowerCase()));
+      const q = String(filterQuery || '').trim().toLowerCase();
+      const filtered = q ? opts.filter(v => v.toLowerCase().includes(q)) : opts;
+      if (!filtered.length) {
+        menu.innerHTML = '';
+        return 0;
+      }
+      menu.innerHTML = filtered.map(v => '<button type="button" class="sd-opt" data-val="' + v.replace(/"/g, '&quot;') + '">' + v.replace(/</g, '&lt;') + '</button>').join('');
+      return filtered.length;
+    }
+
+    chipsEl.addEventListener('click', e => {
+      const del = e.target.closest('.pm-chip-del');
+      if (!del) return;
+      const idx = parseInt(del.getAttribute('data-idx'), 10);
+      if (!isNaN(idx) && idx >= 0 && idx < selected.length) {
+        selected.splice(idx, 1);
+        renderChips();
+        syncToSource();
+      }
+    });
+
+    ddBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = !menu.classList.contains('open');
+      closeAll();
+      if (willOpen && renderMenu('') > 0) menu.classList.add('open');
+    });
+
+    addBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (typeInp.value.trim()) {
+        addPenata(typeInp.value);
+      } else {
+        closeAll();
+        if (renderMenu('') > 0) menu.classList.add('open');
+      }
+    });
+
+    typeInp.addEventListener('focus', () => {
+      closeAll();
+      if (renderMenu(typeInp.value) > 0) menu.classList.add('open');
+    });
+
+    typeInp.addEventListener('input', () => {
+      const val = typeInp.value.trim();
+      const opts = getDatalistOptions('dl_penata');
+      const exact = opts.find(o => o.toLowerCase() === val.toLowerCase());
+      if (exact) {
+        // Cocok persis dari sugesti keyboard -> langsung jadi chip & tutup dropdown!
+        addPenata(exact);
+        return;
+      }
+      if (renderMenu(val) > 0) menu.classList.add('open');
+      else menu.classList.remove('open');
+    });
+
+    typeInp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (typeInp.value.trim()) addPenata(typeInp.value);
+      } else if (e.key === 'Backspace' && !typeInp.value && selected.length) {
+        selected.pop();
+        renderChips();
+        syncToSource();
+      }
+    });
+
+    menu.addEventListener('click', e => {
+      const opt = e.target.closest('.sd-opt');
+      if (!opt) return;
+      addPenata(opt.getAttribute('data-val') || '');
+      if (typeof window.__pabPlayNavSound === 'function') window.__pabPlayNavSound('sd-pick', false);
+    });
+
+    // Two-way sync when fillForm() or resetForm() updates #inp_penata externally
+    let lastKnownSrc = srcInp.value;
+    function syncFromSource() {
+      if (srcInp.value === lastKnownSrc) return;
+      lastKnownSrc = srcInp.value;
+      selected = parseNames(srcInp.value);
+      renderChips();
+    }
+    srcInp.addEventListener('change', syncFromSource);
+    setInterval(syncFromSource, 280);
+
+    selected = parseNames(srcInp.value);
+    renderChips();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    enhanceMultiPenataField();
     TARGETS.forEach(t => enhanceStaffField(t.inputId, t.dlId));
     document.addEventListener('click', e => {
       if (!e.target.closest('.sd-wrap')) closeAll();
@@ -14247,6 +14880,136 @@ window.DosisMod = (function(){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPasteBoxControls);
   else initPasteBoxControls();
+})();
+</script>
+
+
+<!-- Big Duplicate Patient Notification Modal -->
+<div id="pabDupBigModal" role="dialog" aria-modal="true" aria-labelledby="pabDupBigTitle">
+  <div class="pab-dup-sheet">
+    <div class="pab-dup-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Data Ganda Terdeteksi</span>
+    </div>
+
+    <div class="pab-dup-hero">
+      <div class="pab-dup-bubble">Eh, data pasien ini sudah ada!</div>
+      <div class="pab-dup-avatar-wrap">
+        <img class="pab-dup-avatar-img" src="data:image/jpeg;base64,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" alt="Ikon Anak Lucu Perawat Operasi" />
+      </div>
+    </div>
+
+    <h3 class="pab-dup-title" id="pabDupBigTitle">Data Pasien Sudah Ada</h3>
+    <p class="pab-dup-sub">Pasien dengan data yang sama sudah tercatat di tanggal ini. Pilih apakah ingin <strong>Tetap Input</strong> atau <strong>Batal Input</strong>.</p>
+
+    <div class="pab-dup-info" id="pabDupBigInfo"></div>
+
+    <div class="pab-dup-btn-row">
+      <button type="button" class="pab-dup-btn pab-dup-btn-cancel" id="pabDupBigBtnCancel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <span>Batal Input</span>
+      </button>
+      <button type="button" class="pab-dup-btn pab-dup-btn-keep" id="pabDupBigBtnKeep">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Tetap Input</span>
+      </button>
+    </div>
+    <div class="pab-dup-secondary">
+      <button type="button" class="pab-dup-edit-link" id="pabDupBigBtnEdit">Atau edit data lama yang sudah tersimpan &rarr;</button>
+    </div>
+  </div>
+</div>
+
+
+<script id="pab-dup-big-modal-js">
+(function () {
+  if (window.__pabDupBigModalReady) return;
+  window.__pabDupBigModalReady = true;
+
+  var lastShownKey = '';
+  var modal = document.getElementById('pabDupBigModal');
+  var infoBox = document.getElementById('pabDupBigInfo');
+  var btnKeep = document.getElementById('pabDupBigBtnKeep');
+  var btnCancel = document.getElementById('pabDupBigBtnCancel');
+  var btnEdit = document.getElementById('pabDupBigBtnEdit');
+
+  function escHtml(v) {
+    if (window.AppCore && typeof window.AppCore.esc === 'function') return window.AppCore.esc(v || '-');
+    return String(v || '-').replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function fmtDateSafe(d) {
+    if (window.AppCore && typeof window.AppCore.fmtDate === 'function') return window.AppCore.fmtDate(d);
+    return d || '-';
+  }
+
+  function hideDupBigModal(resetKey) {
+    if (modal) modal.classList.remove('show');
+    if (resetKey) lastShownKey = '';
+  }
+
+  window.__pabHideDupBigModal = hideDupBigModal;
+
+  window.__pabShowDupBigModal = function (hit, forceShow) {
+    if (!modal || !infoBox || !hit) return;
+    var key = String(hit.id || '') + '|' + String(hit.tanggal || '') + '|' + String(hit.norm || '') + '|' + String(hit.nama || '');
+    if (!forceShow && key === lastShownKey) return;
+    lastShownKey = key;
+
+    var tglJam = fmtDateSafe(hit.tanggal) + (hit.jam ? ' • ' + hit.jam : '');
+    infoBox.innerHTML =
+      '<div class="pab-dup-patient-head">'
+      + '<div class="pab-dup-patient-name">' + escHtml(hit.nama || '-') + '</div>'
+      + '<div class="pab-dup-patient-rm">RM ' + escHtml(hit.norm || '-') + '</div>'
+      + '</div>'
+      + '<div class="pab-dup-meta-grid">'
+      + '<div class="pab-dup-meta-item"><span>Tanggal &amp; Jam</span><strong>' + escHtml(tglJam) + '</strong></div>'
+      + '<div class="pab-dup-meta-item"><span>Jenis Anestesi</span><strong>' + escHtml(hit.anestesi || '-') + '</strong></div>'
+      + '<div class="pab-dup-meta-item span-2"><span>Tindakan Pembedahan</span><strong>' + escHtml(hit.tindakan || '-') + '</strong></div>'
+      + '<div class="pab-dup-meta-item"><span>DPJP Bedah</span><strong>' + escHtml(hit.dpjp || '-') + '</strong></div>'
+      + '<div class="pab-dup-meta-item"><span>Sifat / ASA</span><strong>' + escHtml((hit.sifat || 'Elektif') + (hit.asa ? ' • ASA ' + String(hit.asa).replace(/[^1-5]/g, '') : '')) + '</strong></div>'
+      + '</div>';
+
+    modal.classList.add('show');
+  };
+
+  if (btnKeep) {
+    btnKeep.addEventListener('click', function () {
+      hideDupBigModal(false);
+      var origKeep = document.getElementById('inp_btnDupKeep');
+      if (origKeep) origKeep.click();
+    });
+  }
+
+  if (btnCancel) {
+    btnCancel.addEventListener('click', function () {
+      hideDupBigModal(true);
+      var origCancel = document.getElementById('inp_btnDupCancel');
+      if (origCancel) origCancel.click();
+    });
+  }
+
+  if (btnEdit) {
+    btnEdit.addEventListener('click', function () {
+      hideDupBigModal(true);
+      var origEdit = document.getElementById('inp_btnDupEdit');
+      if (origEdit) origEdit.click();
+    });
+  }
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) hideDupBigModal(false);
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && modal.classList.contains('show')) {
+      hideDupBigModal(false);
+    }
+  });
 })();
 </script>
 
