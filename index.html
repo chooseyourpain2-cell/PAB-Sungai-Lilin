@@ -14954,6 +14954,11 @@ window.DosisMod = (function(){
   function beginPointer(x, y, target) {
     if (st.settling) return;
     if (isBlockedTarget(target)) return;
+    // Bebaskan zona gestur sistem OS Android/iOS (tepi bawah, kiri, kanan, atas)
+    // agar geser pindah aplikasi / Recent Apps / Back langsung mulus 1x slide
+    var vw = window.innerWidth || 360;
+    var vh = window.innerHeight || 640;
+    if (y >= vh - 76 || y <= 36 || x <= 28 || x >= vw - 28) return;
     st.startX = x;
     st.startY = y;
     st.lastX = x;
