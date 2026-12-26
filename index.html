@@ -12260,6 +12260,30 @@ html {
       return Object.entries(m).sort((a, b) => b[1] - a[1]);
     }
 
+    function countByPerson(rows, fn) {
+      const m = {};
+      const labelMap = {};
+      rows.forEach(r => {
+        const raw = String(fn(r) || '').trim();
+        if (!raw) return;
+        const parts = raw
+          .split(/\s*[;|\/&]\s*|\s+\+\s+|\s+dan\s+|,(?!\s*(?:S\.|A\.?Md|Am\.|Ns\.?|Ners|M\.(?:Kes|Kep|Tr|Si|Sc|H|M|Pd)|SST|SKM|Sp\.?|dr\.?))/i)
+          .map(x => x.trim())
+          .filter(Boolean);
+        const seenInRow = new Set();
+        parts.forEach(name => {
+          const norm = name.toLowerCase();
+          if (seenInRow.has(norm)) return;
+          seenInRow.add(norm);
+          if (!labelMap[norm]) labelMap[norm] = name;
+          m[norm] = (m[norm] || 0) + 1;
+        });
+      });
+      return Object.entries(m)
+        .map(([norm, cnt]) => [labelMap[norm], cnt])
+        .sort((a, b) => b[1] - a[1]);
+    }
+
     function miniTable(title, entries, total) {
       const denom = total || 1;
       const maxV = entries.length ? entries[0][1] : 1;
@@ -12684,7 +12708,7 @@ html {
       const ruangEntries = countBy(rows, r => r.ruang);
       const dpjpEntries = countBy(rows, r => r.dpjp);
       const dpjpAnesEntries = countBy(rows, r => r.dpjpAnes);
-      const penataEntries = countBy(rows, r => r.penata);
+      const penataEntries = countByPerson(rows, r => r.penata);
 
       const anesRows = rows.filter(r => r.anestesi && r.anestesi !== 'Lokal');
       const mutuAnesItems = AppCore.indAnes.map(ind => {
@@ -12700,8 +12724,8 @@ html {
 
       document.getElementById('beranda_charts').innerHTML =
         '<div class="bc-card span-2"><div class="bc-title">Tren Operasi per Bulan<span>' + rows.length + ' pasien</span></div>' + svgVerticalBarChart(months, mCounts, '#0284c7', 132) + '</div>'
-        + '<div class="bc-card"><div class="bc-title">Top 10 Tindakan Pembedahan<span>Jumlah &amp; %</span></div>' + svgHorizBarChart(txEntries.length ? toItems(txEntries, 22) : emptyItem, false) + '</div>'
         + '<div class="bc-card"><div class="bc-title">Tindakan / Jenis Anestesi<span>Donut Distribusi</span></div>' + svgDonutChart(anesEntries.length ? toItems(anesEntries, 18) : [], rows.length) + '</div>'
+        + '<div class="bc-card"><div class="bc-title">Top 10 Tindakan Pembedahan<span>Jumlah &amp; %</span></div>' + svgHorizBarChart(txEntries.length ? toItems(txEntries, 22) : emptyItem, false) + '</div>'
         + '<div class="bc-card"><div class="bc-title">Status Fisik ASA (1–5)<span>Distribusi pasien</span></div>' + svgVerticalBarChart(['ASA 1','ASA 2','ASA 3','ASA 4','ASA 5'], asaVals, ['#10b981','#0ea5e9','#f59e0b','#f97316','#ef4444'], 132) + '</div>'
         + '<div class="bc-card"><div class="bc-title">Jumlah Pasien per Penjamin<span>Proporsi Segmen</span></div>' + svgDualSegBar(pjEntries.length ? toItems(pjEntries, 18) : [], rows.length) + '</div>'
         + '<div class="bc-card"><div class="bc-title">Jumlah Pasien per Ruangan<span>Jumlah &amp; %</span></div>' + svgHorizBarChart(ruangEntries.length ? toItems(ruangEntries, 22) : emptyItem, false) + '</div>'
