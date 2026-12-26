@@ -8350,6 +8350,80 @@ html {
 }
 </style>
 
+
+<style id="pab-print-audit-upgrade-css">
+/* === A4 PRINT POLISH: PAGINATION, ZEBRA STRIPING & SIGNATURE ALIGNMENT === */
+.print-tbl thead {
+  display: table-header-group;
+}
+.print-tbl tfoot {
+  display: table-footer-group;
+}
+.print-tbl tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.print-tbl th, .print-tbl td {
+  border: 1px solid #94A3B8 !important;
+  padding: 3.5px 4.5px !important;
+  line-height: 1.3 !important;
+  vertical-align: top;
+}
+.print-tbl th {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+  border-bottom: 1.5px solid #0F172A !important;
+  font-weight: 800 !important;
+  vertical-align: middle;
+}
+.print-tbl tbody tr:nth-child(even) {
+  background: #F8FAFC;
+}
+.print-tbl-section-break {
+  margin: 10px 0 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #0F172A;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-left: 3px solid #0D9488;
+  padding-left: 6px;
+}
+.print-sigs-wrap {
+  margin-top: 14px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.print-sig-date {
+  text-align: right;
+  font-size: 9px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 6px;
+  padding-right: 14px;
+}
+.print-sigs-wrap .print-sigs {
+  margin-top: 4px !important;
+}
+@media print {
+  .print-tbl-section-break {
+    page-break-before: always;
+    break-before: page;
+    margin-top: 0;
+  }
+  .print-tbl tbody tr:nth-child(even) {
+    background: #F8FAFC !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-tbl th {
+    background: #E2E8F0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -11131,9 +11205,10 @@ html {
     const p = document.getElementById('activePrintPaper');
     if (!vp || !p) return;
     const avail = Math.max(260, vp.clientWidth - 20);
-    const pw = p.offsetWidth || 1122;
+    const pw = p.offsetWidth || p.scrollWidth || 1122;
     setZoom(avail < pw ? Math.max(0.25, avail / pw) : 1);
   }
+  window.__pabFitPrintZoom = fitZoom;
   function getAllRows() {
     try { return JSON.parse(safeStorage.get('pab_v1_laporan', '[]')); }
     catch (e) { return []; }
@@ -11332,17 +11407,20 @@ html {
       + (isAnes ? (anesMap['Konversi RA - GA'] || 0) : (inds.filter(x => x.type !== 'insiden').length ? (inds.reduce((acc, ind, idx) => ind.type === 'insiden' ? acc : acc + (rows.length ? (sums[idx]/rows.length)*100 : 0), 0) / inds.filter(x => x.type !== 'insiden').length).toFixed(1) + '%' : '0%'))
       + '</div></div></div>';
 
+    const _yrList = Array.from(new Set(rows.map(r => String(r.tanggal || '').slice(0, 4)).filter(Boolean))).sort();
+    const _yrTitle = _yrList.length === 1 ? _yrList[0] : (_yrList.length > 1 ? (_yrList[0] + '–' + _yrList[_yrList.length - 1]) : AppCore.todayISO().slice(0, 4));
+
     // 4 Charts right below Judul
     if (isAnes) {
       html += '<div class="print-charts-grid">'
-        + '<div class="print-chart-card"><div class="print-chart-title">Grafik 1. Tren Operasi Anestesi per Bulan (2026)</div>' + cMonthSVG + '</div>'
+        + '<div class="print-chart-card"><div class="print-chart-title">Grafik 1. Tren Operasi Anestesi per Bulan (' + _yrTitle + ')</div>' + cMonthSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 2. Distribusi Jenis Anestesi</div>' + cAnesSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 3. Distribusi Status Fisik ASA (1–5)</div>' + cAsaSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 4. Capaian Indikator Mutu Anestesi (A1–A7)</div>' + cMutuSVG + '</div>'
         + '</div>';
     } else {
       html += '<div class="print-charts-grid">'
-        + '<div class="print-chart-card"><div class="print-chart-title">Grafik 1. Tren Operasi Bedah per Bulan (2026)</div>' + cMonthSVG + '</div>'
+        + '<div class="print-chart-card"><div class="print-chart-title">Grafik 1. Tren Operasi Bedah per Bulan (' + _yrTitle + ')</div>' + cMonthSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 2. Sifat Operasi &amp; Unit Penjamin</div>' + cSifatPjSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 3. Distribusi Ruang Rawat Pasien</div>' + cRuangSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 4. Capaian Indikator Mutu Bedah (B1–B5)</div>' + cMutuSVG + '</div>'
@@ -11359,6 +11437,9 @@ html {
       + '</div>';
 
     // Data Table with exact user-requested columns
+    if (rows.length > 5 && !isExec) {
+      html += '<div class="print-tbl-section-break">Daftar Rincian Pasien (' + rows.length + ' Pasien)</div>';
+    }
     html += '<table class="print-tbl tbl-dense"><thead><tr>';
     if (isAnes) {
       html += '<th>No.</th>'
@@ -11438,11 +11519,13 @@ html {
     }
 
     html += '</tbody></table>';
-    html += '<div class="print-sigs">'
-      + '<div><div>DPJP Anestesi</div><div class="print-sig-space"></div><div><strong><u>dr. Ignasius Fernandy T, SpAn-TI</u></strong></div><div>&nbsp;</div></div>'
-      + '<div><div>Kepala Unit IBS</div><div class="print-sig-space"></div><div><strong><u>Ardi Dwi Saputra, S.Kep</u></strong></div><div>NIP. 19930123 202012 1 001</div></div>'
-      + '<div><div>DPJP Bedah</div><div class="print-sig-space"></div><div><strong><u>dr. Zulfikar Anwar, SpB</u></strong></div><div>&nbsp;</div></div>'
-      + '</div>';
+    html += '<div class="print-sigs-wrap">'
+      + '<div class="print-sig-date">Sungai Lilin, ' + today + '</div>'
+      + '<div class="print-sigs">'
+        + '<div><div>DPJP Anestesi</div><div class="print-sig-space"></div><div><strong><u>dr. Ignasius Fernandy T, SpAn-TI</u></strong></div><div>&nbsp;</div></div>'
+        + '<div><div>Kepala Unit IBS</div><div class="print-sig-space"></div><div><strong><u>Ardi Dwi Saputra, S.Kep</u></strong></div><div>NIP. 19930123 202012 1 001</div></div>'
+        + '<div><div>DPJP Bedah</div><div class="print-sig-space"></div><div><strong><u>dr. Zulfikar Anwar, SpB</u></strong></div><div>&nbsp;</div></div>'
+      + '</div></div>';
     return html;
   }
 
@@ -11559,7 +11642,7 @@ html {
           + '<div style="text-align:center;font-size:9px;margin-bottom:7px;color:#334155;">Periode: <strong>' + AppCore.esc(filterDesc || periodeStr) + '</strong> (' + periodeStr + ') &bull; Dicetak: ' + AppCore.fmtDate(AppCore.todayISO()) + ' &bull; Total: <strong>' + rows.length.toLocaleString('id-ID') + ' Pasien</strong></div>';
         const titleMarker = '<div style="text-align:center;font-size:11.5px;font-weight:900;';
         const ti = content.indexOf(titleMarker);
-        const sigMarker = '<div class="print-sigs">';
+        const sigMarker = '<div class="print-sigs-wrap">';
         const si = content.indexOf(sigMarker);
         if (ti > -1 && si > ti) {
           content = content.slice(0, ti) + cleanTitle + buildGrafikPrintSection(rows) + content.slice(si);
@@ -11567,7 +11650,7 @@ html {
       } else if (type === 'ringkasan') {
         const rows = Array.isArray(customRows) ? customRows : getAllRows();
         const tblMarker = '<table class="print-tbl tbl-dense">';
-        const sigMarker = '<div class="print-sigs">';
+        const sigMarker = '<div class="print-sigs-wrap">';
         const ti = content.indexOf(tblMarker);
         const si = content.indexOf(sigMarker);
         if (ti > -1 && si > ti) {
@@ -15530,21 +15613,36 @@ window.DosisMod = (function(){
       : (thn ? ('Tahun ' + thn) : 'Semua Periode'));
 
     const rsudImg = (document.querySelector('.brand-logo-wrap img') || {}).src || '';
-    const mubaMatch = (document.querySelector('script')?.textContent || '').match(/const oldMubaImg = '(data:image\/png;base64,[^']+)';/);
-    const mubaImg = mubaMatch ? mubaMatch[1] : '';
+    let mubaImg = '';
+    document.querySelectorAll('script').forEach(sc => {
+      if (mubaImg) return;
+      const m = (sc.textContent || '').match(/const oldMubaImg = '(data:image\/png;base64,[^']+)';/);
+      if (m) mubaImg = m[1];
+    });
 
-    // Build compact SVG bar chart for 12 indicators
-    const chartItems = sAnes.map((x, i) => ({ lbl: 'A' + (i + 1) + '. ' + x.ind.label.slice(0, 32), pct: x.pct, c: x.ind.type === 'insiden' ? '#F97316' : '#0284C7' }))
-      .concat(sBedah.map((x, i) => ({ lbl: 'B' + (i + 1) + '. ' + x.ind.label.slice(0, 32), pct: x.pct, c: x.ind.type === 'insiden' ? '#E11D48' : '#059669' })));
-    const chH = chartItems.length * 20 + 8;
-    let svg = '<svg viewBox="0 0 640 ' + chH + '" width="100%" style="display:block;margin:6px 0 8px;">';
+    // Build crisp SVG bar chart for 12 indicators with smart word-safe labels & 90% target guide
+    const trimLabel = (s, max) => {
+      const t = String(s || '').trim();
+      if (t.length <= max) return t;
+      const cut = t.slice(0, max);
+      const sp = cut.lastIndexOf(' ');
+      return (sp > max * 0.6 ? cut.slice(0, sp) : cut) + '…';
+    };
+    const chartItems = sAnes.map((x, i) => ({ lbl: 'A' + (i + 1) + '. ' + trimLabel(x.ind.label, 42), pct: x.pct, c: x.ind.type === 'insiden' ? '#F97316' : '#0284C7' }))
+      .concat(sBedah.map((x, i) => ({ lbl: 'B' + (i + 1) + '. ' + trimLabel(x.ind.label, 42), pct: x.pct, c: x.ind.type === 'insiden' ? '#E11D48' : '#059669' })));
+    const chH = chartItems.length * 20 + 18;
+    const barX = 315, barW = 295;
+    const target90X = Math.round(barX + 0.9 * barW);
+    let svg = '<svg viewBox="0 0 670 ' + chH + '" width="100%" style="display:block;margin:6px 0 8px;">';
+    svg += '<line x1="' + target90X + '" y1="0" x2="' + target90X + '" y2="' + (chH - 12) + '" stroke="#0D9488" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>';
+    svg += '<text x="' + (target90X - 2) + '" y="' + (chH - 2) + '" text-anchor="end" font-size="8" fill="#0F766E" font-weight="700">Target 90%</text>';
     chartItems.forEach((it, idx) => {
       const y = idx * 20 + 3;
-      const w = Math.max(2, Math.round((it.pct / 100) * 320));
-      svg += '<text x="2" y="' + (y + 11) + '" font-size="9.5" fill="#1E293B" font-weight="700">' + AppCore.esc(it.lbl) + '</text>';
-      svg += '<rect x="260" y="' + (y + 2) + '" width="320" height="11" rx="3" fill="#F1F5F9"/>';
-      svg += '<rect x="260" y="' + (y + 2) + '" width="' + w + '" height="11" rx="3" fill="' + it.c + '"/>';
-      svg += '<text x="588" y="' + (y + 11) + '" font-size="9.5" fill="#0F172A" font-weight="800">' + it.pct.toFixed(1) + '%</text>';
+      const w = Math.max(2, Math.round((it.pct / 100) * barW));
+      svg += '<text x="2" y="' + (y + 11) + '" font-size="9.2" fill="#1E293B" font-weight="700">' + AppCore.esc(it.lbl) + '</text>';
+      svg += '<rect x="' + barX + '" y="' + (y + 2) + '" width="' + barW + '" height="11" rx="3" fill="#F1F5F9"/>';
+      svg += '<rect x="' + barX + '" y="' + (y + 2) + '" width="' + w + '" height="11" rx="3" fill="' + it.c + '"/>';
+      svg += '<text x="' + (barX + barW + 8) + '" y="' + (y + 11) + '" font-size="9.5" fill="#0F172A" font-weight="800">' + it.pct.toFixed(1) + '%</text>';
     });
     svg += '</svg>';
 
@@ -15612,9 +15710,13 @@ window.DosisMod = (function(){
         + '<th class="num" style="width:52px;">Jam</th>'
         + '<th class="num" style="width:70px;">Anestesi</th>'
       + '</tr></thead><tbody>' + ptRowsHtml + '</tbody></table>'
-      + '<div class="mutu-a4-ttd">'
-        + '<div>Mengetahui,<br>Kepala Instalasi Bedah Sentral<br><br><br><br><strong>___________________________</strong></div>'
-        + '<div>Sungai Lilin, ' + AppCore.esc(todayStr) + '<br>Penanggung Jawab Mutu PAB<br><br><br><br><strong>___________________________</strong></div>'
+      + '<div class="print-sigs-wrap" style="margin-top:14px;">'
+        + '<div class="print-sig-date">Sungai Lilin, ' + AppCore.esc(todayStr) + '</div>'
+        + '<div class="print-sigs">'
+          + '<div><div>DPJP Anestesi</div><div class="print-sig-space"></div><div><strong><u>dr. Ignasius Fernandy T, SpAn-TI</u></strong></div><div>&nbsp;</div></div>'
+          + '<div><div>Kepala Unit IBS</div><div class="print-sig-space"></div><div><strong><u>Ardi Dwi Saputra, S.Kep</u></strong></div><div>NIP. 19930123 202012 1 001</div></div>'
+          + '<div><div>DPJP Bedah</div><div class="print-sig-space"></div><div><strong><u>dr. Zulfikar Anwar, SpB</u></strong></div><div>&nbsp;</div></div>'
+        + '</div>'
       + '</div>'
     + '</div>';
 
@@ -15628,13 +15730,9 @@ window.DosisMod = (function(){
     if (modal) modal.classList.add('open');
 
     setTimeout(() => {
-      const avail = Math.max(260, (vp ? vp.clientWidth : 600) - 24);
-      const pw = 794; // A4 210mm ~ 794px
-      const z = avail < pw ? Math.max(0.4, avail / pw) : 0.92;
-      const paper = document.getElementById('activePrintPaper');
-      if (paper) paper.style.transform = 'scale(' + z + ')';
-      const lbl = document.getElementById('printZoomLabel');
-      if (lbl) lbl.textContent = Math.round(z * 100) + '%';
+      if (typeof window.__pabFitPrintZoom === 'function') {
+        window.__pabFitPrintZoom();
+      }
     }, 45);
   }
 
