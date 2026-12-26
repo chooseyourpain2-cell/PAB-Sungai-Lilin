@@ -998,7 +998,7 @@ body.preview-mobile .cmd-go { width: 100%; justify-content: center; }
 .print-logo-slot img {
   max-height: 54px; max-width: 64px; width: auto; height: auto; object-fit: contain; display: block;
 }
-.print-tbl { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 8.5px; }
+.print-tbl { width: 100%; max-width: 100%; box-sizing: border-box; border-collapse: collapse; border: 1px solid #1f2937; margin-top: 6px; font-size: 8.5px; }
 .print-tbl th, .print-tbl td { border: 1px solid #1f2937; padding: 3px 4px; }
 .print-tbl th { background: #E5E7EB; font-weight: 700; text-align: center; }
 .print-sigs {
@@ -1192,6 +1192,35 @@ body.preview-mobile .cmd-go { width: 100%; justify-content: center; }
 .print-exec-tbl th, .print-exec-tbl td { border: 1px solid #cbd5e1; padding: 2px 4px; }
 .print-exec-tbl th { background: #e2e8f0; font-weight: 800; text-align: left; }
 .print-exec-tbl td.num, .print-exec-tbl th.num { text-align: right; }
+.print-dpjp-sec-hdr {
+  margin-top: 8px; margin-bottom: 4px; padding: 3px 7px;
+  background: #0f172a; color: #ffffff; border-radius: 4px;
+  font-size: 8px; font-weight: 800; letter-spacing: 0.25px;
+  text-transform: uppercase; display: flex; justify-content: space-between; align-items: center;
+}
+.print-dpjp-detail-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 4px;
+}
+.print-dpjp-detail-grid.single-col { grid-template-columns: 1fr; }
+.print-dpjp-card {
+  border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px 6px; background: #ffffff;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.print-dpjp-card-hdr {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  font-size: 7.8px; font-weight: 800; color: #0f172a;
+  padding-bottom: 3px; margin-bottom: 4px; border-bottom: 1.5px solid #0f172a;
+}
+.print-dpjp-badge {
+  background: #e2e8f0; color: #0f172a; border-radius: 999px;
+  padding: 1px 6px; font-size: 6.8px; font-weight: 800; white-space: nowrap;
+}
+.print-dpjp-tbl { width: 100%; border-collapse: collapse; font-size: 6.8px; }
+.print-dpjp-tbl th, .print-dpjp-tbl td { border: 1px solid #cbd5e1; padding: 2px 3.5px; }
+.print-dpjp-tbl th { background: #e2e8f0; color: #0f172a; font-weight: 800; text-align: left; }
+.print-dpjp-tbl th.num, .print-dpjp-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.print-dpjp-tbl th.ctr, .print-dpjp-tbl td.ctr { text-align: center; }
+.print-dpjp-tbl tfoot td { background: #f1f5f9; font-weight: 800; color: #0f172a; border-top: 1.5px solid #64748b; }
 .active-filter-chip {
   display: inline-flex; align-items: center; gap: 5px;
   background: var(--p-lav-soft); color: var(--p-lav-ink); border: 1px solid var(--p-lav);
@@ -4615,7 +4644,7 @@ body.pab-auth-locked {
   position: absolute;
   top: calc(100% + 7px);
   right: 0;
-  min-width: 224px;
+  min-width: 256px;
   padding: 6px;
   border-radius: 16px;
   background: rgba(255,255,255,0.98);
@@ -8766,9 +8795,38 @@ html {
     max-width: 100% !important;
     box-sizing: border-box !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 0 1.5mm !important;
     box-shadow: none !important;
     transform: none !important;
+  }
+  #printStageRoot .print-tbl,
+  #printStageRoot .print-exec-tbl,
+  #printStageRoot .print-dpjp-tbl,
+  #printStageRoot .mutu-a4-tbl {
+    width: calc(100% - 1px) !important;
+    max-width: calc(100% - 1px) !important;
+    box-sizing: border-box !important;
+    border-collapse: collapse !important;
+    border: 1px solid #1f2937 !important;
+  }
+  #printStageRoot .print-tbl.tbl-dense {
+    font-size: 6.4px !important;
+  }
+  #printStageRoot .print-tbl.tbl-dense th,
+  #printStageRoot .print-tbl.tbl-dense td {
+    padding: 2px 2.2px !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+  #printStageRoot .print-tbl th:last-child,
+  #printStageRoot .print-tbl td:last-child,
+  #printStageRoot .print-exec-tbl th:last-child,
+  #printStageRoot .print-exec-tbl td:last-child,
+  #printStageRoot .print-dpjp-tbl th:last-child,
+  #printStageRoot .print-dpjp-tbl td:last-child,
+  #printStageRoot .mutu-a4-tbl th:last-child,
+  #printStageRoot .mutu-a4-tbl td:last-child {
+    border-right: 1px solid #1f2937 !important;
   }
   #printStageRoot .print-kop {
     grid-template-columns: 64px 1fr 64px !important;
@@ -9569,7 +9627,7 @@ html {
               <div class="dp-print-dropdown" id="dp_printDropdown" role="menu">
                 <button type="button" class="dp-print-item" data-pasienprint="ringkasan" role="menuitem">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
-                  <span>Ringkasan &amp; Grafik</span>
+                  <span style="line-height:1.25;">Hanya Grafik Pelayanan Anestesi dan Bedah</span>
                 </button>
                 <button type="button" class="dp-print-item" data-pasienprint="anestesi" role="menuitem">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
@@ -11907,6 +11965,42 @@ html {
     return out;
   }
 
+  function svgPrintCircleChart(items, totalCount) {
+    const w = 500, h = 148;
+    const cx = 76, cy = 74, r = 50, sw = 20;
+    const circ = 2 * Math.PI * r;
+    const sum = totalCount || items.reduce((a, b) => a + (b.value || 0), 0) || 0;
+    let out = '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img">';
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#e2e8f0" stroke-width="' + sw + '"/>';
+    if (sum > 0 && items.length) {
+      let acc = 0;
+      items.forEach(it => {
+        const seg = (it.value / sum) * circ;
+        const dashOffset = -acc;
+        out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + it.color + '" stroke-width="' + sw + '" stroke-dasharray="' + seg.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + dashOffset.toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+        acc += seg;
+      });
+    }
+    out += '<text x="' + cx + '" y="' + (cy - 1) + '" font-size="20" font-weight="900" fill="#0f172a" text-anchor="middle">' + sum + '</text>';
+    out += '<text x="' + cx + '" y="' + (cy + 13) + '" font-size="8.2" font-weight="700" fill="#64748b" text-anchor="middle">Total Pasien</text>';
+    if (!items.length || sum === 0) {
+      out += '<text x="154" y="' + (cy + 3) + '" font-size="9.5" fill="#94a3b8">Belum ada data dokter bedah</text>';
+    } else {
+      const shown = items.slice(0, 7);
+      const rowH = Math.min(20, Math.max(16, Math.floor((h - 14) / shown.length)));
+      const startY = Math.max(14, Math.round((h - shown.length * rowH) / 2) + 10);
+      shown.forEach((it, idx) => {
+        const y = startY + idx * rowH;
+        const lbl = it.label.length > 29 ? it.label.slice(0, 28) + '…' : it.label;
+        out += '<circle cx="156" cy="' + (y - 3) + '" r="4.2" fill="' + it.color + '"/>';
+        out += '<text x="166" y="' + y + '" font-size="8.6" font-weight="700" fill="#1e293b">' + AppCore.esc(lbl) + '</text>';
+        out += '<text x="492" y="' + y + '" font-size="8.6" font-weight="800" fill="#0f172a" text-anchor="end">' + AppCore.esc(it.text) + '</text>';
+      });
+    }
+    out += '</svg>';
+    return out;
+  }
+
   function buildReportHTML(type, customRows, filterDesc) {
     const isAnes = type === 'anestesi';
     const all = Array.isArray(customRows) ? customRows : getAllRows();
@@ -11914,7 +12008,7 @@ html {
     const rows = isAnes ? all.filter(r => r.anestesi && r.anestesi !== 'Lokal') : all;
     const inds = isAnes ? AppCore.indAnes : AppCore.indBedah;
     const today = AppCore.fmtDate(AppCore.todayISO());
-    const judul = isExec ? 'RINGKASAN EKSEKUTIF &amp; GRAFIK PELAYANAN ANESTESI DAN BEDAH (PAB)' : (isAnes ? 'LAPORAN PELAYANAN ANESTESI DAN MUTU KESELAMATAN PASIEN' : 'LAPORAN PELAYANAN BEDAH DAN MUTU KESELAMATAN PASIEN');
+    const judul = isExec ? 'HANYA GRAFIK PELAYANAN ANESTESI DAN BEDAH' : (isAnes ? 'LAPORAN PELAYANAN ANESTESI DAN MUTU KESELAMATAN PASIEN' : 'LAPORAN PELAYANAN BEDAH DAN MUTU KESELAMATAN PASIEN');
 
     // Extract left Muba logo directly from backup reference
     const mubaLogoMatch = document.querySelector('#printStageRoot');
@@ -11927,6 +12021,8 @@ html {
     const asaMap = { '1':0, '2':0, '3':0, '4':0, '5':0 };
     const penjaminMap = {};
     const ruangMap = {};
+    const dpjpMap = {};
+    const tindakanMap = {};
     let nElektif = 0, nEmer = 0, nBpjs = 0, nUmum = 0;
 
     rows.forEach(r => {
@@ -11945,6 +12041,10 @@ html {
       if (pj === 'Umum') nUmum++;
       const rg = r.ruang || 'Tidak Tercatat';
       ruangMap[rg] = (ruangMap[rg] || 0) + 1;
+      const dp = String(r.dpjp || '').trim() || 'Tidak Tercatat';
+      dpjpMap[dp] = (dpjpMap[dp] || 0) + 1;
+      const tx = String(r.tindakan || '').trim() || 'Tidak Tercatat';
+      tindakanMap[tx] = (tindakanMap[tx] || 0) + 1;
     });
 
     const sums = inds.map(() => 0);
@@ -11995,6 +12095,21 @@ html {
       label: k.length > 20 ? k.slice(0, 19) + '…' : k, value: v, text: v + ' (' + pct(v) + ')', color: palette[i % palette.length]
     }));
     const cRuangSVG = svgHorizBarChart(ruangItems, false);
+
+    const dpjpSorted = Object.entries(dpjpMap).sort((a, b) => b[1] - a[1]);
+    const dpjpItems = dpjpSorted.slice(0, 6).map(([k, v], i) => ({
+      label: k, value: v, text: v + ' (' + pct(v) + ')', color: palette[i % palette.length]
+    }));
+    if (dpjpSorted.length > 6) {
+      const restVal = dpjpSorted.slice(6).reduce((acc, [, v]) => acc + v, 0);
+      dpjpItems.push({ label: 'Dokter Lainnya', value: restVal, text: restVal + ' (' + pct(restVal) + ')', color: '#94a3b8' });
+    }
+    const cDpjpCircleSVG = svgPrintCircleChart(dpjpItems, rows.length);
+
+    const jenisOpItems = Object.entries(tindakanMap).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k, v], i) => ({
+      label: k.length > 22 ? k.slice(0, 21) + '…' : k, value: v, text: v + ' (' + pct(v) + ')', color: palette[i % palette.length]
+    }));
+    const cJenisOpSVG = svgHorizBarChart(jenisOpItems.length ? jenisOpItems : [{ label: 'Belum ada data', value: 0, text: '0 (0%)', color: '#cbd5e1' }], false);
 
     const mutuShort = {
       a1: 'Assesment Pra Anes.',
@@ -12060,8 +12175,8 @@ html {
         + '</div>';
     } else {
       html += '<div class="print-charts-grid print-charts-3col">'
-        + '<div class="print-chart-card"><div class="print-chart-title">Grafik 1. Sifat Operasi &amp; Unit Penjamin</div>' + cSifatPjSVG + '</div>'
-        + '<div class="print-chart-card"><div class="print-chart-title">Grafik 2. Distribusi Ruang Rawat Pasien</div>' + cRuangSVG + '</div>'
+        + '<div class="print-chart-card"><div class="print-chart-title">Grafik 1. Jumlah Pasien per Dokter Bedah</div>' + cDpjpCircleSVG + '</div>'
+        + '<div class="print-chart-card"><div class="print-chart-title">Grafik 2. Distribusi Jenis Operasi</div>' + cJenisOpSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 3. Capaian Indikator Mutu Bedah</div>' + cMutuSVG + '</div>'
         + '</div>';
     }
@@ -12177,9 +12292,9 @@ html {
     html += '<div class="print-sigs-wrap">'
       + '<div class="print-sig-date">Sungai Lilin, ' + today + '</div>'
       + '<div class="print-sigs">'
-        + '<div><div>DPJP Anestesi</div><div class="print-sig-space"></div><div><strong><u>dr. Ignasius Fernandy T, SpAn-TI</u></strong></div><div>&nbsp;</div></div>'
+        + '<div><div>DPJP Anestesi</div><div class="print-sig-space"></div><div><strong><u>dr. Ignasius Fernandy T, SpAn-TI</u></strong></div><div>NIP. 19830428 201412 1 001</div></div>'
         + '<div><div>Kepala Unit IBS</div><div class="print-sig-space"></div><div><strong><u>Ardi Dwi Saputra, S.Kep</u></strong></div><div>NIP. 19930123 202012 1 001</div></div>'
-        + '<div><div>DPJP Bedah</div><div class="print-sig-space"></div><div><strong><u>dr. Zulfikar Anwar, SpB</u></strong></div><div>&nbsp;</div></div>'
+        + '<div><div>DPJP Bedah</div><div class="print-sig-space"></div><div><strong><u>dr. Zulfikar Anwar, SpB</u></strong></div><div>NIP. 19720101 200604 1 016</div></div>'
       + '</div></div>';
     return html;
   }
@@ -12224,7 +12339,86 @@ html {
       + makeTbl('Pasien per Unit Penjamin (BPJS/Umum/Lainnya)', countBy(r => r.penjamin || 'BPJS'))
       + makeTbl('Pasien per Ruangan', countBy(r => r.ruang))
       + makeTbl('Pasien per Jenis Anestesi', countBy(r => r.anestesi))
+      + '</div>'
+      + buildDpjpBedahDetailHTML(rows);
+  }
+
+  function buildDpjpBedahDetailHTML(rows) {
+    const isAnesDoc = (name) => /sp\.?\s*an\b|anestesi|fernandy/i.test(String(name || ''));
+    const extraPjCanon = {};
+    const extraPjCounts = {};
+    const dpjpGroups = {};
+
+    (rows || []).forEach(r => {
+      const dp = String(r.dpjp || '').trim();
+      if (!dp || isAnesDoc(dp)) return;
+
+      const rawPj = String(r.penjamin || 'BPJS').trim() || 'BPJS';
+      const pjLow = rawPj.toLowerCase();
+      let pjKey;
+      if (pjLow === 'umum') {
+        pjKey = 'Umum';
+      } else if (pjLow === 'bpjs') {
+        pjKey = 'BPJS';
+      } else {
+        if (!extraPjCanon[pjLow]) extraPjCanon[pjLow] = rawPj;
+        pjKey = extraPjCanon[pjLow];
+        extraPjCounts[pjKey] = (extraPjCounts[pjKey] || 0) + 1;
+      }
+
+      if (!dpjpGroups[dp]) {
+        dpjpGroups[dp] = { nama: dp, total: 0, colTotals: {}, tindakan: {} };
+      }
+      const grp = dpjpGroups[dp];
+      grp.total++;
+      grp.colTotals[pjKey] = (grp.colTotals[pjKey] || 0) + 1;
+
+      const tx = String(r.tindakan || '').trim() || 'Tidak Tercatat';
+      if (!grp.tindakan[tx]) grp.tindakan[tx] = { nama: tx, total: 0, pj: {} };
+      grp.tindakan[tx].total++;
+      grp.tindakan[tx].pj[pjKey] = (grp.tindakan[tx].pj[pjKey] || 0) + 1;
+    });
+
+    const extraCols = Object.keys(extraPjCounts).sort((a, b) => (extraPjCounts[b] - extraPjCounts[a]) || a.localeCompare(b, 'id'));
+    const pjCols = ['Umum', 'BPJS'].concat(extraCols);
+    const dpjpList = Object.values(dpjpGroups).sort((a, b) => (b.total - a.total) || a.nama.localeCompare(b.nama, 'id'));
+
+    const secHdr = '<div class="print-dpjp-sec-hdr">'
+      + '<span>Rincian Jenis Tindakan &amp; Penjamin per Dokter Bedah (DPJP Bedah)</span>'
+      + '<span>' + dpjpList.length + ' Dokter Bedah &bull; Penjamin: ' + pjCols.map(c => AppCore.esc(c)).join(', ') + '</span>'
       + '</div>';
+
+    if (!dpjpList.length) {
+      return secHdr + '<div class="print-dpjp-card" style="text-align:center;color:#64748b;font-size:7.5px;padding:8px;">Belum ada data Dokter Bedah pada periode/filter ini.</div>';
+    }
+
+    const thPj = pjCols.map(c => '<th class="num">' + AppCore.esc(c) + '</th>').join('');
+    const cards = dpjpList.map(grp => {
+      const txList = Object.values(grp.tindakan).sort((a, b) => (b.total - a.total) || a.nama.localeCompare(b.nama, 'id'));
+      const tbody = txList.map((tx, idx) => {
+        const tdsPj = pjCols.map(c => '<td class="num">' + (tx.pj[c] || 0) + '</td>').join('');
+        return '<tr>'
+          + '<td class="ctr">' + (idx + 1) + '</td>'
+          + '<td>' + AppCore.esc(tx.nama) + '</td>'
+          + tdsPj
+          + '<td class="num"><strong>' + tx.total + '</strong></td>'
+          + '</tr>';
+      }).join('');
+      const tfootPj = pjCols.map(c => '<td class="num">' + (grp.colTotals[c] || 0) + '</td>').join('');
+      return '<div class="print-dpjp-card">'
+        + '<div class="print-dpjp-card-hdr">'
+        + '<span>' + AppCore.esc(grp.nama) + '</span>'
+        + '<span class="print-dpjp-badge">Total: ' + grp.total + ' Pasien</span>'
+        + '</div>'
+        + '<table class="print-dpjp-tbl">'
+        + '<thead><tr><th class="ctr" style="width:20px;">No</th><th>Jenis Tindakan</th>' + thPj + '<th class="num">Total</th></tr></thead>'
+        + '<tbody>' + tbody + '</tbody>'
+        + '<tfoot><tr><td colspan="2" style="text-align:right;">Total Pasien Keseluruhan</td>' + tfootPj + '<td class="num">' + grp.total + '</td></tr></tfoot>'
+        + '</table>'
+        + '</div>';
+    }).join('');
+
+    return secHdr + '<div class="print-dpjp-detail-grid' + (dpjpList.length === 1 ? ' single-col' : '') + '">' + cards + '</div>';
   }
 
   function buildGrafikPrintSection(rows) {
@@ -12281,10 +12475,19 @@ html {
     open(type, customRows, filterDesc) {
       const dyn = document.getElementById('dynamicPageStyle');
       if (dyn) dyn.textContent = '@page { size: A4 landscape; margin: 8mm; }';
+      const _pdfTitleMap = {
+        ringkasan: 'Hanya Grafik Pelayanan Anestesi dan Bedah',
+        grafik: 'Hanya Grafik Pelayanan Anestesi dan Bedah',
+        anestesi: 'Laporan Pelayanan Anestesi dan Mutu Keselamatan Pasien',
+        bedah: 'Laporan Pelayanan Bedah dan Mutu Keselamatan Pasien'
+      };
+      window.__pabOrigDocTitle = window.__pabOrigDocTitle || document.title;
+      window.__pabPrintDocTitle = _pdfTitleMap[type] || window.__pabOrigDocTitle;
+      document.title = window.__pabPrintDocTitle;
       document.getElementById('printModalTitle').textContent = type === 'grafik'
-        ? 'Pratinjau Grafik Laporan Pelayanan Anestesi & Bedah (A4 Landscape)'
+        ? 'Pratinjau Hanya Grafik Pelayanan Anestesi dan Bedah (A4 Landscape)'
         : (type === 'ringkasan'
-          ? 'Pratinjau Ringkasan Eksekutif & Grafik Beranda (A4 Landscape)'
+          ? 'Pratinjau Hanya Grafik Pelayanan Anestesi dan Bedah (A4 Landscape)'
           : (type === 'anestesi'
             ? 'Pratinjau Laporan Pelayanan Anestesi (A4 Landscape)'
             : 'Pratinjau Laporan Pelayanan Bedah (A4 Landscape)'));
@@ -12877,7 +13080,7 @@ html {
     const b = e.target.closest('[data-printreport]');
     if (b) PrintMod.open(b.getAttribute('data-printreport'));
   });
-  document.getElementById('btnPrintClose').onclick = () => document.getElementById('printPreviewModal').classList.remove('open');
+  document.getElementById('btnPrintClose').onclick = () => { document.getElementById('printPreviewModal').classList.remove('open'); if (window.__pabOrigDocTitle) document.title = window.__pabOrigDocTitle; };
   document.getElementById('btnPrintZoomOut').onclick = () => setZoom(curZoom - 0.15);
   document.getElementById('btnPrintZoomIn').onclick = () => setZoom(curZoom + 0.15);
   document.getElementById('btnPrintZoomFit').onclick = fitZoom;
@@ -12914,7 +13117,7 @@ html {
   if (_vpObsTarget && typeof MutationObserver !== 'undefined') {
     new MutationObserver(() => { syncPrintStage(); }).observe(_vpObsTarget, { childList: true });
   }
-  window.addEventListener('beforeprint', () => { syncPrintStage(); });
+  window.addEventListener('beforeprint', () => { if (window.__pabPrintDocTitle && document.getElementById('printPreviewModal')?.classList.contains('open')) document.title = window.__pabPrintDocTitle; syncPrintStage(); });
   window.addEventListener('afterprint', () => { document.body.classList.remove('pab-is-printing'); });
 
   document.getElementById('btnPrintExec').onclick = () => {
@@ -16470,9 +16673,9 @@ window.DosisMod = (function(){
       + '<div class="print-sigs-wrap" style="margin-top:14px;">'
         + '<div class="print-sig-date">Sungai Lilin, ' + AppCore.esc(todayStr) + '</div>'
         + '<div class="print-sigs">'
-          + '<div><div>DPJP Anestesi</div><div class="print-sig-space"></div><div><strong><u>dr. Ignasius Fernandy T, SpAn-TI</u></strong></div><div>&nbsp;</div></div>'
+          + '<div><div>DPJP Anestesi</div><div class="print-sig-space"></div><div><strong><u>dr. Ignasius Fernandy T, SpAn-TI</u></strong></div><div>NIP. 19830428 201412 1 001</div></div>'
           + '<div><div>Kepala Unit IBS</div><div class="print-sig-space"></div><div><strong><u>Ardi Dwi Saputra, S.Kep</u></strong></div><div>NIP. 19930123 202012 1 001</div></div>'
-          + '<div><div>DPJP Bedah</div><div class="print-sig-space"></div><div><strong><u>dr. Zulfikar Anwar, SpB</u></strong></div><div>&nbsp;</div></div>'
+          + '<div><div>DPJP Bedah</div><div class="print-sig-space"></div><div><strong><u>dr. Zulfikar Anwar, SpB</u></strong></div><div>NIP. 19720101 200604 1 016</div></div>'
         + '</div>'
       + '</div>'
     + '</div>';
