@@ -4,7 +4,7 @@
   "description": "Aplikasi Laporan Pelayanan Anestesi & Bedah, Hitung Dosis Obat Anestesi, Data Pasien, dan Mutu RSUD Sungai Lilin (Offline-Ready).",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "any",
   "background_color": "#E0F2FE",
   "theme_color": "#E0F2FE",
@@ -30,7 +30,7 @@
     }
   ],
   "display_override": [
-    "fullscreen",
-    "standalone"
+    "standalone",
+    "minimal-ui"
   ]
 }

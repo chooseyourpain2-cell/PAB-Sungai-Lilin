@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pab-rsud-sungai-lilin-v2';
+const CACHE_NAME = 'pab-rsud-sungai-lilin-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -34,15 +34,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate') {
+  // Network-first for navigation & manifest.json so theme/manifest updates never stick in cache
+  if (req.mode === 'navigate' || url.pathname.endsWith('/manifest.json') || url.pathname.endsWith('manifest.json')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            const cacheKey = req.mode === 'navigate' ? './index.html' : './manifest.json';
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req.mode === 'navigate' ? './index.html' : './manifest.json'))
     );
     return;
   }
