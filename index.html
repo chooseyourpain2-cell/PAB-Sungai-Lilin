@@ -9627,7 +9627,7 @@ html {
               <div class="dp-print-dropdown" id="dp_printDropdown" role="menu">
                 <button type="button" class="dp-print-item" data-pasienprint="ringkasan" role="menuitem">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
-                  <span style="line-height:1.25;">Hanya Grafik Pelayanan Anestesi dan Bedah</span>
+                  <span style="line-height:1.25;">Grafik dan Rekapan Pelayanan Anestesi dan Bedah</span>
                 </button>
                 <button type="button" class="dp-print-item" data-pasienprint="anestesi" role="menuitem">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
@@ -12008,7 +12008,7 @@ html {
     const rows = isAnes ? all.filter(r => r.anestesi && r.anestesi !== 'Lokal') : all;
     const inds = isAnes ? AppCore.indAnes : AppCore.indBedah;
     const today = AppCore.fmtDate(AppCore.todayISO());
-    const judul = isExec ? 'HANYA GRAFIK PELAYANAN ANESTESI DAN BEDAH' : (isAnes ? 'LAPORAN PELAYANAN ANESTESI DAN MUTU KESELAMATAN PASIEN' : 'LAPORAN PELAYANAN BEDAH DAN MUTU KESELAMATAN PASIEN');
+    const judul = isExec ? 'GRAFIK DAN REKAPAN PELAYANAN ANESTESI DAN BEDAH' : (isAnes ? 'LAPORAN PELAYANAN ANESTESI DAN MUTU KESELAMATAN PASIEN' : 'LAPORAN PELAYANAN BEDAH DAN MUTU KESELAMATAN PASIEN');
 
     // Extract left Muba logo directly from backup reference
     const mubaLogoMatch = document.querySelector('#printStageRoot');
@@ -12150,9 +12150,8 @@ html {
       + '</div>'
       + '<div class="print-logo-slot"><img src="' + LOGO_RSUD_ICON_ONLY + '" alt="Logo RSUD Sungai Lilin"></div>'
       + '</div>'
-      + '<div style="text-align:center;font-size:11.5px;font-weight:900;margin-bottom:2px;letter-spacing:0.2px;">' + judul + '</div>'
-      + '<div style="text-align:center;font-size:8.5px;margin-bottom:5px;color:#334155;">Periode: <strong>' + periode + '</strong> &bull; Dicetak: ' + today + ' &bull; Total Data: <strong>' + rows.length + ' Pasien</strong>' + (filterDesc ? ' &bull; Filter: <strong>' + AppCore.esc(filterDesc) + '</strong>' : '')
-      + (isAnes ? ' (Tindakan Lokal otomatis dikecualikan)' : ' (Termasuk Tindakan Lokal)') + '</div>';
+      + '<div style="text-align:center;font-size:11.5px;font-weight:900;margin-bottom:1px;letter-spacing:0.2px;">' + judul + '</div>'
+      + '<div style="text-align:center;font-size:11.5px;font-weight:900;margin-bottom:6px;letter-spacing:0.2px;">PERIODE ' + periode + '</div>';
 
     // KPI Strip
     html += '<div class="print-kpi-strip">'
@@ -12476,8 +12475,8 @@ html {
       const dyn = document.getElementById('dynamicPageStyle');
       if (dyn) dyn.textContent = '@page { size: A4 landscape; margin: 8mm; }';
       const _pdfTitleMap = {
-        ringkasan: 'Hanya Grafik Pelayanan Anestesi dan Bedah',
-        grafik: 'Hanya Grafik Pelayanan Anestesi dan Bedah',
+        ringkasan: 'Grafik dan Rekapan Pelayanan Anestesi dan Bedah',
+        grafik: 'Grafik dan Rekapan Pelayanan Anestesi dan Bedah',
         anestesi: 'Laporan Pelayanan Anestesi dan Mutu Keselamatan Pasien',
         bedah: 'Laporan Pelayanan Bedah dan Mutu Keselamatan Pasien'
       };
@@ -12485,9 +12484,9 @@ html {
       window.__pabPrintDocTitle = _pdfTitleMap[type] || window.__pabOrigDocTitle;
       document.title = window.__pabPrintDocTitle;
       document.getElementById('printModalTitle').textContent = type === 'grafik'
-        ? 'Pratinjau Hanya Grafik Pelayanan Anestesi dan Bedah (A4 Landscape)'
+        ? 'Pratinjau Grafik dan Rekapan Pelayanan Anestesi dan Bedah (A4 Landscape)'
         : (type === 'ringkasan'
-          ? 'Pratinjau Hanya Grafik Pelayanan Anestesi dan Bedah (A4 Landscape)'
+          ? 'Pratinjau Grafik dan Rekapan Pelayanan Anestesi dan Bedah (A4 Landscape)'
           : (type === 'anestesi'
             ? 'Pratinjau Laporan Pelayanan Anestesi (A4 Landscape)'
             : 'Pratinjau Laporan Pelayanan Bedah (A4 Landscape)'));
@@ -12496,8 +12495,8 @@ html {
         const rows = Array.isArray(customRows) ? customRows : getAllRows();
         const dates = rows.map(r => r.tanggal).filter(Boolean).sort();
         const periodeStr = dates.length ? (AppCore.fmtDate(dates[0]) + ' s/d ' + AppCore.fmtDate(dates[dates.length - 1])) : '-';
-        const cleanTitle = '<div style="text-align:center;font-size:12.5px;font-weight:900;margin-bottom:2px;letter-spacing:0.3px;text-transform:uppercase;">Grafik Kinerja dan Mutu &bull; Pelayanan Anestesi dan Bedah</div>'
-          + '<div style="text-align:center;font-size:9px;margin-bottom:7px;color:#334155;">Periode: <strong>' + AppCore.esc(filterDesc || periodeStr) + '</strong> (' + periodeStr + ') &bull; Dicetak: ' + AppCore.fmtDate(AppCore.todayISO()) + ' &bull; Total: <strong>' + rows.length.toLocaleString('id-ID') + ' Pasien</strong></div>';
+        const cleanTitle = '<div style="text-align:center;font-size:12.5px;font-weight:900;margin-bottom:1px;letter-spacing:0.3px;text-transform:uppercase;">Grafik dan Rekapan Pelayanan Anestesi dan Bedah</div>'
+          + '<div style="text-align:center;font-size:12.5px;font-weight:900;margin-bottom:7px;letter-spacing:0.3px;text-transform:uppercase;">Periode ' + AppCore.esc(periodeStr) + '</div>';
         const titleMarker = '<div style="text-align:center;font-size:11.5px;font-weight:900;';
         const ti = content.indexOf(titleMarker);
         const sigMarker = '<div class="print-sigs-wrap">';
@@ -16643,13 +16642,8 @@ window.DosisMod = (function(){
         + '</div>'
         + (rsudImg ? '<img src="' + rsudImg + '" alt="RSUD">' : '<div></div>')
       + '</div>'
-      + '<div style="text-align:center;font-size:12.5px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">Laporan Capaian 12 Indikator Mutu Pelayanan Anestesi &amp; Bedah</div>'
-      + '<div class="mutu-a4-meta">'
-        + '<span><strong>Periode:</strong> ' + AppCore.esc(periodText) + '</span>'
-        + '<span><strong>Total Operasi:</strong> ' + filtered.length + ' kasus</span>'
-        + '<span><strong>Kasus Anestesi:</strong> ' + anes.length + ' kasus</span>'
-        + '<span><strong>Tgl Cetak:</strong> ' + AppCore.esc(todayStr) + '</span>'
-      + '</div>'
+      + '<div style="text-align:center;font-size:12.5px;font-weight:900;text-transform:uppercase;margin-bottom:1px;">Laporan Capaian 12 Indikator Mutu Pelayanan Anestesi &amp; Bedah</div>'
+      + '<div style="text-align:center;font-size:12.5px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">Periode ' + AppCore.esc(periodText) + '</div>'
       + '<div class="mutu-a4-sec">1. Grafik Capaian 12 Indikator Mutu</div>'
       + svg
       + '<div class="mutu-a4-sec">2. Indikator Mutu Anestesi (7 Indikator)</div>'
