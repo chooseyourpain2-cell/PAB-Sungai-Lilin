@@ -8661,15 +8661,64 @@ html {
   line-height: 1.4;
   color: #334155;
 }
-body.pab-is-printing #printStageRoot {
-  display: block !important;
-  position: fixed !important;
-  left: 0 !important;
-  top: 0 !important;
-  width: 100% !important;
-  opacity: 0.001 !important;
-  pointer-events: none !important;
-  z-index: -1 !important;
+.pm-legend-box {
+  margin-top: 7px;
+  padding: 7px 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  background: #F8FAFC;
+  font-size: 7.6px;
+  line-height: 1.42;
+  color: #1E293B;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.pm-legend-hdr {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 800;
+  color: #0F172A;
+  padding-bottom: 4px;
+  margin-bottom: 5px;
+  border-bottom: 1px dashed #CBD5E1;
+}
+.pm-legend-score {
+  font-weight: 700;
+  color: #334155;
+}
+.pm-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 14px;
+}
+.pm-legend-item strong { color: #0F172A; }
+.pm-legend-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 6.8px;
+  font-weight: 700;
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 0.5px solid #FECACA;
+}
+.mutu-ui-legend {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #334155;
+}
+.mutu-ui-legend .pm-legend-hdr { font-size: 12.5px; margin-bottom: 8px; padding-bottom: 6px; }
+.mutu-ui-legend .pm-legend-grid { gap: 5px 16px; }
+@media (max-width: 640px) {
+  .mutu-ui-legend .pm-legend-grid { grid-template-columns: 1fr; }
 }
 @media print {
   html,
@@ -8683,7 +8732,8 @@ body.pab-is-printing #printStageRoot {
   body > *:not(#printStageRoot) {
     display: none !important;
   }
-  #printStageRoot {
+  #printStageRoot,
+  body.pab-is-printing #printStageRoot {
     display: block !important;
     position: static !important;
     visibility: visible !important;
@@ -8693,6 +8743,11 @@ body.pab-is-printing #printStageRoot {
     overflow: visible !important;
     z-index: auto !important;
     pointer-events: auto !important;
+  }
+  #printStageRoot .pm-legend-box {
+    background: #F8FAFC !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   html,
   body,
@@ -11748,6 +11803,14 @@ body.pab-is-printing #printStageRoot {
           html += '</tr>';
         });
         html += '</tbody></table></div>';
+        html += '<div class="mutu-ui-legend">'
+          + '<div class="pm-legend-hdr">'
+            + '<span>Keterangan Indikator Mutu ' + (isA ? 'Anestesi (1–' + inds.length + ')' : 'Bedah (1–' + inds.length + ')') + '</span>'
+            + '<span class="pm-legend-score">1 = Ya / Sesuai &bull; 0 = Tidak (Insiden: 0 = Baik)</span>'
+          + '</div>'
+          + '<div class="pm-legend-grid">'
+            + inds.map((ind, i) => '<div class="pm-legend-item"><strong>' + (i + 1) + '.</strong> ' + AppCore.esc(ind.label) + (ind.type === 'insiden' ? '<span class="pm-legend-tag">Insiden (Target 0%)</span>' : '') + '</div>').join('')
+          + '</div></div>';
         wrap.innerHTML = html;
       }
     }
@@ -12003,18 +12066,18 @@ body.pab-is-printing #printStageRoot {
         + '</div>';
     }
 
-    // Compact Mutu Summary Pills above table
+    // Compact Numbered Mutu Summary Pills above table (sekaligus keterangan kolom 1..N & hasil total)
     html += '<div class="print-mutu-summary">'
       + inds.map((ind, i) => {
           const p = rows.length ? ((sums[i] / rows.length) * 100).toFixed(1) : '0.0';
-          return '<div class="print-mutu-pill">' + AppCore.esc(ind.label) + '<br><strong>' + sums[i] + '/' + rows.length + ' (' + p + '%)</strong></div>';
+          const insNote = ind.type === 'insiden' ? ' <span style="color:#B91C1C;font-weight:700;">(Insiden)</span>' : '';
+          return '<div class="print-mutu-pill"><strong style="display:inline-block;min-width:13px;text-align:center;background:#0F172A;color:#FFFFFF;border-radius:3px;padding:0 3px;margin-right:3px;font-size:7px;">' + (i + 1) + '</strong>'
+            + AppCore.esc(ind.label) + insNote
+            + '<br><strong>' + sums[i] + '/' + rows.length + ' (' + p + '%)</strong></div>';
         }).join('')
       + '</div>';
 
-    // Data Table with exact user-requested columns
-    if (rows.length > 5 && !isExec) {
-      html += '<div class="print-tbl-section-break">Daftar Rincian Pasien (' + rows.length + ' Pasien)</div>';
-    }
+    // Data Table with exact user-requested columns (langsung menyambung tanpa tulisan Daftar Rincian Pasien)
     html += '<table class="print-tbl tbl-dense"><thead><tr>';
     if (isAnes) {
       html += '<th>No.</th>'
@@ -12100,6 +12163,7 @@ body.pab-is-printing #printStageRoot {
       });
     }
 
+    html += '</tbody>';
     if (rows.length) {
       const baseCols = isAnes ? 13 : 15;
       html += '<tfoot><tr class="pm-foot-row"><td colspan="' + baseCols + '" style="text-align:right;font-weight:800;">Total / Capaian Mutu (' + rows.length + ' Pasien)</td>'
@@ -12109,8 +12173,7 @@ body.pab-is-printing #printStageRoot {
           }).join('')
         + '</tr></tfoot>';
     }
-    html += '</tbody></table>';
-    html += '<div class="pm-legend-note"><strong>Keterangan Kolom Mutu:</strong> ' + inds.map((ind, i) => '<strong>(' + (i + 1) + ')</strong> ' + AppCore.esc(ind.label)).join(' &bull; ') + '</div>';
+    html += '</table>';
     html += '<div class="print-sigs-wrap">'
       + '<div class="print-sig-date">Sungai Lilin, ' + today + '</div>'
       + '<div class="print-sigs">'
@@ -12856,13 +12919,9 @@ body.pab-is-printing #printStageRoot {
 
   document.getElementById('btnPrintExec').onclick = () => {
     if (!syncPrintStage()) return;
-    document.body.classList.add('pab-is-printing');
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        setTimeout(() => {
-          window.print();
-          setTimeout(() => { document.body.classList.remove('pab-is-printing'); }, 600);
-        }, 80);
+        window.print();
       });
     });
   };
