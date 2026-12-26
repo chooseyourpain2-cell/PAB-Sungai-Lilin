@@ -8665,6 +8665,10 @@ html {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 7px !important;
 }
+.print-charts-grid.print-charts-4col {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
 .print-tbl th.pm-col,
 .print-tbl td.pm-cell {
   text-align: center !important;
@@ -12165,12 +12169,44 @@ html {
     const _yrList = Array.from(new Set(rows.map(r => String(r.tanggal || '').slice(0, 4)).filter(Boolean))).sort();
     const _yrTitle = _yrList.length === 1 ? _yrList[0] : (_yrList.length > 1 ? (_yrList[0] + '–' + _yrList[_yrList.length - 1]) : AppCore.todayISO().slice(0, 4));
 
-    // 3 Charts sejajar (Tren Operasi tiap bulan dihapus per permintaan)
+    const splitCountPerson = (list, fn) => {
+      const m = {};
+      const labelMap = {};
+      (list || []).forEach(r => {
+        const raw = String(fn(r) || '').trim();
+        if (!raw) return;
+        const parts = raw
+          .split(/\s*[;|\/&]\s*|\s+\+\s+|\s+dan\s+|,(?!\s*(?:S\.|A\.?Md|Am\.|Ns\.?|Ners|M\.(?:Kes|Kep|Tr|Si|Sc|H|M|Pd)|SST|SKM|Sp\.?|dr\.?))/i)
+          .map(x => x.trim())
+          .filter(Boolean);
+        const seen = new Set();
+        parts.forEach(name => {
+          const norm = name.toLowerCase();
+          if (seen.has(norm)) return;
+          seen.add(norm);
+          if (!labelMap[norm]) labelMap[norm] = name;
+          m[norm] = (m[norm] || 0) + 1;
+        });
+      });
+      return Object.entries(m)
+        .map(([norm, cnt]) => [labelMap[norm], cnt])
+        .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0], 'id'));
+    };
+    const makeMiniStaffTbl = (title, entries) => {
+      const body = entries.length
+        ? entries.map(([k, v]) => '<tr><td>' + AppCore.esc(k) + '</td><td class="num">' + v + '</td><td class="num">' + pct(v) + '</td></tr>').join('')
+        : '<tr><td colspan="3" style="text-align:center;color:#64748b;">Tidak ada data</td></tr>';
+      return '<div class="print-chart-card"><div class="print-chart-title">' + title + '</div><table class="print-exec-tbl"><thead><tr><th>Nama</th><th class="num">Jml</th><th class="num">%</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+    };
+
+    // Charts sejajar (Anestesi: 3 Grafik + Pasien per Penata Anestesi sebaris; Bedah: 3 Grafik + Rincian DPJP Bedah + Asisten/Instrumen/Sirkuler)
     if (isAnes) {
-      html += '<div class="print-charts-grid print-charts-3col">'
+      const penataAnesEntries = splitCountPerson(rows, r => r.penata);
+      html += '<div class="print-charts-grid print-charts-4col">'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 1. Distribusi Jenis Anestesi</div>' + cAnesSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 2. Distribusi Status Fisik ASA (1–5)</div>' + cAsaSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 3. Capaian Indikator Mutu Anestesi</div>' + cMutuSVG + '</div>'
+        + makeMiniStaffTbl('Pasien per Penata Anestesi', penataAnesEntries)
         + '</div>';
     } else {
       html += '<div class="print-charts-grid print-charts-3col">'
@@ -12178,6 +12214,14 @@ html {
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 2. Distribusi Jenis Operasi</div>' + cJenisOpSVG + '</div>'
         + '<div class="print-chart-card"><div class="print-chart-title">Grafik 3. Capaian Indikator Mutu Bedah</div>' + cMutuSVG + '</div>'
         + '</div>';
+      if (!isExec) {
+        html += buildDpjpBedahDetailHTML(rows)
+          + '<div class="print-exec-grid" style="margin-bottom:6px;">'
+          + makeMiniStaffTbl('Pasien per Asisten Bedah', splitCountPerson(rows, r => r.asisten))
+          + makeMiniStaffTbl('Pasien per Perawat Instrumen', splitCountPerson(rows, r => r.instrumen))
+          + makeMiniStaffTbl('Pasien per Perawat Sirkuler', splitCountPerson(rows, r => r.sirkuler))
+          + '</div>';
+      }
     }
 
     // Compact Numbered Mutu Summary Pills above table (sekaligus keterangan kolom 1..N & hasil total)
@@ -12304,6 +12348,29 @@ html {
       rows.forEach(r => { const k = String(fn(r) || '').trim(); if (k) m[k] = (m[k] || 0) + 1; });
       return Object.entries(m).sort((a, b) => b[1] - a[1]);
     };
+    const countByPerson = (fn) => {
+      const m = {};
+      const labelMap = {};
+      rows.forEach(r => {
+        const raw = String(fn(r) || '').trim();
+        if (!raw) return;
+        const parts = raw
+          .split(/\s*[;|\/&]\s*|\s+\+\s+|\s+dan\s+|,(?!\s*(?:S\.|A\.?Md|Am\.|Ns\.?|Ners|M\.(?:Kes|Kep|Tr|Si|Sc|H|M|Pd)|SST|SKM|Sp\.?|dr\.?))/i)
+          .map(x => x.trim())
+          .filter(Boolean);
+        const seenInRow = new Set();
+        parts.forEach(name => {
+          const norm = name.toLowerCase();
+          if (seenInRow.has(norm)) return;
+          seenInRow.add(norm);
+          if (!labelMap[norm]) labelMap[norm] = name;
+          m[norm] = (m[norm] || 0) + 1;
+        });
+      });
+      return Object.entries(m)
+        .map(([norm, cnt]) => [labelMap[norm], cnt])
+        .sort((a, b) => b[1] - a[1]);
+    };
     const tot = rows.length || 1;
     const pct = v => ((v / tot) * 100).toFixed(1) + '%';
     const makeTbl = (title, entries) => {
@@ -12331,10 +12398,10 @@ html {
       + '<div class="print-exec-grid">'
       + makeTbl('Pasien per DPJP Bedah', countBy(r => r.dpjp))
       + makeTbl('Pasien per DPJP Anestesi', countBy(r => r.dpjpAnes))
-      + makeTbl('Pasien per Penata Anestesi', countBy(r => r.penata))
-      + makeTbl('Pasien per Asisten Bedah', countBy(r => r.asisten))
-      + makeTbl('Pasien per Perawat Instrumen', countBy(r => r.instrumen))
-      + makeTbl('Pasien per Perawat Sirkuler', countBy(r => r.sirkuler))
+      + makeTbl('Pasien per Penata Anestesi', countByPerson(r => r.penata))
+      + makeTbl('Pasien per Asisten Bedah', countByPerson(r => r.asisten))
+      + makeTbl('Pasien per Perawat Instrumen', countByPerson(r => r.instrumen))
+      + makeTbl('Pasien per Perawat Sirkuler', countByPerson(r => r.sirkuler))
       + makeTbl('Pasien per Unit Penjamin (BPJS/Umum/Lainnya)', countBy(r => r.penjamin || 'BPJS'))
       + makeTbl('Pasien per Ruangan', countBy(r => r.ruang))
       + makeTbl('Pasien per Jenis Anestesi', countBy(r => r.anestesi))
