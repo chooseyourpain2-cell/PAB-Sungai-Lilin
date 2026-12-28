@@ -9615,13 +9615,660 @@ html {
   .jd-a4-ttd .ttd-sp { height: 42px; }
 </style>
 
+
+
+<style id="pabDosisRedesignV20CSS">
+/* ==========================================================================
+   MENU DOSIS OBAT — ORIGINAL PALETTE RESTORED ON v21 LAYOUT (v22)
+   Original Frosted Glass + Indigo/Violet (#6366F1 / #6D28D9 / #8B5CF6)
+   + Medical Sky-Blue cc (#0369A1) + Mint Ready (#D1FAE5 / #065F46)
+   ALL layout, spacing, typography, cc-first & structural rules preserved!
+   ========================================================================== */
+
+/* 1. Keep Dewasa/Anak syringe illustration removed */
+#pabDosisLiveStage { display: none !important; }
+
+/* 2. Root container */
+#pane-dosis .dm-root {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 2px 26px !important;
+}
+
+/* 3. Original Frosted White Glass Command Card (Zero Box-in-Box) */
+#pane-dosis .dm-sticky.dmc-sticky {
+  position: relative !important;
+  top: auto !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(221, 214, 254, 0.85) !important;
+  border-radius: 20px !important;
+  padding: 15px 16px 14px !important;
+  margin: 0 0 12px 0 !important;
+  box-shadow: 0 10px 26px -10px rgba(99, 102, 241, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  color: #0F172A !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  overflow: hidden;
+}
+#pane-dosis .dm-sticky.dmc-sticky::before {
+  content: "";
+  position: absolute;
+  top: -48px;
+  right: -42px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, rgba(99, 102, 241, 0) 70%);
+  pointer-events: none;
+}
+
+#pane-dosis .dmv20-cmd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+#pane-dosis .dmv20-cmd-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#pane-dosis .dmv20-eyebrow {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #7C3AED;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+#pane-dosis .dmv20-title {
+  margin: 0 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #0F172A !important;
+  letter-spacing: -0.02em;
+  line-height: 1.2 !important;
+}
+#pane-dosis .dm-ped-badge.dmc-ped {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+  border: 1px solid #FCD34D !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+}
+
+/* Open Hero BB Typography — ZERO inner box */
+#pane-dosis .dmc-bb-hero {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 2px 0 0 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  position: relative;
+  z-index: 1;
+}
+#pane-dosis .dmc-bb-main {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+#pane-dosis .dmc-bb-lbl {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+#pane-dosis .dmc-bb-lbl label {
+  color: #475569 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  margin: 0 !important;
+  text-transform: none !important;
+}
+
+/* Circular Minimalist Stepper + Large Hero Number */
+#pane-dosis .dmc-bb-stepper {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#pane-dosis .dmc-step-btn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #DDD6FE !important;
+  background: #F5F3FF !important;
+  color: #6D28D9 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease !important;
+}
+#pane-dosis .dmc-step-btn:hover,
+#pane-dosis .dmc-step-btn:active {
+  background: #EDE9FE !important;
+  transform: scale(0.94);
+}
+#pane-dosis .dmc-bb-val-wrap {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 3px !important;
+  padding: 0 4px !important;
+  border: none !important;
+  border-bottom: 2px solid #C4B5FD !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#pane-dosis #dosis_bb {
+  width: 66px !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #0F172A !important;
+  font-size: 32px !important;
+  font-weight: 900 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em !important;
+  text-align: center !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  font-variant-numeric: tabular-nums;
+}
+#pane-dosis .dmc-bb-unit {
+  color: #6D28D9 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+/* Slim Quick Weight Presets (Original #6D28D9 Active) */
+#pane-dosis .dmc-presets {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+#pane-dosis .dmc-preset {
+  height: 29px !important;
+  border-radius: 999px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #F8FAFC !important;
+  color: #475569 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: all 0.16s ease !important;
+  box-shadow: none !important;
+}
+#pane-dosis .dmc-preset:hover {
+  background: #F5F3FF !important;
+  border-color: #DDD6FE !important;
+  color: #6D28D9 !important;
+}
+#pane-dosis .dmc-preset.active {
+  background: #6D28D9 !important;
+  color: #FFFFFF !important;
+  border-color: #6D28D9 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px -4px rgba(109, 40, 217, 0.55) !important;
+}
+
+/* 3 Action Pills: Clean White + Original Indigo-Violet Print A6 */
+#pane-dosis .dmc-actions {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1.18fr !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  padding-top: 2px;
+  position: relative;
+  z-index: 1;
+}
+#pane-dosis .dmc-actions .dmc-pill-btn {
+  height: 35px !important;
+  border-radius: 10px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #F8FAFC !important;
+  color: #334155 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 0 10px !important;
+  box-shadow: none !important;
+  transition: all 0.16s ease !important;
+}
+#pane-dosis .dmc-actions .dmc-pill-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0;
+  color: #6D28D9 !important;
+}
+#pane-dosis .dmc-actions .dmc-pill-btn:hover,
+#pane-dosis .dmc-actions .dmc-pill-btn.active {
+  background: #F5F3FF !important;
+  border-color: #C4B5FD !important;
+  color: #5B21B6 !important;
+}
+#pane-dosis .dmc-actions .dmc-print-btn {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 14px -6px rgba(99, 102, 241, 0.52) !important;
+  transform: none !important;
+  animation: none !important;
+}
+#pane-dosis .dmc-actions .dmc-print-btn svg {
+  color: #FFFFFF !important;
+}
+#pane-dosis .dmc-actions .dmc-print-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* 4. Lightweight 5-Tab Sub-Menu (Original Indigo-Violet Active) */
+#pane-dosis #dosis_subtabs.dm-subtabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 11px 0 !important;
+  box-shadow: none !important;
+}
+#pane-dosis #dosis_subtabs .dm-stab {
+  flex: 1 1 auto !important;
+  min-height: 33px !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition: all 0.16s ease !important;
+}
+#pane-dosis #dosis_subtabs .dm-stab svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: #6366F1;
+}
+#pane-dosis #dosis_subtabs .dm-stab:hover {
+  border-color: #C4B5FD !important;
+  background: #F5F3FF !important;
+  color: #5B21B6 !important;
+}
+#pane-dosis #dosis_subtabs .dm-stab.active {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%) !important;
+  color: #FFFFFF !important;
+  border-color: #6366F1 !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.30) !important;
+}
+#pane-dosis #dosis_subtabs .dm-stab.active svg {
+  color: #E0E7FF !important;
+}
+
+/* 5. Drawers (Pasien & Timer OK) */
+#pane-dosis .dm-drawer {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+  margin-bottom: 12px !important;
+}
+
+/* 6. Search Bar & Category Chips (Original Dark Slate Active Chip) */
+#pane-dosis .dmc-filter-bar {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 11px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  box-shadow: none !important;
+}
+#pane-dosis .dmc-search-pill {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 12px !important;
+  padding: 0 12px !important;
+  height: 39px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+#pane-dosis .dmc-search-pill:focus-within {
+  border-color: #7C3AED !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14) !important;
+}
+#pane-dosis .dmc-search-pill svg {
+  color: #6D28D9 !important;
+}
+#pane-dosis .dmc-search-pill input {
+  font-size: 13px !important;
+  color: #0F172A !important;
+}
+#pane-dosis .dmc-cat-chips {
+  display: flex !important;
+  gap: 6px !important;
+  overflow-x: auto !important;
+  padding: 2px 0 3px !important;
+  scrollbar-width: none;
+}
+#pane-dosis .dmc-cat-chips::-webkit-scrollbar { display: none; }
+#pane-dosis .dmc-cat-chips button,
+#pane-dosis .dmc-cat-chip {
+  flex: 0 0 auto !important;
+  height: 29px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  color: #475569 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  transition: all 0.15s ease !important;
+  box-shadow: none !important;
+}
+#pane-dosis .dmc-cat-chips button.active,
+#pane-dosis .dmc-cat-chip.active {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #0F172A !important;
+  box-shadow: 0 3px 9px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* 7. Clean Category Section Headers (Original Soft Lavender-Slate) */
+#pane-dosis details.dm-grp {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 15px 0 !important;
+}
+#pane-dosis details.dm-grp > summary {
+  background: linear-gradient(90deg, #F5F3FF 0%, #F8FAFC 100%) !important;
+  border: 1px solid #DDD6FE !important;
+  border-radius: 12px !important;
+  padding: 8px 13px !important;
+  color: #3B0764 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  cursor: pointer;
+  list-style: none !important;
+}
+#pane-dosis details.dm-grp > summary::-webkit-details-marker { display: none; }
+#pane-dosis details.dm-grp > summary .dm-chip {
+  background: #FFFFFF !important;
+  color: #6D28D9 !important;
+  border: 1px solid #DDD6FE !important;
+  border-radius: 999px !important;
+  padding: 2px 9px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+}
+#pane-dosis .dm-grp-body {
+  padding: 8px 0 0 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+  background: transparent !important;
+  border: none !important;
+}
+@media (min-width: 820px) {
+  #pane-dosis .dm-grp-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* 8. Quick-Scan Drug Cards (Original Palette) */
+#pane-dosis .dm-drug-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-left-width: 4.5px !important;
+  border-radius: 13px !important;
+  padding: 11px 12px !important;
+  margin: 0 !important;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.045) !important;
+  transition: box-shadow 0.16s ease, transform 0.14s ease !important;
+}
+#pane-dosis .dm-drug-card:hover {
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.09) !important;
+}
+#pane-dosis .dm-drug-hdr {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+  flex-wrap: wrap !important;
+}
+#pane-dosis .dm-drug-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: #0F172A !important;
+  cursor: pointer;
+}
+#pane-dosis .dm-drug-title input[type="checkbox"] {
+  accent-color: #6D28D9 !important;
+  width: 16px !important;
+  height: 16px !important;
+  cursor: pointer;
+}
+#pane-dosis .dm-drug-meta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+/* Passive Concentration Badge */
+#pane-dosis .dm-drug-meta > .dm-chip {
+  background: #F1F5F9 !important;
+  color: #475569 !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 7px !important;
+  padding: 3px 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+}
+
+/* Concentration Toggle Switch */
+#pane-dosis .dm-conc-sw {
+  display: inline-flex !important;
+  background: #F5F3FF !important;
+  border: 1px solid #DDD6FE !important;
+  border-radius: 8px !important;
+  padding: 2px !important;
+  gap: 2px !important;
+}
+#pane-dosis .dm-conc-sw button {
+  border: none !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  padding: 2px 7px !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+}
+#pane-dosis .dm-conc-sw button.active {
+  background: #6D28D9 !important;
+  color: #FFFFFF !important;
+}
+
+/* Tactile Spuit / Siap Action Button (Original Mint Ready State) */
+#pane-dosis .dm-ready-btn {
+  height: 26px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #C4B5FD !important;
+  background: #FFFFFF !important;
+  color: #6D28D9 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+  transition: all 0.15s ease !important;
+}
+#pane-dosis .dm-ready-btn:hover {
+  background: #F5F3FF !important;
+}
+#pane-dosis .dm-ready-btn.on {
+  background: #D1FAE5 !important;
+  border-color: #34D399 !important;
+  color: #065F46 !important;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.18) !important;
+}
+
+/* 9. cc-First Dose Cells (Original Medical Sky-Blue #0369A1 cc) */
+#pane-dosis .dm-dose-scroll {
+  overflow-x: auto !important;
+  margin: 0 -2px !important;
+  padding: 0 2px 2px !important;
+}
+#pane-dosis .dm-dose-tbl {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 5px 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+#pane-dosis .dm-dose-tbl thead th {
+  background: transparent !important;
+  border: none !important;
+  color: #64748B !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+  padding: 0 4px 4px !important;
+  white-space: nowrap !important;
+}
+#pane-dosis .dm-dose-tbl tbody td {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  padding: 7px 5px !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
+  font-variant-numeric: tabular-nums;
+}
+#pane-dosis .dm-dose-tbl tbody td .dm-cc {
+  display: block !important;
+  margin: 0 0 2px 0 !important;
+  color: #0369A1 !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em;
+}
+#pane-dosis .dm-dose-tbl tbody td .dm-mg {
+  display: block !important;
+  color: #475569 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+#pane-dosis .dm-dose-tbl tbody td .dm-cap {
+  color: #DC2626 !important;
+  font-weight: 900 !important;
+  margin-left: 1px;
+}
+#pane-dosis .dm-pair {
+  margin-top: 7px !important;
+  padding: 5px 9px !important;
+  border-radius: 8px !important;
+  background: #F5F3FF !important;
+  border: 1px solid #DDD6FE !important;
+  color: #5B21B6 !important;
+  font-size: 11px !important;
+}
+#pane-dosis .dm-note {
+  margin-top: 6px !important;
+  font-size: 10.5px !important;
+  color: #64748B !important;
+  line-height: 1.35 !important;
+}
+
+/* 10. Cohesive Original Polish for Cairan, Pump, GDS & Elektrolit Cards */
+#pane-dosis .dm-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+#pane-dosis .dm-card h3 {
+  color: #1E1B4B !important;
+  border-bottom: 1px solid #F1F5F9;
+  padding-bottom: 7px;
+  margin-bottom: 10px;
+}
+
+/* Desktop horizontal layout */
+@media (min-width: 760px) {
+  #pane-dosis .dm-sticky.dmc-sticky {
+    padding: 16px 22px !important;
+  }
+  #pane-dosis .dmc-bb-hero {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  #pane-dosis .dmc-presets {
+    width: auto !important;
+    min-width: 268px;
+  }
+  #pane-dosis #dosis_subtabs.dm-subtabs {
+    flex-wrap: nowrap !important;
+  }
+}
+</style>
+
 <style id="pabMaskRevealScrollCSS">
   @keyframes pabMaskWipeIn {
     0% {
       clip-path: inset(0 0 100% 0 round 16px);
       -webkit-clip-path: inset(0 0 100% 0 round 16px);
-      opacity: 0.08;
-      transform: translate3d(0, 26px, 0) scale(0.975);
+      opacity: 0.04;
+      transform: translate3d(0, 42px, 0) scale(0.96);
     }
     100% {
       clip-path: inset(0 0 0% 0 round 16px);
@@ -9633,12 +10280,14 @@ html {
   .pab-mr-ready {
     clip-path: inset(0 0 100% 0 round 16px) !important;
     -webkit-clip-path: inset(0 0 100% 0 round 16px) !important;
-    opacity: 0.08 !important;
-    transform: translate3d(0, 26px, 0) scale(0.975) !important;
+    opacity: 0.04 !important;
+    transform: translate3d(0, 42px, 0) scale(0.96) !important;
+    animation: none !important;
+    transition: none !important;
     will-change: clip-path, transform, opacity;
   }
   .pab-mr-anim {
-    animation: pabMaskWipeIn 0.68s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+    animation: pabMaskWipeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both !important;
     will-change: clip-path, transform, opacity;
   }
   .pab-mr-done {
@@ -9661,6 +10310,7 @@ html {
     }
   }
 </style>
+  <link rel="manifest" href="./manifest.json">
 </head>
 <body>
 
@@ -10266,18 +10916,21 @@ html {
     <!-- ==================== PANE: DOSIS OBAT (ISOLATED .dm-* MODULE) ==================== -->
     <section class="tab-pane" id="pane-dosis">
       <div class="dm-root" id="dm_root">
-        <div class="dmc-hero">
-          <div class="dmc-hero-eyebrow">Rapid-OK Dosing Deck</div>
-          <h1>Dosis Obat Anestesi</h1>
-        </div>
-
+        <!-- Compact Emerald Command Card (v20) -->
         <div class="dm-sticky dmc-sticky">
-          <!-- Hero BB Control (Option 1 + 3 compact dock) -->
+          <div class="dmv20-cmd-top">
+            <div class="dmv20-cmd-title-wrap">
+              <span class="dmv20-eyebrow">RAPID-OK DOSING</span>
+              <h1 class="dmv20-title">Dosis Obat Anestesi</h1>
+            </div>
+            <span id="dosis_pedBadge" class="dm-ped-badge dmc-ped" style="display:none;">Pediatrik</span>
+          </div>
+
+          <!-- Hero BB Control -->
           <div class="dmc-bb-hero">
             <div class="dmc-bb-main">
               <div class="dmc-bb-lbl">
                 <label for="dosis_bb">Berat Badan</label>
-                <span id="dosis_pedBadge" class="dm-ped-badge dmc-ped" style="display:none;">Pediatrik</span>
               </div>
               <div class="dmc-bb-stepper">
                 <button type="button" class="dmc-step-btn" id="dmcBbMinus" aria-label="Kurangi berat badan">&minus;</button>
@@ -10311,15 +10964,30 @@ html {
               <span>Print A6</span>
             </button>
           </div>
+        </div>
 
-          <!-- Segmented Pill Subtabs -->
-          <div class="dm-subtabs dmc-subtabs" id="dosis_subtabs">
-            <button type="button" class="dm-stab active" data-dsub="obat">Obat (32)</button>
-            <button type="button" class="dm-stab" data-dsub="cairan">Cairan &amp; ETT</button>
-            <button type="button" class="dm-stab" data-dsub="pump">Pump (5)</button>
-            <button type="button" class="dm-stab" data-dsub="gds">Regulasi GDS</button>
-            <button type="button" class="dm-stab" data-dsub="elektrolit">Regulasi Elektrolit</button>
-          </div>
+        <!-- Crisp Iconic 5-Tab Sub-Menu -->
+        <div class="dm-subtabs dmc-subtabs" id="dosis_subtabs">
+          <button type="button" class="dm-stab active" data-dsub="obat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>
+            <span>Obat (32)</span>
+          </button>
+          <button type="button" class="dm-stab" data-dsub="cairan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span>Cairan &amp; ETT</span>
+          </button>
+          <button type="button" class="dm-stab" data-dsub="pump">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Pump (5)</span>
+          </button>
+          <button type="button" class="dm-stab" data-dsub="gds">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M12 11v5"/><path d="M9.5 13.5h5"/></svg>
+            <span>Regulasi GDS</span>
+          </button>
+          <button type="button" class="dm-stab" data-dsub="elektrolit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Regulasi Elektrolit</span>
+          </button>
         </div>
 
         <!-- Drawer Pasien (read-only dari data lokal) -->
@@ -14214,8 +14882,12 @@ window.DosisMod = (function(){
     const head = it.steps.map(s => '<th>' + s + (it.rateNote ? ' mcg/kg/m' : '/kg') + '</th>').join('');
     const body = it.steps.map(s => {
       const d = calcDose(it, s, bb);
-      return '<td>' + fmt(d.val, 2) + ' ' + it.unit + (d.capped ? '<span class="dm-cap">*</span>' : '')
-        + (it.unit !== 'mL' ? '<span class="dm-cc">(' + fmt(d.cc, 2) + ' cc)</span>' : '') + '</td>';
+      const capMark = d.capped ? '<span class="dm-cap">*</span>' : '';
+      if (it.unit !== 'mL') {
+        return '<td><span class="dm-cc">' + fmt(d.cc, 2) + ' cc' + capMark + '</span>'
+          + '<span class="dm-mg">' + fmt(d.val, 2) + ' ' + it.unit + '</span></td>';
+      }
+      return '<td><span class="dm-cc">' + fmt(d.val, 2) + ' ' + it.unit + capMark + '</span></td>';
     }).join('');
     return '<div class="dm-dose-scroll"><table class="dm-dose-tbl"><thead><tr>' + head + '</tr></thead><tbody><tr>' + body + '</tr></tbody></table></div>';
   }
@@ -19292,7 +19964,7 @@ window.DosisMod = (function(){
   // -----------------------------------------------------------------------
   function mountDosisLiveStage() {
     var subtabs = document.getElementById('dosis_subtabs');
-    if (!subtabs || document.getElementById('pabDosisLiveStage')) return;
+    return; // Removed in v20 redesign
 
     var box = document.createElement('div');
     box.id = 'pabDosisLiveStage';
@@ -19388,8 +20060,8 @@ window.DosisMod = (function(){
     bindWizardHooks();
     syncWizardStage(1);
 
-    mountDosisLiveStage();
-    syncDosisLiveStage();
+    var _oldDs = document.getElementById('pabDosisLiveStage');
+    if (_oldDs && _oldDs.parentNode) _oldDs.parentNode.removeChild(_oldDs);
 
     var bbInp = document.getElementById('dosis_bb');
     if (bbInp) {
@@ -21683,26 +22355,45 @@ window.JadwalMod = (function () {
 
 
 <script id="pabMaskRevealScrollScript">
-/* ==================== SCROLL MASK REVEAL ENGINE v2 (KEYFRAMES + RE-ARM) ==================== */
+/* ==================== SCROLL MASK REVEAL ENGINE v3.1 (ALL 5 FEATURES + SLOW 1.2s WIPE) ==================== */
 (function () {
   'use strict';
 
   const TARGET_SELECTOR = [
+    /* Beranda (Tren, Mutu, Tim, Data Pasien) */
+    '#pane-beranda .beranda-hero',
+    '#pane-beranda .bdp-compact-bar',
+    '#pane-beranda .pgt-card',
+    '#pane-beranda .dp-toolbar-card',
+    '#pane-beranda .dp-pt-card',
     '#pane-beranda .card',
-    '#pane-beranda .beranda-kpi',
-    '#pane-beranda .bct-panel > div',
-    '#pane-pasien .dp-pt-card',
-    '#pane-pasien .dp-toolbar-card',
+    /* Mutu */
+    '#pane-mutu .cmd-hero',
+    '#pane-mutu .mutu-gauge-card',
+    '#pane-mutu .mutu-tbl-wrap',
     '#pane-mutu .card',
-    '#pane-mutu .mutu-card',
-    '#pane-input .feed-card',
+    /* Input Pasien (Semua Step & Kartu) */
+    '#pane-input .pic-cmd-shell',
+    '#pane-input .pic-sec-card',
+    '#pane-input .mutu-inline-box',
+    '#pane-input .dup-card',
+    '#pane-input .pis-nav-bar',
     '#pane-input .card',
+    /* Dosis Obat (Obat, Cairan & ETT, Pump, GDS, Elektrolit) */
+    '#pane-dosis .dm-sticky.dmc-sticky',
+    '#pane-dosis .dm-grp > summary',
     '#pane-dosis .dm-drug-card',
     '#pane-dosis .dm-card',
     '#pane-dosis .dm-pump-card',
+    /* Jadwal Dinas (Lihat & Buat Jadwal) */
+    '#pane-jadwal .jd-hero',
     '#pane-jadwal .jd-card',
     '#pane-jadwal .jd-duty-box',
-    '#pane-jadwal .jd-ai-box'
+    '#pane-jadwal .jd-ai-box',
+    '#pane-jadwal .jd-cal-card',
+    '#pane-jadwal .jd-staff-card',
+    '#pane-jadwal .jd-audit-box',
+    '#pane-jadwal .jd-tbl-wrap'
   ].join(', ');
 
   let scrollTick = false;
@@ -21711,10 +22402,10 @@ window.JadwalMod = (function () {
     if (!el || el.dataset.mrState === 'anim' || el.dataset.mrState === 'done') return;
     el.dataset.mrState = 'anim';
     const start = () => {
+      if (el.dataset.mrState !== 'anim') return;
       el.classList.remove('pab-mr-ready', 'pab-mr-done');
       el.style.animationDelay = '0ms';
-      // Force reflow so browser always plays the keyframes from 0%
-      void el.offsetWidth;
+      void el.offsetWidth; // Force reflow so keyframes always play from 0%
       el.classList.add('pab-mr-anim');
       setTimeout(() => {
         if (el.dataset.mrState === 'anim') {
@@ -21722,29 +22413,39 @@ window.JadwalMod = (function () {
           el.classList.add('pab-mr-done');
           el.dataset.mrState = 'done';
         }
-      }, 720);
+      }, 1280);
     };
     if (delayMs > 0) setTimeout(start, delayMs);
     else start();
+  }
+
+  function isHiddenByAncestor(el) {
+    if (el.offsetParent === null) return true;
+    const bctPanel = el.closest('.bct-panel');
+    if (bctPanel && !bctPanel.classList.contains('active')) return true;
+    const stepPanel = el.closest('.pis-step-panel');
+    if (stepPanel && !stepPanel.classList.contains('active')) return true;
+    return false;
   }
 
   function checkAllInActivePane(forceInitialWipe) {
     const activePane = document.querySelector('.tab-pane.active');
     if (!activePane) return;
     const vh = window.innerHeight || 800;
-    const els = activePane.querySelectorAll(TARGET_SELECTOR);
+    const rawEls = Array.from(activePane.querySelectorAll(TARGET_SELECTOR));
+    // Exclude parent containers that wrap inner matched targets to prevent double-clipping
+    const els = rawEls.filter(el => !el.querySelector(TARGET_SELECTOR));
     let batch = 0;
 
     els.forEach(el => {
-      const bctPanel = el.closest('.bct-panel');
-      if (bctPanel && !bctPanel.classList.contains('active')) return;
-      if (el.offsetParent === null) return;
+      if (isHiddenByAncestor(el)) return;
 
       const rect = el.getBoundingClientRect();
+      if (rect.height < 6) return;
       const state = el.dataset.mrState || '';
 
-      // Below viewport: arm/re-arm into hidden mask state so sliding down ALWAYS plays wipe!
-      if (rect.top > vh + 24) {
+      // Below viewport: arm/re-arm into hidden mask state so sliding down ALWAYS plays wipe
+      if (rect.top > vh - 6) {
         if (state !== 'ready') {
           el.dataset.mrState = 'ready';
           el.classList.remove('pab-mr-anim', 'pab-mr-done');
@@ -21753,11 +22454,11 @@ window.JadwalMod = (function () {
         return;
       }
 
-      // Inside viewport (or above it)
-      if (rect.top <= vh - 16 && rect.bottom > 10) {
+      // Inside viewport: trigger slow 1.2s mask reveal
+      if (rect.top <= vh - 20 && rect.bottom > 10) {
         if (state === 'ready' || (forceInitialWipe && state === '')) {
           el.classList.add('pab-mr-ready');
-          const d = Math.min(batch * 55, 260);
+          const d = Math.min(batch * 100, 400);
           batch++;
           triggerWipe(el, d);
         } else if (state === '') {
@@ -21765,7 +22466,6 @@ window.JadwalMod = (function () {
           el.classList.add('pab-mr-done');
         }
       } else if (rect.bottom <= 10 && state === 'ready') {
-        // Already scrolled past completely -> ensure visible
         el.dataset.mrState = 'done';
         el.classList.remove('pab-mr-ready', 'pab-mr-anim');
         el.classList.add('pab-mr-done');
@@ -21779,7 +22479,9 @@ window.JadwalMod = (function () {
       delete el.dataset.mrState;
       el.classList.remove('pab-mr-ready', 'pab-mr-anim', 'pab-mr-done');
     });
-    setTimeout(() => checkAllInActivePane(true), 50);
+    requestAnimationFrame(() => {
+      setTimeout(() => checkAllInActivePane(true), 45);
+    });
   }
 
   function onAnyScroll() {
@@ -21798,27 +22500,46 @@ window.JadwalMod = (function () {
     window.addEventListener('resize', onAnyScroll, { passive: true });
 
     document.addEventListener('click', (e) => {
-      const tabBtn = e.target.closest('[data-tab]');
-      if (tabBtn) {
-        const t = tabBtn.getAttribute('data-tab');
-        setTimeout(() => resetPaneForFreshWipe(document.getElementById('pane-' + t)), 70);
-        return;
-      }
-      const subBtn = e.target.closest('[data-dsub], [data-jdsub], [data-bct]');
-      if (subBtn) {
-        const pane = subBtn.closest('.tab-pane');
-        setTimeout(() => resetPaneForFreshWipe(pane), 70);
+      const btn = e.target.closest('[data-tab], [data-pane], [data-dsub], [data-jdsub], [data-bct], .pis-step-btn, .bnav-btn, .nav-btn, .jd-tab-btn, .mutu-subtab');
+      if (btn) {
+        setTimeout(() => {
+          const active = document.querySelector('.tab-pane.active');
+          if (active) resetPaneForFreshWipe(active);
+        }, 70);
       }
     });
 
-    let moTimer = null;
     if (typeof MutationObserver !== 'undefined') {
-      const mo = new MutationObserver(() => {
+      const attrObs = new MutationObserver((muts) => {
+        for (let i = 0; i < muts.length; i++) {
+          const t = muts[i].target;
+          if (!t || !t.classList) continue;
+          if (t.classList.contains('tab-pane') && t.classList.contains('active')) {
+            resetPaneForFreshWipe(t);
+            return;
+          }
+          if ((t.classList.contains('bct-panel') || t.classList.contains('pis-step-panel')) && t.classList.contains('active')) {
+            resetPaneForFreshWipe(t.closest('.tab-pane') || t);
+            return;
+          }
+          if (t.id && (t.id.indexOf('dosis_pane') === 0 || t.id.indexOf('jd') === 0) && t.style.display !== 'none') {
+            resetPaneForFreshWipe(t.closest('.tab-pane') || t);
+            return;
+          }
+        }
+      });
+      document.querySelectorAll('.tab-pane, .bct-panel, .pis-step-panel, #dosis_paneObat, #dosis_paneCairan, #dosis_panePump, #dosis_paneGds, #dosis_paneElektrolit').forEach(el => {
+        attrObs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+      });
+
+      let moTimer = null;
+      const domObs = new MutationObserver(() => {
         if (moTimer) clearTimeout(moTimer);
-        moTimer = setTimeout(() => checkAllInActivePane(false), 80);
+        // Newly injected dynamic cards also get a smooth mask reveal!
+        moTimer = setTimeout(() => checkAllInActivePane(true), 80);
       });
       const mainEl = document.querySelector('main.content') || document.body;
-      mo.observe(mainEl, { childList: true, subtree: true });
+      domObs.observe(mainEl, { childList: true, subtree: true });
     }
   }
 
