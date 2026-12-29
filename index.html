@@ -12363,6 +12363,96 @@ html {
     min-width: 0;
   }
 </style>
+<style id="pabBottomClearanceV34CSS">
+@media (max-width: 900px) {
+  main.content {
+    padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .tab-pane.active {
+    padding-bottom: 24px !important;
+  }
+  #pane-input .pis-nav-bar {
+    margin-bottom: 20px !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+}
+</style>
+
+<style id="pabV35SscPrintAndDockSafeCSS">
+  /* Safe bottom clearance so Input form & SSC buttons never overlap the floating bottom dock */
+  @media (max-width: 900px) {
+    #pane-input, #pane-ssc, #pane-dosis, #pane-jadwal, #pane-beranda {
+      padding-bottom: 118px !important;
+    }
+  }
+
+  /* In-App A4 Portrait SSC Print Document inside #printPreviewModal */
+  #activePrintPaper.ssc-print-paper {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    padding: 12mm !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    box-sizing: border-box !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
+  }
+  .ssc-a4-doc h2 {
+    margin: 0 !important;
+    font-size: 13pt !important;
+    text-align: center !important;
+    color: #000000 !important;
+  }
+  .ssc-a4-sub {
+    margin: 2px 0 8px !important;
+    text-align: center !important;
+    font-size: 9pt !important;
+    color: #1E293B !important;
+  }
+  .ssc-a4-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-bottom: 8px !important;
+  }
+  .ssc-a4-tbl th, .ssc-a4-tbl td {
+    border: 1px solid #1E293B !important;
+    padding: 4px 6px !important;
+    vertical-align: top !important;
+    color: #000000 !important;
+    font-size: 9pt !important;
+  }
+  .ssc-a4-tbl th {
+    background: #F1F5F9 !important;
+    text-align: left !important;
+    font-weight: 700 !important;
+  }
+  .ssc-a4-meta td {
+    border: 1px solid #94A3B8 !important;
+  }
+  .ssc-a4-sig {
+    width: 100% !important;
+    margin-top: 14px !important;
+    border: none !important;
+    border-collapse: collapse !important;
+  }
+  .ssc-a4-sig td {
+    border: none !important;
+    text-align: center !important;
+    width: 33.3% !important;
+    padding-top: 4px !important;
+    font-size: 9pt !important;
+    color: #000000 !important;
+  }
+  .ssc-a4-foot {
+    font-size: 8pt !important;
+    color: #475569 !important;
+    margin-top: 8px !important;
+    text-align: center !important;
+  }
+</style>
+
   <link rel="manifest" href="./manifest.json">
 </head>
 <body>
@@ -25201,8 +25291,6 @@ window.JadwalMod = (function () {
       alert('Pilih pasien terlebih dahulu di Sesi 1 sebelum mencetak Formulir SSC A4.');
       return;
     }
-    const win = window.open('', '_blank', 'width=900,height=1100');
-    if (!win) { alert('Izinkan pop-up browser untuk mencetak Formulir SSC A4.'); return; }
 
     function phaseRows(p) {
       return p.items.map(it => {
@@ -25211,43 +25299,43 @@ window.JadwalMod = (function () {
         const cnt = it.isCount && (form.cntKasa || form.cntJarum || form.cntInstrumen)
           ? '<div style="font-size:9pt;color:#334155;margin-top:2px;">Kasa: ' + esc(form.cntKasa || '-') + ' | Jarum: ' + esc(form.cntJarum || '-') + ' | Instrumen: ' + esc(form.cntInstrumen || '-') + '</div>'
           : '';
-        return '<tr><td style="width:22px;text-align:center;">' + it.num + '</td><td>' + esc(it.label) + nt + cnt + '</td><td style="width:92px;text-align:center;font-weight:700;">' + esc(v) + '</td></tr>';
+        return '<tr><td style="width:24px;text-align:center;">' + it.num + '</td><td>' + esc(it.label) + nt + cnt + '</td><td style="width:94px;text-align:center;font-weight:700;">' + esc(v) + '</td></tr>';
       }).join('');
     }
 
-    const docHtml = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Formulir SSC WHO - RSUD Sungai Lilin</title>'
-      + '<style>@page{size:A4 portrait;margin:12mm;}body{font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;color:#000;margin:0;}'
-      + 'h2{margin:0;font-size:13pt;text-align:center;}p.sub{margin:2px 0 8px;text-align:center;font-size:9pt;}'
-      + 'table{width:100%;border-collapse:collapse;margin-bottom:8px;}th,td{border:1px solid #1E293B;padding:4px 6px;vertical-align:top;}'
-      + 'th{background:#F1F5F9;text-align:left;font-size:9.5pt;}'
-      + '.meta td{border:1px solid #94A3B8;font-size:9pt;}.sig{width:100%;margin-top:14px;border:none;}.sig td{border:none;text-align:center;width:33.3%;padding-top:4px;}'
-      + '.foot{font-size:8pt;color:#475569;margin-top:8px;text-align:center;}</style></head><body>'
+    const bodyHtml = '<div class="ssc-a4-doc">'
       + '<h2>SURGICAL SAFETY CHECKLIST (SSC)</h2>'
-      + '<p class="sub">INSTALASI BEDAH SENTRAL (IBS) • RSUD SUNGAI LILIN<br>Berdasarkan WHO Surgical Safety Checklist, &copy; World Health Organization 2009</p>'
-      + '<table class="meta"><tr>'
+      + '<p class="ssc-a4-sub">INSTALASI BEDAH SENTRAL (IBS) &bull; RSUD SUNGAI LILIN<br>Berdasarkan WHO Surgical Safety Checklist, &copy; World Health Organization 2009</p>'
+      + '<table class="ssc-a4-tbl ssc-a4-meta"><tr>'
       + '<td><strong>Nama Pasien:</strong> ' + esc(form.nama || '-') + '</td><td><strong>No. RM:</strong> ' + esc(form.rm || '-') + '</td><td><strong>Tanggal:</strong> ' + esc(form.tanggal || '-') + '</td></tr>'
       + '<tr><td><strong>Prosedur:</strong> ' + esc(form.tindakan || '-') + '</td><td><strong>Dokter Operator:</strong> ' + esc(form.operator || '-') + '</td><td><strong>Dokter Anestesi:</strong> ' + esc(form.anestesi || '-') + '</td></tr>'
       + '<tr><td><strong>Penata Anestesi:</strong> ' + esc(form.penata || '-') + '</td><td colspan="2"><strong>Perawat Sirkuler:</strong> ' + esc(form.perawat || '-') + '</td></tr></table>'
       + WHO_PHASES.map(p => {
           const tf = p.key === 'signin' ? form.jamSignIn : (p.key === 'timeout' ? form.jamTimeOut : form.jamSignOut);
-          return '<table><thead><tr><th colspan="2">' + p.title + ' — ' + p.sub + '</th><th style="text-align:center;">Jam: ' + esc(tf || '__:__') + '</th></tr></thead><tbody>' + phaseRows(p) + '</tbody></table>';
+          return '<table class="ssc-a4-tbl"><thead><tr><th colspan="2">' + p.title + ' &mdash; ' + p.sub + '</th><th style="text-align:center;">Jam: ' + esc(tf || '__:__') + '</th></tr></thead><tbody>' + phaseRows(p) + '</tbody></table>';
         }).join('')
-      + '<table class="sig"><tr><td>Dokter Operator<br><br><br><br>( ' + esc(form.operator || '____________________') + ' )</td>'
+      + '<table class="ssc-a4-sig"><tr><td>Dokter Operator<br><br><br><br>( ' + esc(form.operator || '____________________') + ' )</td>'
       + '<td>Dokter / Penata Anestesi<br><br><br><br>( ' + esc(form.anestesi || form.penata || '____________________') + ' )</td>'
       + '<td>Perawat Sirkuler<br><br><br><br>( ' + esc(form.perawat || '____________________') + ' )</td></tr></table>'
-      + '<div class="foot">Based on the WHO Surgical Safety Checklist, &copy; World Health Organization 2009. All rights reserved.</div>'
-      + '<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script><script id="pabSwRegister">
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
-  });
-}
-</script>
-</body></html>';
+      + '<div class="ssc-a4-foot">Based on the WHO Surgical Safety Checklist, &copy; World Health Organization 2009. All rights reserved.</div>'
+      + '</div>';
 
-    win.document.open();
-    win.document.write(docHtml);
-    win.document.close();
+    // Render directly inside the native in-app #printPreviewModal (prevents blank about:blank popup on Android PWA!)
+    const modal = document.getElementById('printPreviewModal');
+    const vp = document.getElementById('printViewport');
+    const titleEl = document.getElementById('printModalTitle');
+    if (modal && vp) {
+      if (titleEl) titleEl.textContent = 'Pratinjau Formulir SSC WHO (A4 Portrait)';
+      window.__pabPrintDocTitle = 'SSC_WHO_' + (form.nama || 'Pasien').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      vp.innerHTML = '<div class="print-paper-a4 ssc-print-paper" id="activePrintPaper">' + bodyHtml + '</div>';
+      modal.classList.add('open');
+      setTimeout(() => {
+        const fitBtn = document.getElementById('btnPrintZoomFit');
+        if (fitBtn) fitBtn.click();
+      }, 45);
+    } else {
+      window.print();
+    }
   }
 
   function goToInputMenu() {
@@ -25566,6 +25654,13 @@ if ('serviceWorker' in navigator) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootAlive);
   else bootAlive();
 })();
+</script>
+<script id="pabSwRegister">
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
