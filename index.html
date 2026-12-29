@@ -9619,35 +9619,29 @@ html {
 
 <style id="pabDosisRedesignV20CSS">
 /* ==========================================================================
-   MENU DOSIS OBAT — ORIGINAL PALETTE RESTORED ON v21 LAYOUT (v22)
-   Original Frosted Glass + Indigo/Violet (#6366F1 / #6D28D9 / #8B5CF6)
-   + Medical Sky-Blue cc (#0369A1) + Mint Ready (#D1FAE5 / #065F46)
-   ALL layout, spacing, typography, cc-first & structural rules preserved!
+   MENU DOSIS OBAT — MODERN MEDICAL PRO (v27)
+   Deep Royal Blue (#172554 -> #1E3A8A -> #2563EB) + Warm Coral (#F97316)
+   Hero BB Typography (zero box-in-box) + cc-first Quick-Scan Dose Cards
    ========================================================================== */
 
-/* 1. Keep Dewasa/Anak syringe illustration removed */
 #pabDosisLiveStage { display: none !important; }
 
-/* 2. Root container */
 #pane-dosis .dm-root {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 2px 26px !important;
 }
 
-/* 3. Original Frosted White Glass Command Card (Zero Box-in-Box) */
 #pane-dosis .dm-sticky.dmc-sticky {
   position: relative !important;
   top: auto !important;
-  background: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(221, 214, 254, 0.85) !important;
+  background: linear-gradient(135deg, #172554 0%, #1E3A8A 48%, #2563EB 100%) !important;
+  border: 1px solid rgba(191, 219, 254, 0.24) !important;
   border-radius: 20px !important;
   padding: 15px 16px 14px !important;
   margin: 0 0 12px 0 !important;
-  box-shadow: 0 10px 26px -10px rgba(99, 102, 241, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  color: #0F172A !important;
+  box-shadow: 0 12px 28px -8px rgba(30, 58, 138, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 12px !important;
@@ -9661,7 +9655,7 @@ html {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, rgba(99, 102, 241, 0) 70%);
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.24) 0%, rgba(59, 130, 246, 0) 70%);
   pointer-events: none;
 }
 
@@ -9682,7 +9676,7 @@ html {
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: #7C3AED;
+  color: #93C5FD;
   text-transform: uppercase;
   line-height: 1.1;
 }
@@ -9690,14 +9684,14 @@ html {
   margin: 0 !important;
   font-size: 17px !important;
   font-weight: 800 !important;
-  color: #0F172A !important;
+  color: #FFFFFF !important;
   letter-spacing: -0.02em;
   line-height: 1.2 !important;
 }
 #pane-dosis .dm-ped-badge.dmc-ped {
-  background: #FEF3C7 !important;
-  color: #92400E !important;
-  border: 1px solid #FCD34D !important;
+  background: #FFEDD5 !important;
+  color: #C2410C !important;
+  border: 1px solid #FDBA74 !important;
   border-radius: 999px !important;
   padding: 3px 10px !important;
   font-size: 10.5px !important;
@@ -9705,7 +9699,6 @@ html {
   letter-spacing: 0.02em;
 }
 
-/* Open Hero BB Typography — ZERO inner box */
 #pane-dosis .dmc-bb-hero {
   background: transparent !important;
   border: none !important;
@@ -9732,7 +9725,7 @@ html {
   gap: 2px !important;
 }
 #pane-dosis .dmc-bb-lbl label {
-  color: #475569 !important;
+  color: #DBEAFE !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   letter-spacing: 0.02em !important;
@@ -9740,7 +9733,6 @@ html {
   text-transform: none !important;
 }
 
-/* Circular Minimalist Stepper + Large Hero Number */
 #pane-dosis .dmc-bb-stepper {
   display: inline-flex !important;
   align-items: center !important;
@@ -9755,9 +9747,9 @@ html {
   width: 36px !important;
   height: 36px !important;
   border-radius: 999px !important;
-  border: 1.5px solid #DDD6FE !important;
-  background: #F5F3FF !important;
-  color: #6D28D9 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
   font-size: 20px !important;
   font-weight: 700 !important;
   line-height: 1 !important;
@@ -9769,7 +9761,7 @@ html {
 }
 #pane-dosis .dmc-step-btn:hover,
 #pane-dosis .dmc-step-btn:active {
-  background: #EDE9FE !important;
+  background: rgba(255, 255, 255, 0.28) !important;
   transform: scale(0.94);
 }
 #pane-dosis .dmc-bb-val-wrap {
@@ -9778,7 +9770,7 @@ html {
   gap: 3px !important;
   padding: 0 4px !important;
   border: none !important;
-  border-bottom: 2px solid #C4B5FD !important;
+  border-bottom: 2px solid rgba(147, 197, 253, 0.55) !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -9788,7 +9780,7 @@ html {
   border: none !important;
   outline: none !important;
   background: transparent !important;
-  color: #0F172A !important;
+  color: #FFFFFF !important;
   font-size: 32px !important;
   font-weight: 900 !important;
   line-height: 1.05 !important;
@@ -9799,12 +9791,11 @@ html {
   font-variant-numeric: tabular-nums;
 }
 #pane-dosis .dmc-bb-unit {
-  color: #6D28D9 !important;
+  color: #93C5FD !important;
   font-size: 13px !important;
   font-weight: 800 !important;
 }
 
-/* Slim Quick Weight Presets (Original #6D28D9 Active) */
 #pane-dosis .dmc-presets {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
@@ -9814,9 +9805,9 @@ html {
 #pane-dosis .dmc-preset {
   height: 29px !important;
   border-radius: 999px !important;
-  border: 1px solid #E2E8F0 !important;
-  background: #F8FAFC !important;
-  color: #475569 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #DBEAFE !important;
   font-size: 11.5px !important;
   font-weight: 700 !important;
   cursor: pointer;
@@ -9824,19 +9815,16 @@ html {
   box-shadow: none !important;
 }
 #pane-dosis .dmc-preset:hover {
-  background: #F5F3FF !important;
-  border-color: #DDD6FE !important;
-  color: #6D28D9 !important;
+  background: rgba(255, 255, 255, 0.22) !important;
 }
 #pane-dosis .dmc-preset.active {
-  background: #6D28D9 !important;
-  color: #FFFFFF !important;
-  border-color: #6D28D9 !important;
+  background: #FFFFFF !important;
+  color: #1E3A8A !important;
+  border-color: #FFFFFF !important;
   font-weight: 800 !important;
-  box-shadow: 0 4px 10px -4px rgba(109, 40, 217, 0.55) !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22) !important;
 }
 
-/* 3 Action Pills: Clean White + Original Indigo-Violet Print A6 */
 #pane-dosis .dmc-actions {
   display: grid !important;
   grid-template-columns: 1fr 1fr 1.18fr !important;
@@ -9849,9 +9837,9 @@ html {
 #pane-dosis .dmc-actions .dmc-pill-btn {
   height: 35px !important;
   border-radius: 10px !important;
-  border: 1px solid #E2E8F0 !important;
-  background: #F8FAFC !important;
-  color: #334155 !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   display: inline-flex !important;
@@ -9866,31 +9854,26 @@ html {
   width: 14px !important;
   height: 14px !important;
   flex-shrink: 0;
-  color: #6D28D9 !important;
+  color: #93C5FD !important;
 }
 #pane-dosis .dmc-actions .dmc-pill-btn:hover,
 #pane-dosis .dmc-actions .dmc-pill-btn.active {
-  background: #F5F3FF !important;
-  border-color: #C4B5FD !important;
-  color: #5B21B6 !important;
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
 }
 #pane-dosis .dmc-actions .dmc-print-btn {
-  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%) !important;
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%) !important;
   color: #FFFFFF !important;
-  border: none !important;
+  border: 1px solid #FB923C !important;
   font-weight: 800 !important;
-  box-shadow: 0 6px 14px -6px rgba(99, 102, 241, 0.52) !important;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.38) !important;
   transform: none !important;
   animation: none !important;
 }
 #pane-dosis .dmc-actions .dmc-print-btn svg {
   color: #FFFFFF !important;
 }
-#pane-dosis .dmc-actions .dmc-print-btn:hover {
-  filter: brightness(1.06);
-}
 
-/* 4. Lightweight 5-Tab Sub-Menu (Original Indigo-Violet Active) */
 #pane-dosis #dosis_subtabs.dm-subtabs {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -9906,7 +9889,7 @@ html {
   min-height: 33px !important;
   padding: 6px 10px !important;
   border-radius: 10px !important;
-  border: 1px solid #E2E8F0 !important;
+  border: 1px solid #DBEAFE !important;
   background: #FFFFFF !important;
   color: #334155 !important;
   font-size: 11.5px !important;
@@ -9916,40 +9899,38 @@ html {
   justify-content: center !important;
   gap: 5px !important;
   white-space: nowrap !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 58, 138, 0.05) !important;
   transition: all 0.16s ease !important;
 }
 #pane-dosis #dosis_subtabs .dm-stab svg {
   width: 13px;
   height: 13px;
   flex-shrink: 0;
-  color: #6366F1;
+  color: #2563EB;
 }
 #pane-dosis #dosis_subtabs .dm-stab:hover {
-  border-color: #C4B5FD !important;
-  background: #F5F3FF !important;
-  color: #5B21B6 !important;
+  border-color: #93C5FD !important;
+  background: #EFF6FF !important;
+  color: #1E3A8A !important;
 }
 #pane-dosis #dosis_subtabs .dm-stab.active {
-  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%) !important;
+  background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%) !important;
   color: #FFFFFF !important;
-  border-color: #6366F1 !important;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.30) !important;
+  border-color: #1D4ED8 !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
 }
 #pane-dosis #dosis_subtabs .dm-stab.active svg {
-  color: #E0E7FF !important;
+  color: #BFDBFE !important;
 }
 
-/* 5. Drawers (Pasien & Timer OK) */
 #pane-dosis .dm-drawer {
   background: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
+  border: 1px solid #BFDBFE !important;
   border-radius: 14px !important;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 4px 14px rgba(30, 58, 138, 0.07) !important;
   margin-bottom: 12px !important;
 }
 
-/* 6. Search Bar & Category Chips (Original Dark Slate Active Chip) */
 #pane-dosis .dmc-filter-bar {
   background: transparent !important;
   border: none !important;
@@ -9970,16 +9951,12 @@ html {
   transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 #pane-dosis .dmc-search-pill:focus-within {
-  border-color: #7C3AED !important;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14) !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
 }
-#pane-dosis .dmc-search-pill svg {
-  color: #6D28D9 !important;
-}
-#pane-dosis .dmc-search-pill input {
-  font-size: 13px !important;
-  color: #0F172A !important;
-}
+#pane-dosis .dmc-search-pill svg { color: #2563EB !important; }
+#pane-dosis .dmc-search-pill input { font-size: 13px !important; color: #0F172A !important; }
+
 #pane-dosis .dmc-cat-chips {
   display: flex !important;
   gap: 6px !important;
@@ -10005,13 +9982,12 @@ html {
 }
 #pane-dosis .dmc-cat-chips button.active,
 #pane-dosis .dmc-cat-chip.active {
-  background: #0F172A !important;
+  background: #1D4ED8 !important;
   color: #FFFFFF !important;
-  border-color: #0F172A !important;
-  box-shadow: 0 3px 9px rgba(15, 23, 42, 0.22) !important;
+  border-color: #1D4ED8 !important;
+  box-shadow: 0 3px 9px rgba(29, 78, 216, 0.26) !important;
 }
 
-/* 7. Clean Category Section Headers (Original Soft Lavender-Slate) */
 #pane-dosis details.dm-grp {
   background: transparent !important;
   border: none !important;
@@ -10021,11 +9997,11 @@ html {
   margin: 0 0 15px 0 !important;
 }
 #pane-dosis details.dm-grp > summary {
-  background: linear-gradient(90deg, #F5F3FF 0%, #F8FAFC 100%) !important;
-  border: 1px solid #DDD6FE !important;
+  background: linear-gradient(90deg, #EFF6FF 0%, #F8FAFC 100%) !important;
+  border: 1px solid #BFDBFE !important;
   border-radius: 12px !important;
   padding: 8px 13px !important;
-  color: #3B0764 !important;
+  color: #1E3A8A !important;
   font-size: 13px !important;
   font-weight: 800 !important;
   display: flex !important;
@@ -10037,8 +10013,8 @@ html {
 #pane-dosis details.dm-grp > summary::-webkit-details-marker { display: none; }
 #pane-dosis details.dm-grp > summary .dm-chip {
   background: #FFFFFF !important;
-  color: #6D28D9 !important;
-  border: 1px solid #DDD6FE !important;
+  color: #1D4ED8 !important;
+  border: 1px solid #BFDBFE !important;
   border-radius: 999px !important;
   padding: 2px 9px !important;
   font-size: 10.5px !important;
@@ -10059,11 +10035,10 @@ html {
   }
 }
 
-/* 8. Quick-Scan Drug Cards (Original Palette) */
 #pane-dosis .dm-drug-card {
   background: #FFFFFF !important;
   border: 1px solid #E2E8F0 !important;
-  border-left-width: 4.5px !important;
+  border-left-width: 5px !important;
   border-radius: 13px !important;
   padding: 11px 12px !important;
   margin: 0 !important;
@@ -10071,7 +10046,7 @@ html {
   transition: box-shadow 0.16s ease, transform 0.14s ease !important;
 }
 #pane-dosis .dm-drug-card:hover {
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.09) !important;
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.08) !important;
 }
 #pane-dosis .dm-drug-hdr {
   display: flex !important;
@@ -10091,7 +10066,7 @@ html {
   cursor: pointer;
 }
 #pane-dosis .dm-drug-title input[type="checkbox"] {
-  accent-color: #6D28D9 !important;
+  accent-color: #2563EB !important;
   width: 16px !important;
   height: 16px !important;
   cursor: pointer;
@@ -10102,8 +10077,6 @@ html {
   gap: 6px !important;
   flex-wrap: wrap !important;
 }
-
-/* Passive Concentration Badge */
 #pane-dosis .dm-drug-meta > .dm-chip {
   background: #F1F5F9 !important;
   color: #475569 !important;
@@ -10113,12 +10086,10 @@ html {
   font-size: 10.5px !important;
   font-weight: 700 !important;
 }
-
-/* Concentration Toggle Switch */
 #pane-dosis .dm-conc-sw {
   display: inline-flex !important;
-  background: #F5F3FF !important;
-  border: 1px solid #DDD6FE !important;
+  background: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
   border-radius: 8px !important;
   padding: 2px !important;
   gap: 2px !important;
@@ -10134,34 +10105,29 @@ html {
   cursor: pointer;
 }
 #pane-dosis .dm-conc-sw button.active {
-  background: #6D28D9 !important;
+  background: #1D4ED8 !important;
   color: #FFFFFF !important;
 }
-
-/* Tactile Spuit / Siap Action Button (Original Mint Ready State) */
 #pane-dosis .dm-ready-btn {
   height: 26px !important;
   padding: 0 11px !important;
   border-radius: 999px !important;
-  border: 1.5px solid #C4B5FD !important;
+  border: 1.5px solid #2563EB !important;
   background: #FFFFFF !important;
-  color: #6D28D9 !important;
+  color: #1D4ED8 !important;
   font-size: 11px !important;
   font-weight: 800 !important;
   cursor: pointer;
   transition: all 0.15s ease !important;
 }
-#pane-dosis .dm-ready-btn:hover {
-  background: #F5F3FF !important;
-}
+#pane-dosis .dm-ready-btn:hover { background: #EFF6FF !important; }
 #pane-dosis .dm-ready-btn.on {
-  background: #D1FAE5 !important;
-  border-color: #34D399 !important;
-  color: #065F46 !important;
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.18) !important;
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%) !important;
+  border-color: #EA580C !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.30) !important;
 }
 
-/* 9. cc-First Dose Cells (Original Medical Sky-Blue #0369A1 cc) */
 #pane-dosis .dm-dose-scroll {
   overflow-x: auto !important;
   margin: 0 -2px !important;
@@ -10185,8 +10151,8 @@ html {
   white-space: nowrap !important;
 }
 #pane-dosis .dm-dose-tbl tbody td {
-  background: #F8FAFC !important;
-  border: 1px solid #E2E8F0 !important;
+  background: #EFF6FF !important;
+  border: 1px solid #DBEAFE !important;
   border-radius: 10px !important;
   padding: 7px 5px !important;
   text-align: center !important;
@@ -10196,7 +10162,7 @@ html {
 #pane-dosis .dm-dose-tbl tbody td .dm-cc {
   display: block !important;
   margin: 0 0 2px 0 !important;
-  color: #0369A1 !important;
+  color: #1D4ED8 !important;
   font-size: 14px !important;
   font-weight: 900 !important;
   letter-spacing: -0.02em;
@@ -10208,7 +10174,7 @@ html {
   font-weight: 700 !important;
 }
 #pane-dosis .dm-dose-tbl tbody td .dm-cap {
-  color: #DC2626 !important;
+  color: #EA580C !important;
   font-weight: 900 !important;
   margin-left: 1px;
 }
@@ -10216,9 +10182,9 @@ html {
   margin-top: 7px !important;
   padding: 5px 9px !important;
   border-radius: 8px !important;
-  background: #F5F3FF !important;
-  border: 1px solid #DDD6FE !important;
-  color: #5B21B6 !important;
+  background: #FFF7ED !important;
+  border: 1px solid #FED7AA !important;
+  color: #9A3412 !important;
   font-size: 11px !important;
 }
 #pane-dosis .dm-note {
@@ -10227,48 +10193,77 @@ html {
   color: #64748B !important;
   line-height: 1.35 !important;
 }
-
-/* 10. Cohesive Original Polish for Cairan, Pump, GDS & Elektrolit Cards */
 #pane-dosis .dm-card {
   background: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
+  border: 1px solid #DBEAFE !important;
   border-radius: 14px !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.05) !important;
 }
 #pane-dosis .dm-card h3 {
-  color: #1E1B4B !important;
-  border-bottom: 1px solid #F1F5F9;
+  color: #1E3A8A !important;
+  border-bottom: 1px solid #EFF6FF;
   padding-bottom: 7px;
   margin-bottom: 10px;
 }
 
-/* Desktop horizontal layout */
 @media (min-width: 760px) {
-  #pane-dosis .dm-sticky.dmc-sticky {
-    padding: 16px 22px !important;
-  }
+  #pane-dosis .dm-sticky.dmc-sticky { padding: 16px 22px !important; }
   #pane-dosis .dmc-bb-hero {
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
   }
-  #pane-dosis .dmc-presets {
-    width: auto !important;
-    min-width: 268px;
-  }
-  #pane-dosis #dosis_subtabs.dm-subtabs {
-    flex-wrap: nowrap !important;
-  }
+  #pane-dosis .dmc-presets { width: auto !important; min-width: 268px; }
+  #pane-dosis #dosis_subtabs.dm-subtabs { flex-wrap: nowrap !important; }
 }
 </style>
 
 <style id="pabMaskRevealScrollCSS">
+  /* Silky 60/120fps Scroll & Mobile GPU Optimizations (v24) */
+  html, body {
+    -webkit-overflow-scrolling: touch;
+  }
+  main.content {
+    touch-action: pan-y;
+  }
+  .pab-sr-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  @media (max-width: 900px) {
+    /* Eliminate expensive per-frame backdrop-filter re-blur during Android scroll */
+    .dm-sticky.dmc-sticky,
+    .bottom-nav,
+    .topbar,
+    .card,
+    .dm-drug-card,
+    .jd-card,
+    .pic-sec-card,
+    .pic-sticky-dock {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .bottom-nav,
+    .topbar {
+      background-color: rgba(255, 255, 255, 0.97) !important;
+    }
+  }
+  #pane-dosis .dm-drug-card,
+  #pane-beranda .pgt-card,
+  #pane-mutu .mutu-gauge-card,
+  #pane-jadwal .jd-card,
+  #pane-input .pic-sec-card {
+    contain: layout style;
+  }
+
+  /* Slow, Silky GPU Mask Reveal (1.15s) — NO will-change on idle off-screen cards */
   @keyframes pabMaskWipeIn {
     0% {
       clip-path: inset(0 0 100% 0 round 16px);
       -webkit-clip-path: inset(0 0 100% 0 round 16px);
-      opacity: 0.04;
-      transform: translate3d(0, 42px, 0) scale(0.96);
+      opacity: 0.05;
+      transform: translate3d(0, 36px, 0) scale(0.965);
     }
     100% {
       clip-path: inset(0 0 0% 0 round 16px);
@@ -10278,17 +10273,14 @@ html {
     }
   }
   .pab-mr-ready {
-    clip-path: inset(0 0 100% 0 round 16px) !important;
-    -webkit-clip-path: inset(0 0 100% 0 round 16px) !important;
-    opacity: 0.04 !important;
-    transform: translate3d(0, 42px, 0) scale(0.96) !important;
+    opacity: 0 !important;
+    transform: translate3d(0, 34px, 0) scale(0.965) !important;
     animation: none !important;
     transition: none !important;
-    will-change: clip-path, transform, opacity;
   }
   .pab-mr-anim {
     animation: pabMaskWipeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both !important;
-    will-change: clip-path, transform, opacity;
+    will-change: transform, opacity;
   }
   .pab-mr-done {
     clip-path: none !important;
@@ -10310,6 +10302,1724 @@ html {
     }
   }
 </style>
+
+<style id="pabDosisCategoryColorsV25CSS">
+/* ==========================================================================
+   COLOR-CODED DRUG CATEGORY BLOCKS (8 GOLONGAN OBAT — v25)
+   1. Premedikasi (Teal)       | 2. Emergency (Crimson Red)
+   3. Induksi Hipnotik (Amber) | 4. Induksi Opioid (Sky Blue)
+   5. Muscle Relaxant (Coral)  | 6. Penunjang (Emerald)
+   7. Analgetik NSAID (Violet) | 8. Reversal (Magenta Rose)
+   ========================================================================== */
+
+#pane-dosis details.dm-grp[data-grp-idx] {
+  border-radius: 16px !important;
+  padding: 9px 9px 10px !important;
+  margin: 0 0 14px 0 !important;
+  border-width: 1.5px !important;
+  border-style: solid !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx] > summary {
+  border-radius: 11px !important;
+  border-left-width: 5px !important;
+  padding: 8px 12px !important;
+}
+
+/* 1. Premedikasi — Teal / Tosca */
+#pane-dosis details.dm-grp[data-grp-idx="1"] {
+  background: #F0FDFA !important;
+  border-color: #99F6E4 !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="1"] > summary {
+  background: linear-gradient(90deg, #CCFBF1 0%, #FFFFFF 100%) !important;
+  border: 1px solid #5EEAD4 !important;
+  border-left: 5px solid #0D9488 !important;
+  color: #115E59 !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="1"] > summary .dm-chip {
+  color: #0F766E !important;
+  border-color: #5EEAD4 !important;
+}
+
+/* 2. Emergency — Crimson Red (ISO Emergency) */
+#pane-dosis details.dm-grp[data-grp-idx="2"] {
+  background: #FEF2F2 !important;
+  border-color: #FECACA !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="2"] > summary {
+  background: linear-gradient(90deg, #FEE2E2 0%, #FFFFFF 100%) !important;
+  border: 1px solid #FCA5A5 !important;
+  border-left: 5px solid #DC2626 !important;
+  color: #991B1B !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="2"] > summary .dm-chip {
+  color: #B91C1C !important;
+  border-color: #FCA5A5 !important;
+}
+
+/* 3. Induksi: Hipnotik — Amber Gold (ISO Induction) */
+#pane-dosis details.dm-grp[data-grp-idx="3"] {
+  background: #FFFBEB !important;
+  border-color: #FDE68A !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="3"] > summary {
+  background: linear-gradient(90deg, #FEF3C7 0%, #FFFFFF 100%) !important;
+  border: 1px solid #FCD34D !important;
+  border-left: 5px solid #D97706 !important;
+  color: #92400E !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="3"] > summary .dm-chip {
+  color: #B45309 !important;
+  border-color: #FCD34D !important;
+}
+
+/* 4. Induksi: Analgetik Opioid — Sky Blue (ISO Opioid) */
+#pane-dosis details.dm-grp[data-grp-idx="4"] {
+  background: #F0F9FF !important;
+  border-color: #BAE6FD !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="4"] > summary {
+  background: linear-gradient(90deg, #E0F2FE 0%, #FFFFFF 100%) !important;
+  border: 1px solid #7DD3FC !important;
+  border-left: 5px solid #0284C7 !important;
+  color: #075985 !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="4"] > summary .dm-chip {
+  color: #0369A1 !important;
+  border-color: #7DD3FC !important;
+}
+
+/* 5. Induksi: Muscle Relaxant — Coral Orange (ISO Relaxant) */
+#pane-dosis details.dm-grp[data-grp-idx="5"] {
+  background: #FFF7ED !important;
+  border-color: #FED7AA !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="5"] > summary {
+  background: linear-gradient(90deg, #FFEDD5 0%, #FFFFFF 100%) !important;
+  border: 1px solid #FDBA74 !important;
+  border-left: 5px solid #EA580C !important;
+  color: #9A3412 !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="5"] > summary .dm-chip {
+  color: #C2410C !important;
+  border-color: #FDBA74 !important;
+}
+
+/* 6. Penunjang — Emerald Green */
+#pane-dosis details.dm-grp[data-grp-idx="6"] {
+  background: #ECFDF5 !important;
+  border-color: #A7F3D0 !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="6"] > summary {
+  background: linear-gradient(90deg, #D1FAE5 0%, #FFFFFF 100%) !important;
+  border: 1px solid #6EE7B7 !important;
+  border-left: 5px solid #059669 !important;
+  color: #065F46 !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="6"] > summary .dm-chip {
+  color: #047857 !important;
+  border-color: #6EE7B7 !important;
+}
+
+/* 7. Analgetik Perifer / NSAID — Violet Purple */
+#pane-dosis details.dm-grp[data-grp-idx="7"] {
+  background: #F5F3FF !important;
+  border-color: #DDD6FE !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="7"] > summary {
+  background: linear-gradient(90deg, #EDE9FE 0%, #FFFFFF 100%) !important;
+  border: 1px solid #C4B5FD !important;
+  border-left: 5px solid #7C3AED !important;
+  color: #5B21B6 !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="7"] > summary .dm-chip {
+  color: #6D28D9 !important;
+  border-color: #C4B5FD !important;
+}
+
+/* 8. Reversal — Magenta Rose */
+#pane-dosis details.dm-grp[data-grp-idx="8"] {
+  background: #FDF2F8 !important;
+  border-color: #FBCFE8 !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="8"] > summary {
+  background: linear-gradient(90deg, #FCE7F3 0%, #FFFFFF 100%) !important;
+  border: 1px solid #F9A8D4 !important;
+  border-left: 5px solid #DB2777 !important;
+  color: #9D174D !important;
+}
+#pane-dosis details.dm-grp[data-grp-idx="8"] > summary .dm-chip {
+  color: #BE185D !important;
+  border-color: #F9A8D4 !important;
+}
+
+/* Matching color accents on category filter chips (#dmcCatChips) */
+#pane-dosis #dmcCatChips button:nth-child(2) { border-color: #5EEAD4 !important; color: #0F766E !important; }
+#pane-dosis #dmcCatChips button:nth-child(2).active { background: #0D9488 !important; border-color: #0D9488 !important; color: #FFFFFF !important; }
+#pane-dosis #dmcCatChips button:nth-child(3) { border-color: #FCA5A5 !important; color: #B91C1C !important; }
+#pane-dosis #dmcCatChips button:nth-child(3).active { background: #DC2626 !important; border-color: #DC2626 !important; color: #FFFFFF !important; }
+#pane-dosis #dmcCatChips button:nth-child(4) { border-color: #FCD34D !important; color: #B45309 !important; }
+#pane-dosis #dmcCatChips button:nth-child(4).active { background: #D97706 !important; border-color: #D97706 !important; color: #FFFFFF !important; }
+#pane-dosis #dmcCatChips button:nth-child(5) { border-color: #7DD3FC !important; color: #0369A1 !important; }
+#pane-dosis #dmcCatChips button:nth-child(5).active { background: #0284C7 !important; border-color: #0284C7 !important; color: #FFFFFF !important; }
+#pane-dosis #dmcCatChips button:nth-child(6) { border-color: #FDBA74 !important; color: #C2410C !important; }
+#pane-dosis #dmcCatChips button:nth-child(6).active { background: #EA580C !important; border-color: #EA580C !important; color: #FFFFFF !important; }
+#pane-dosis #dmcCatChips button:nth-child(7) { border-color: #6EE7B7 !important; color: #047857 !important; }
+#pane-dosis #dmcCatChips button:nth-child(7).active { background: #059669 !important; border-color: #059669 !important; color: #FFFFFF !important; }
+#pane-dosis #dmcCatChips button:nth-child(8) { border-color: #C4B5FD !important; color: #6D28D9 !important; }
+#pane-dosis #dmcCatChips button:nth-child(8).active { background: #7C3AED !important; border-color: #7C3AED !important; color: #FFFFFF !important; }
+#pane-dosis #dmcCatChips button:nth-child(9) { border-color: #F9A8D4 !important; color: #BE185D !important; }
+#pane-dosis #dmcCatChips button:nth-child(9).active { background: #DB2777 !important; border-color: #DB2777 !important; color: #FFFFFF !important; }
+</style>
+
+
+<style id="pabSscStyle">
+/* ==================== SURGICAL SAFETY CHECKLIST (WHO 2009) ==================== */
+#pane-beranda .beranda-mutu-inner {
+  display: block !important;
+}
+#pane-ssc .ssc-root {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2px 28px;
+}
+.ssc-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #0284C7 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+.ssc-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ssc-eyebrow {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #7DD3FC;
+  text-transform: uppercase;
+}
+.ssc-hero h1 {
+  margin: 2px 0 3px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+.ssc-hero p {
+  margin: 0;
+  font-size: 11.5px;
+  color: #E0F2FE;
+  line-height: 1.35;
+}
+.ssc-prog-wrap {
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+.ssc-prog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ssc-prog-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.ssc-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38BDF8 0%, #34D399 100%);
+  transition: width 0.25s ease;
+}
+.ssc-phase-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 9px;
+}
+.ssc-ppill {
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.10);
+  color: #E0F2FE;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.ssc-ppill.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+.ssc-ppill .ssc-ppill-cnt {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.ssc-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  contain: layout style;
+}
+.ssc-card-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.ssc-card-hdr h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+}
+.ssc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 760px) {
+  .ssc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ssc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ssc-field.full { grid-column: 1 / -1; }
+.ssc-field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+}
+.ssc-field input, .ssc-field select, .ssc-field textarea {
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: #0F172A;
+  background: #F8FAFC;
+  font-family: inherit;
+}
+.ssc-field input:focus, .ssc-field select:focus, .ssc-field textarea:focus {
+  outline: none;
+  border-color: #0284C7;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+/* Phase Cards (3 distinct clinical colors) */
+.ssc-phase-card {
+  border-radius: 16px;
+  padding: 12px 13px;
+  margin-bottom: 13px;
+  border: 1.5px solid #CBD5E1;
+  contain: layout style;
+}
+.ssc-phase-card.phase-signin {
+  background: #F0F9FF;
+  border-color: #7DD3FC;
+}
+.ssc-phase-card.phase-timeout {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+}
+.ssc-phase-card.phase-signout {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+}
+.ssc-phase-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 9px;
+  margin-bottom: 9px;
+  border-bottom: 1px dashed rgba(15, 23, 42, 0.14);
+}
+.ssc-phase-title {
+  display: flex;
+  flex-direction: column;
+}
+.ssc-phase-title strong {
+  font-size: 14.5px;
+  font-weight: 900;
+}
+.phase-signin .ssc-phase-title strong { color: #075985; }
+.phase-timeout .ssc-phase-title strong { color: #92400E; }
+.phase-signout .ssc-phase-title strong { color: #065F46; }
+.ssc-phase-title span {
+  font-size: 11px;
+  color: #475569;
+  font-weight: 600;
+}
+.ssc-phase-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ssc-time-inp {
+  width: 86px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  padding: 0 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+.ssc-mini-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ssc-mini-btn:hover { background: #F1F5F9; }
+.ssc-mini-btn.ok {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+
+.ssc-item {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ssc-item.checked-ok {
+  border-left: 4px solid #10B981;
+}
+.ssc-item.checked-warn {
+  border-left: 4px solid #F59E0B;
+}
+.ssc-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ssc-item-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  color: #334155;
+  font-size: 10.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ssc-item-text {
+  flex: 1;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.35;
+}
+.ssc-item-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748B;
+  margin-top: 2px;
+}
+.ssc-opts {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ssc-opt-btn {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.ssc-opt-btn.active-ya {
+  background: #059669;
+  border-color: #059669;
+  color: #FFFFFF;
+}
+.ssc-opt-btn.active-warn {
+  background: #D97706;
+  border-color: #D97706;
+  color: #FFFFFF;
+}
+.ssc-opt-btn.active-na {
+  background: #475569;
+  border-color: #475569;
+  color: #FFFFFF;
+}
+.ssc-note-inp {
+  width: 100%;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 11.5px;
+  color: #0F172A;
+  background: #F8FAFC;
+}
+.ssc-count-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.ssc-actions-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+.ssc-act-btn {
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ssc-act-btn.save {
+  background: linear-gradient(135deg, #059669, #10B981);
+  border-color: #059669;
+  color: #FFFFFF;
+  box-shadow: 0 5px 14px -6px rgba(5, 150, 105, 0.5);
+}
+.ssc-act-btn.print {
+  background: linear-gradient(135deg, #1E40AF, #2563EB);
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+  box-shadow: 0 5px 14px -6px rgba(37, 99, 235, 0.5);
+}
+.ssc-hist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  background: #F8FAFC;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+</style>
+
+<style id="pabDosisGroupColorsV25CSS">
+/* ==========================================================================
+   MENU DOSIS OBAT — 8 WARNA KHAS PER BLOK GOLONGAN OBAT (v25)
+   ISO-26825 Inspired Clinical Differentiation
+   ========================================================================== */
+#pane-dosis #dosis_paneObat > details.dm-grp {
+  border-radius: 16px !important;
+  padding: 9px !important;
+  margin: 0 0 14px 0 !important;
+  border: 1.5px solid var(--grp-bdr, #E2E8F0) !important;
+  background: var(--grp-bg, #F8FAFC) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035) !important;
+}
+#pane-dosis #dosis_paneObat > details.dm-grp > summary {
+  background: var(--grp-hdr-bg, #F1F5F9) !important;
+  border: 1px solid var(--grp-bdr, #CBD5E1) !important;
+  border-left: 5px solid var(--grp-accent, #6D28D9) !important;
+  color: var(--grp-txt, #0F172A) !important;
+  border-radius: 11px !important;
+  padding: 9px 12px !important;
+}
+#pane-dosis #dosis_paneObat > details.dm-grp > summary .dm-chip {
+  background: #FFFFFF !important;
+  color: var(--grp-accent, #6D28D9) !important;
+  border: 1px solid var(--grp-bdr, #CBD5E1) !important;
+  font-weight: 800 !important;
+}
+
+/* 1. Premedikasi — Teal / Tosca Klinis */
+#pane-dosis #dosis_paneObat > details.dm-grp:nth-of-type(1) {
+  --grp-bg: #F0FDFA;
+  --grp-hdr-bg: linear-gradient(90deg, #CCFBF1 0%, #F0FDFA 100%);
+  --grp-bdr: #99F6E4;
+  --grp-accent: #0D9488;
+  --grp-txt: #115E59;
+}
+/* 2. Emergency — Merah Darurat (Crimson) */
+#pane-dosis #dosis_paneObat > details.dm-grp:nth-of-type(2) {
+  --grp-bg: #FEF2F2;
+  --grp-hdr-bg: linear-gradient(90deg, #FEE2E2 0%, #FEF2F2 100%);
+  --grp-bdr: #FECACA;
+  --grp-accent: #DC2626;
+  --grp-txt: #991B1B;
+}
+/* 3. Induksi: Hipnotik — Kuning Emas (ISO Induction) */
+#pane-dosis #dosis_paneObat > details.dm-grp:nth-of-type(3) {
+  --grp-bg: #FEFCE8;
+  --grp-hdr-bg: linear-gradient(90deg, #FEF08A 0%, #FEFCE8 100%);
+  --grp-bdr: #FDE047;
+  --grp-accent: #CA8A04;
+  --grp-txt: #854D0E;
+}
+/* 4. Induksi: Analgetik Opioid — Biru Langit (ISO Opioid) */
+#pane-dosis #dosis_paneObat > details.dm-grp:nth-of-type(4) {
+  --grp-bg: #F0F9FF;
+  --grp-hdr-bg: linear-gradient(90deg, #E0F2FE 0%, #F0F9FF 100%);
+  --grp-bdr: #BAE6FD;
+  --grp-accent: #0284C7;
+  --grp-txt: #075985;
+}
+/* 5. Induksi: Muscle Relaxant — Merah Muda / Rose (ISO Relaxant) */
+#pane-dosis #dosis_paneObat > details.dm-grp:nth-of-type(5) {
+  --grp-bg: #FFF1F2;
+  --grp-hdr-bg: linear-gradient(90deg, #FFE4E6 0%, #FFF1F2 100%);
+  --grp-bdr: #FECDD3;
+  --grp-accent: #E11D48;
+  --grp-txt: #9F1239;
+}
+/* 6. Penunjang — Hijau Zamrud (Emerald) */
+#pane-dosis #dosis_paneObat > details.dm-grp:nth-of-type(6) {
+  --grp-bg: #ECFDF5;
+  --grp-hdr-bg: linear-gradient(90deg, #D1FAE5 0%, #ECFDF5 100%);
+  --grp-bdr: #A7F3D0;
+  --grp-accent: #059669;
+  --grp-txt: #065F46;
+}
+/* 7. Analgetik Perifer / NSAID — Oranye Hangat (Amber-Orange) */
+#pane-dosis #dosis_paneObat > details.dm-grp:nth-of-type(7) {
+  --grp-bg: #FFF7ED;
+  --grp-hdr-bg: linear-gradient(90deg, #FFEDD5 0%, #FFF7ED 100%);
+  --grp-bdr: #FED7AA;
+  --grp-accent: #EA580C;
+  --grp-txt: #9A3412;
+}
+/* 8. Reversal — Ungu Violet (Antagonist) */
+#pane-dosis #dosis_paneObat > details.dm-grp:nth-of-type(8) {
+  --grp-bg: #F5F3FF;
+  --grp-hdr-bg: linear-gradient(90deg, #EDE9FE 0%, #F5F3FF 100%);
+  --grp-bdr: #DDD6FE;
+  --grp-accent: #7C3AED;
+  --grp-txt: #5B21B6;
+}
+
+/* Matching color dot indicators on the Category Filter Chips */
+#pane-dosis #dmcCatChips button:nth-child(n+2)::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+#pane-dosis #dmcCatChips button:nth-child(2)::before { background: #0D9488; }
+#pane-dosis #dmcCatChips button:nth-child(3)::before { background: #DC2626; }
+#pane-dosis #dmcCatChips button:nth-child(4)::before { background: #CA8A04; }
+#pane-dosis #dmcCatChips button:nth-child(5)::before { background: #0284C7; }
+#pane-dosis #dmcCatChips button:nth-child(6)::before { background: #E11D48; }
+#pane-dosis #dmcCatChips button:nth-child(7)::before { background: #059669; }
+#pane-dosis #dmcCatChips button:nth-child(8)::before { background: #EA580C; }
+#pane-dosis #dmcCatChips button:nth-child(9)::before { background: #7C3AED; }
+</style>
+<style id="pabSscWizardV25CSS">
+/* ==================== SSC 4-SESSION WIZARD STYLES (v25) ==================== */
+#pane-ssc .ssc-hero { height: auto !important; padding-bottom: 16px !important; }
+#pane-ssc .ssc-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+#pane-ssc .ssc-step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: center;
+  line-height: 1.2;
+}
+#pane-ssc .ssc-step-btn .ssc-step-num {
+  font-size: 9.5px;
+  font-weight: 800;
+  opacity: 0.85;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+#pane-ssc .ssc-step-btn .ssc-step-cnt {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  margin-top: 1px;
+}
+#pane-ssc .ssc-step-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+#pane-ssc .ssc-step-btn.active .ssc-step-cnt {
+  background: #EDE9FE;
+  color: #5B21B6;
+}
+#pane-ssc .ssc-step-btn.locked {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+#pane-ssc .ssc-search-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+#pane-ssc .ssc-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #6366F1;
+  pointer-events: none;
+}
+#pane-ssc #sscSearchPasien {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px 0 38px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#pane-ssc #sscSearchPasien:focus {
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+#pane-ssc .ssc-lock-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1E3A8A;
+  font-size: 11.5px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+#pane-ssc .ssc-pt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+#pane-ssc .ssc-pt-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+#pane-ssc .ssc-pt-card:hover {
+  border-color: #6366F1;
+  background: #F5F3FF;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
+}
+#pane-ssc .ssc-pt-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0F172A;
+}
+#pane-ssc .ssc-pt-meta {
+  font-size: 11px;
+  color: #475569;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+#pane-ssc .ssc-pt-team {
+  font-size: 10.5px;
+  color: #64748B;
+  margin-top: 3px;
+}
+#pane-ssc .ssc-pt-go {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+#pane-ssc .ssc-pt-badge-done {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #D1FAE5;
+  color: #065F46;
+  font-size: 10px;
+  font-weight: 800;
+}
+#pane-ssc .ssc-empty-box {
+  text-align: center;
+  padding: 22px 14px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1.5px dashed #CBD5E1;
+  color: #475569;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+#pane-ssc .ssc-go-input-btn {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.30);
+}
+#pane-ssc .ssc-ro-banner {
+  background: #FFFFFF;
+  border: 1.5px solid #DDD6FE;
+  border-radius: 14px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.06);
+}
+#pane-ssc .ssc-ro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+#pane-ssc .ssc-ro-lock-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #5B21B6;
+  background: #F5F3FF;
+  border: 1px solid #DDD6FE;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+#pane-ssc .ssc-ro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  font-size: 11.5px;
+}
+@media (min-width: 720px) {
+  #pane-ssc .ssc-ro-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+#pane-ssc .ssc-ro-item span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+#pane-ssc .ssc-ro-item strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0F172A;
+  margin-top: 1px;
+}
+#pane-ssc .ssc-wiz-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+#pane-ssc .ssc-wiz-btn {
+  flex: 1 1 130px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#pane-ssc .ssc-wiz-btn.next {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  border-color: #6366F1;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.28);
+}
+</style>
+<style id="pabAliveMotionAndSscV25CSS">
+/* ==========================================================================
+   1. PWA HIDUP MOTION SYSTEM (Offline GSAP/SplitText + Motion + Lenis)
+   ========================================================================== */
+@keyframes pabSplitWordIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) rotateX(-24deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+.pab-st-word {
+  display: inline-block;
+  will-change: transform, opacity;
+  animation: pabSplitWordIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pabSpringPop {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.93); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pabFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes sscLiquidShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes sscRingPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.36); }
+  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+}
+@keyframes sscCardRise {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Tactile Motion/Framer-style Spring Press & Hover across interactive UI */
+.dm-drug-card, .dm-stab, .dmc-pill-btn, .dmc-preset, .dmc-step-btn,
+.jd-card, .pic-sec-card, .ssc-pt-mini, .ssc-step-btn, .ssc-opt-btn,
+.ssc-act-btn, .bnav-btn {
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.22s ease,
+              background-color 0.2s ease,
+              border-color 0.2s ease !important;
+}
+.dm-stab:active, .dmc-pill-btn:active, .dmc-preset:active,
+.ssc-pt-mini:active, .ssc-step-btn:active, .ssc-opt-btn:active,
+.ssc-act-btn:active, .bnav-btn:active {
+  transform: scale(0.95) !important;
+}
+@media (hover: hover) {
+  .ssc-pt-mini:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(13, 148, 136, 0.22) !important;
+    border-color: #5EEAD4 !important;
+  }
+}
+
+/* ==========================================================================
+   2. FITUR SSC — HEADER REMOVED, ANIMATED PROGRESS COCKPIT + SESI 1 ZERO-SCROLL
+   ========================================================================== */
+#pane-ssc .ssc-root {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2px 2px 18px !important;
+}
+
+/* Compact Animated Progress Cockpit (replaces bulky header) */
+#pane-ssc .ssc-prog-cockpit {
+  background: linear-gradient(135deg, #0F172A 0%, #134E4A 58%, #0D9488 100%);
+  border-radius: 18px;
+  padding: 12px 14px 11px;
+  margin: 0 0 12px 0;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.36);
+  position: relative;
+  overflow: hidden;
+}
+#pane-ssc .ssc-prog-cockpit::after {
+  content: "";
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.26) 0%, transparent 70%);
+  pointer-events: none;
+}
+#pane-ssc .ssc-pc-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 9px;
+  position: relative;
+  z-index: 1;
+}
+#pane-ssc .ssc-ring-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+#pane-ssc .ssc-ring-wrap.is-complete {
+  animation: sscRingPulse 1.8s infinite;
+}
+#pane-ssc .ssc-ring-svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+}
+#pane-ssc .ssc-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 4.5;
+}
+#pane-ssc .ssc-ring-fg {
+  fill: none;
+  stroke: url(#sscRingGrad);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#pane-ssc .ssc-ring-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+#pane-ssc .ssc-pc-meta {
+  flex: 1;
+  min-width: 0;
+}
+#pane-ssc .ssc-pc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+#pane-ssc .ssc-pc-lbl {
+  font-size: 12px;
+  font-weight: 800;
+  color: #F0FDFA;
+  letter-spacing: 0.01em;
+}
+#pane-ssc .ssc-pc-cnt {
+  font-size: 11px;
+  font-weight: 800;
+  color: #99F6E4;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+#pane-ssc .ssc-liquid-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+#pane-ssc .ssc-liquid-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2DD4BF 0%, #34D399 55%, #38BDF8 100%);
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+#pane-ssc .ssc-liquid-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: sscLiquidShimmer 2.1s ease-in-out infinite;
+}
+
+/* Compact 4-Session Stepper inside Cockpit */
+#pane-ssc .ssc-stepper {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 5px !important;
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+#pane-ssc .ssc-step-btn {
+  padding: 5px 4px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #E2E8F0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 1px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+#pane-ssc .ssc-step-btn.active {
+  background: #FFFFFF !important;
+  color: #0F766E !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+}
+#pane-ssc .ssc-step-btn.locked {
+  opacity: 0.56 !important;
+}
+#pane-ssc .ssc-step-num {
+  font-size: 9px !important;
+  opacity: 0.8;
+  font-weight: 800 !important;
+}
+#pane-ssc .ssc-step-cnt {
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+}
+
+/* Sesi 1 Zero-Scroll Spotlight Section */
+#pane-ssc .ssc-s1-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+#pane-ssc .ssc-s1-greet {
+  margin: 2px 2px 0;
+  font-size: 21px;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+#pane-ssc .ssc-s1-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 0 12px;
+  height: 43px;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#pane-ssc .ssc-s1-search-box:focus-within {
+  border-color: #0D9488;
+  box-shadow: 0 0 0 3.5px rgba(13, 148, 136, 0.16);
+}
+#pane-ssc .ssc-s1-search-box svg {
+  width: 17px;
+  height: 17px;
+  color: #0D9488;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+#pane-ssc .ssc-s1-search-box input {
+  flex: 1 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #0F172A !important;
+}
+#pane-ssc .ssc-s1-clear {
+  border: none;
+  background: #F1F5F9;
+  color: #64748B;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#pane-ssc .ssc-s1-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+}
+
+/* 5 Compact Zero-Scroll Patient Cards */
+#pane-ssc .ssc-pt-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#pane-ssc .ssc-pt-mini {
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #0D9488;
+  border-radius: 13px;
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  animation: sscCardRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#pane-ssc .ssc-pt-mini-main {
+  min-width: 0;
+  flex: 1;
+}
+#pane-ssc .ssc-pt-mini-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#pane-ssc .ssc-pt-mini-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#pane-ssc .ssc-pt-mini-sub {
+  font-size: 11px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+#pane-ssc .ssc-pt-mini-pill {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #F0FDFA;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
+}
+#pane-ssc .ssc-pt-mini-pill.done {
+  background: #D1FAE5;
+  color: #065F46;
+  border-color: #6EE7B7;
+}
+#pane-ssc .ssc-pt-mini-arrow {
+  flex-shrink: 0;
+  color: #0D9488;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* Zero-Scroll Spring Patient Detail Modal */
+#sscPtDetailModal {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(15, 23, 42, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  animation: pabFadeIn 0.2s ease both;
+}
+#sscPtDetailModal .ssc-det-card {
+  width: 100%;
+  max-width: 420px;
+  background: #FFFFFF;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 56px -12px rgba(15, 23, 42, 0.38);
+  animation: pabSpringPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+#sscPtDetailModal .ssc-det-hdr {
+  background: linear-gradient(135deg, #0F172A 0%, #115E59 60%, #0D9488 100%);
+  color: #FFFFFF;
+  padding: 15px 16px 13px;
+  position: relative;
+}
+#sscPtDetailModal .ssc-det-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#sscPtDetailModal .ssc-det-name {
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.2;
+  padding-right: 36px;
+  margin: 0 0 6px 0;
+}
+#sscPtDetailModal .ssc-det-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#sscPtDetailModal .ssc-det-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #F0FDFA;
+}
+#sscPtDetailModal .ssc-det-badge.ok {
+  background: #34D399;
+  color: #064E3B;
+}
+#sscPtDetailModal .ssc-det-body {
+  padding: 13px 15px 14px;
+}
+#sscPtDetailModal .ssc-det-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 13px;
+}
+#sscPtDetailModal .ssc-det-cell {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  padding: 7px 9px;
+}
+#sscPtDetailModal .ssc-det-cell.full {
+  grid-column: span 2;
+  background: #F0FDFA;
+  border-color: #CCFBF1;
+}
+#sscPtDetailModal .ssc-det-cell span {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748B;
+  margin-bottom: 2px;
+}
+#sscPtDetailModal .ssc-det-cell strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+}
+#sscPtDetailModal .ssc-det-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 8px;
+}
+#sscPtDetailModal .ssc-act-btn {
+  height: 40px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1.5px solid transparent;
+}
+#sscPtDetailModal .ssc-act-btn.edit {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #BFDBFE;
+}
+#sscPtDetailModal .ssc-act-btn.del {
+  background: #FEF2F2;
+  color: #DC2626;
+  border-color: #FECACA;
+}
+#sscPtDetailModal .ssc-act-btn.ssc {
+  background: linear-gradient(135deg, #0D9488 0%, #059669 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -4px rgba(5, 150, 105, 0.45);
+}
+</style>
+<style id="pabSscCockpitV27CSS">
+/* ==================== INTERACTIVE SSC TELEMETRY COCKPIT (v27) ==================== */
+.ssc-cockpit-v27 {
+  position: relative;
+  background: linear-gradient(135deg, #0B132B 0%, #152242 52%, #1B3A6B 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.24) !important;
+  border-radius: 20px !important;
+  padding: 14px 15px 13px !important;
+  margin-bottom: 13px !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 12px 28px -10px rgba(11, 19, 43, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  overflow: hidden;
+}
+.ssc-cockpit-v27::before {
+  content: "";
+  position: absolute;
+  top: -45px;
+  right: -35px;
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(56, 189, 248, 0) 70%);
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+.ssc-cockpit-v27.st-full {
+  background: linear-gradient(135deg, #064E3B 0%, #047857 55%, #0D9488 100%) !important;
+  border-color: rgba(110, 231, 183, 0.42) !important;
+}
+.ssc-cockpit-v27.st-full::before {
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.35) 0%, rgba(52, 211, 153, 0) 70%);
+}
+
+.ssc-v27-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Dual-Ring Animated SVG Gauge */
+.ssc-v27-ring {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+}
+.ssc-v27-ring svg {
+  width: 62px;
+  height: 62px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35));
+}
+.ssc-v27-rbg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 5.2;
+}
+.ssc-v27-rfg {
+  fill: none;
+  stroke: url(#sscRingGrad);
+  stroke-width: 5.2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ssc-v27-rpct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.ssc-v27-rpct strong {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ssc-v27-rpct span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #7DD3FC;
+  margin-top: 2px;
+}
+.ssc-v27-ring.is-complete {
+  animation: sscRingPulse 1.8s ease-in-out infinite;
+}
+@keyframes sscRingPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.ssc-v27-info {
+  flex: 1;
+  min-width: 0;
+}
+.ssc-v27-hrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ssc-v27-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+.ssc-v27-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #E0F2FE;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ssc-v27-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #BAE6FD;
+  margin: 3px 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Interactive 3-Segment Phase Progress Bar (Sign In | Time Out | Sign Out) */
+.ssc-v27-segbar {
+  display: grid;
+  grid-template-columns: 7fr 7fr 5fr;
+  gap: 5px;
+}
+.ssc-v27-seg {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ssc-v27-seg.cur {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+.ssc-v27-seg-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ssc-v27-seg.seg-si .ssc-v27-seg-fill { background: linear-gradient(90deg, #38BDF8, #0EA5E9); }
+.ssc-v27-seg.seg-to .ssc-v27-seg-fill { background: linear-gradient(90deg, #FCD34D, #F59E0B); }
+.ssc-v27-seg.seg-so .ssc-v27-seg-fill { background: linear-gradient(90deg, #34D399, #10B981); }
+
+/* Connected 4-Node Timeline Stepper */
+.ssc-v27-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 13px;
+  padding-top: 2px;
+  z-index: 1;
+}
+.ssc-v27-line {
+  position: absolute;
+  top: 16px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 0;
+}
+.ssc-v27-line span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #38BDF8, #34D399);
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ssc-v27-node {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: none;
+  padding: 2px 2px 4px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  color: #CBD5E1;
+  transition: transform 0.15s ease, background 0.18s ease;
+}
+.ssc-v27-node:active { transform: scale(0.95); }
+.ssc-v27-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  background: #1E293B;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  color: #E2E8F0;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ssc-v27-nlbl {
+  font-size: 11px;
+  font-weight: 800;
+  color: #E2E8F0;
+  line-height: 1.1;
+}
+.ssc-v27-ncnt {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #93C5FD;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
+}
+.ssc-v27-node.active {
+  background: rgba(255, 255, 255, 0.11);
+}
+.ssc-v27-node.active .ssc-v27-dot {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28);
+  transform: scale(1.08);
+}
+.ssc-v27-node.active .ssc-v27-nlbl { color: #FFFFFF; }
+.ssc-v27-node.active .ssc-v27-ncnt {
+  background: #38BDF8;
+  color: #0F172A;
+  font-weight: 800;
+}
+.ssc-v27-node.done .ssc-v27-dot {
+  background: #10B981;
+  border-color: #6EE7B7;
+  color: #FFFFFF;
+}
+.ssc-v27-node.done .ssc-v27-ncnt {
+  background: rgba(16, 185, 129, 0.24);
+  color: #A7F3D0;
+}
+</style>
   <link rel="manifest" href="./manifest.json">
 </head>
 <body>
@@ -10328,7 +12038,7 @@ html {
 
     <nav class="top-nav-pills">
       <button class="nav-pill" data-tab="beranda">Beranda</button>
-      <button class="nav-pill" data-tab="mutu">Mutu</button>
+      <button class="nav-pill" data-tab="ssc">SSC</button>
       <button class="nav-pill nav-pill-plus active" data-tab="input" aria-label="Input Laporan" title="Input Laporan">+</button>
       <button class="nav-pill" data-tab="dosis">Dosis Obat</button>
       <button class="nav-pill" data-tab="jadwal">Jadwal Dinas</button>
@@ -10467,6 +12177,57 @@ html {
       <div class="bct-panel" data-bct-panel="mutu">
         <div class="beranda-sec-title bct-sec-head">Grafik &amp; Capaian Mutu</div>
         <div class="beranda-charts-grid" id="beranda_charts"></div>
+        <div id="pane-mutu" class="beranda-mutu-inner" style="margin-top:16px;">
+      <div class="cmd-hero" style="margin-bottom:16px;">
+        <h1>Indikator Mutu Pelayanan</h1>
+        <p>7 Indikator Mutu Anestesi &amp; 5 Indikator Mutu Bedah RSUD Sungai Lilin (format biner 1 / 0).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <h2 class="card-title">Grafik Capaian 12 Indikator Mutu</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge b-mint" id="mutu_caseCount">0 Kasus</span>
+            <div class="mutu-print-wrap">
+              <button type="button" class="mutu-print-btn" id="mutu_btnPrintMenu" aria-expanded="false" aria-haspopup="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>Print</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="mutu-print-drop" id="mutu_printDrop" role="dialog" aria-label="Pilih periode cetak mutu">
+                <div class="mutu-pd-title">Cetak Laporan Indikator Mutu</div>
+                <div class="mutu-pd-field">
+                  <label for="mutu_printBulan">Bulan</label>
+                  <select id="mutu_printBulan">
+                    <option value="">Semua Bulan</option>
+                    <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
+                    <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
+                    <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
+                    <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                  </select>
+                </div>
+                <div class="mutu-pd-field">
+                  <label for="mutu_printTahun">Tahun</label>
+                  <select id="mutu_printTahun"><option value="">Semua Tahun</option></select>
+                </div>
+                <button type="button" class="mutu-pd-go" id="mutu_btnExecPrint">Tampilkan &amp; Print A4</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div id="mutu_chartWrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="mutu-subtabs" id="mutu_subtabs">
+          <button type="button" class="mutu-stab active" data-msub="ringkasan">Ringkasan</button>
+          <button type="button" class="mutu-stab" data-msub="anestesi">Audit Anestesi (7)</button>
+          <button type="button" class="mutu-stab" data-msub="bedah">Audit Bedah (5)</button>
+        </div>
+        <div id="mutu_contentWrap"></div>
+      </div>
+    </div>
       </div>
 
       <div class="bct-panel" data-bct-panel="tim">
@@ -10920,7 +12681,7 @@ html {
         <div class="dm-sticky dmc-sticky">
           <div class="dmv20-cmd-top">
             <div class="dmv20-cmd-title-wrap">
-              <span class="dmv20-eyebrow">RAPID-OK DOSING</span>
+              <span class="dmv20-eyebrow">RAPID-OK DOSING &bull; v26</span>
               <h1 class="dmv20-title">Dosis Obat Anestesi</h1>
             </div>
             <span id="dosis_pedBadge" class="dm-ped-badge dmc-ped" style="display:none;">Pediatrik</span>
@@ -11035,56 +12796,8 @@ html {
     </section>
 
     <!-- ==================== PANE: MUTU ==================== -->
-    <section class="tab-pane" id="pane-mutu">
-      <div class="cmd-hero" style="margin-bottom:16px;">
-        <h1>Indikator Mutu Pelayanan</h1>
-        <p>7 Indikator Mutu Anestesi &amp; 5 Indikator Mutu Bedah RSUD Sungai Lilin (format biner 1 / 0).</p>
-      </div>
-
-      <div class="card">
-        <div class="card-hdr">
-          <h2 class="card-title">Grafik Capaian 12 Indikator Mutu</h2>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <span class="badge b-mint" id="mutu_caseCount">0 Kasus</span>
-            <div class="mutu-print-wrap">
-              <button type="button" class="mutu-print-btn" id="mutu_btnPrintMenu" aria-expanded="false" aria-haspopup="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>Print</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-              <div class="mutu-print-drop" id="mutu_printDrop" role="dialog" aria-label="Pilih periode cetak mutu">
-                <div class="mutu-pd-title">Cetak Laporan Indikator Mutu</div>
-                <div class="mutu-pd-field">
-                  <label for="mutu_printBulan">Bulan</label>
-                  <select id="mutu_printBulan">
-                    <option value="">Semua Bulan</option>
-                    <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
-                    <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
-                    <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
-                    <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
-                  </select>
-                </div>
-                <div class="mutu-pd-field">
-                  <label for="mutu_printTahun">Tahun</label>
-                  <select id="mutu_printTahun"><option value="">Semua Tahun</option></select>
-                </div>
-                <button type="button" class="mutu-pd-go" id="mutu_btnExecPrint">Tampilkan &amp; Print A4</button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-        <div id="mutu_chartWrap"></div>
-      </div>
-
-      <div class="card">
-        <div class="mutu-subtabs" id="mutu_subtabs">
-          <button type="button" class="mutu-stab active" data-msub="ringkasan">Ringkasan</button>
-          <button type="button" class="mutu-stab" data-msub="anestesi">Audit Anestesi (7)</button>
-          <button type="button" class="mutu-stab" data-msub="bedah">Audit Bedah (5)</button>
-        </div>
-        <div id="mutu_contentWrap"></div>
-      </div>
+    <section class="tab-pane" id="pane-ssc">
+      <div class="ssc-root" id="sscRoot"></div>
     </section>
 
     <!-- ==================== PANE: JADWAL DINAS ==================== -->
@@ -11130,9 +12843,9 @@ html {
       <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round"/></svg>
       Beranda
     </button>
-    <button class="dock-btn" data-tab="mutu">
-      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round"/></svg>
-      Mutu
+    <button class="dock-btn" data-tab="ssc">
+      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      SSC
     </button>
     <button class="dock-btn dock-btn-plus active" data-tab="input" aria-label="Input Laporan" title="Input Laporan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
@@ -14899,9 +16612,9 @@ window.DosisMod = (function(){
     if (ped) ped.style.display = (bb < 40 || (!isNaN(uVal) && uVal < 18)) ? 'inline-block' : 'none';
 
     let out = '';
-    GROUPS.forEach(g => {
+    GROUPS.forEach((g, gi) => {
       const cntChecked = g.items.filter(it => state.checked[it.id]).length;
-      out += '<details class="dm-grp" open><summary><span>' + g.title + ' (' + g.items.length + ')</span>'
+      out += '<details class="dm-grp" data-grp-idx="' + (gi + 1) + '" open><summary><span>' + g.title + ' (' + g.items.length + ')</span>'
         + '<span class="dm-chip">' + cntChecked + ' dipilih</span></summary><div class="dm-grp-body">';
       g.items.forEach(it => {
         const curC = state.conc[it.id] || it.conc;
@@ -16112,7 +17825,7 @@ window.DosisMod = (function(){
   'use strict';
 
   var NS = 'http://www.w3.org/2000/svg';
-  var TAB_ORDER = ['beranda', 'mutu', 'input', 'dosis', 'jadwal'];
+  var TAB_ORDER = ['beranda', 'ssc', 'input', 'dosis', 'jadwal'];
   var TAB_LABELS = {
     beranda: 'Beranda',
     pasien: 'Data Pasien',
@@ -16734,7 +18447,7 @@ window.DosisMod = (function(){
   document.addEventListener('touchmove', function (ev) {
     if (ev.touches.length !== 1) return;
     movePointer(ev.touches[0].clientX, ev.touches[0].clientY, ev);
-  }, { passive: false });
+  }, { passive: true });
 
   document.addEventListener('touchend', endPointer, { passive: true });
   document.addEventListener('touchcancel', endPointer, { passive: true });
@@ -16769,7 +18482,7 @@ window.DosisMod = (function(){
 (function () {
   'use strict';
 
-  var VALID_TABS = ['beranda', 'mutu', 'input', 'dosis', 'jadwal'];
+  var VALID_TABS = ['beranda', 'ssc', 'input', 'dosis', 'jadwal'];
 
   // Unified Web Audio feedback for menu bar clicks, liquid swipes & feature slides
   var __pabNavAc = null;
@@ -18519,14 +20232,7 @@ window.DosisMod = (function(){
     }
     setTimeout(() => { buildCatChips(); applyDrugFilter(); }, 180);
 
-    // Compact sticky header on scroll (Option 3)
-    const sticky = document.querySelector('#pane-dosis .dmc-sticky');
-    window.addEventListener('scroll', () => {
-      if (!sticky) return;
-      const pane = document.getElementById('pane-dosis');
-      if (!pane || !pane.classList.contains('active')) return;
-      sticky.classList.toggle('is-compact', window.scrollY > 150);
-    }, { passive: true });
+    // Disabled mid-scroll is-compact height toggle in v24 to prevent scroll jump
   });
 })();
 </script>
@@ -19069,7 +20775,7 @@ window.DosisMod = (function(){
     pasien: 'Data Pasien',
     input: 'Input Laporan',
     dosis: 'Dosis Obat',
-    mutu: 'Indikator Mutu'
+    ssc: 'Surgical Safety Checklist (SSC)'
   };
 
   function isDesktopMode() {
@@ -20206,7 +21912,7 @@ window.DosisMod = (function(){
     });
   }
 
-  window.addEventListener('scroll', revealNearBottom, { passive: true });
+  // Disabled legacy revealNearBottom scroll listener in v24 (replaced by zero-jank IntersectionObserver v4)
 
   // Re-trigger gentle scroll reveal when switching tabs
   document.addEventListener('click', function (e) {
@@ -21481,10 +23187,16 @@ window.JadwalMod = (function () {
       + '<div class="jd-card">'
       + '<div class="jd-card-hdr"><h3>Cari Nama Saya (Kalender Personal)</h3>'
       + (st.highlightStaffId ? '<button type="button" class="jd-btn" id="jdClearMe">Reset</button>' : '') + '</div>'
-      + '<select id="jdPickMe" style="width:100%;padding:9px 11px;border-radius:12px;border:1.5px solid #cbd5e1;font-size:12.5px;font-weight:700;background:#fff;">'
-      + '<option value="">-- Pilih Nama Anda untuk Lihat Kalender Pribadi --</option>'
+      + '<div style="display:flex;flex-direction:column;gap:8px;">'
+      + '<div style="position:relative;">'
+      + '<input type="text" id="jdSearchMe" autocomplete="off" placeholder="Ketik nama Anda (mis: Ardi, Chossy, Rina)..." value="' + esc((st.staff.find(p => p.id === st.highlightStaffId) || {}).name || '') + '" style="width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid #94a3b8;font-size:12.5px;font-weight:700;background:#fff;color:#0f172a;box-sizing:border-box;">'
+      + '<div id="jdSearchMeList" style="display:none;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;"></div>'
+      + '</div>'
+      + '<select id="jdPickMe" style="width:100%;padding:9px 11px;border-radius:12px;border:1.5px solid #cbd5e1;font-size:12.5px;font-weight:700;background:#f8fafc;color:#334155;">'
+      + '<option value="">-- Atau Pilih dari Daftar Nama --</option>'
       + st.staff.map(p => '<option value="' + p.id + '"' + (st.highlightStaffId === p.id ? ' selected' : '') + '>' + esc(p.name) + ' (' + esc(p.team) + ')</option>').join('')
       + '</select>'
+      + '</div>'
       + personalHtml
       + '</div>'
 
@@ -21509,6 +23221,57 @@ window.JadwalMod = (function () {
 
     el.querySelector('#jdDayPicker').onchange = e => { st.selectedDay = parseInt(e.target.value, 10) || 1; renderLihat(); };
     el.querySelector('#jdPickMe').onchange = e => { st.highlightStaffId = e.target.value; renderLihat(); };
+    const srchInp = el.querySelector('#jdSearchMe');
+    const srchList = el.querySelector('#jdSearchMeList');
+    if (srchInp && srchList) {
+      srchList.style.display = 'none';
+      const renderHits = (qRaw) => {
+        const q = (qRaw || '').trim().toLowerCase();
+        if (!q) {
+          srchList.innerHTML = '';
+          srchList.style.display = 'none';
+          return;
+        }
+        const hits = st.staff.filter(p => p.name.toLowerCase().includes(q) || (p.team || '').toLowerCase().includes(q)).slice(0, 8);
+        if (!hits.length) {
+          srchList.innerHTML = '<span style="font-size:11px;color:#94a3b8;font-weight:700;">Nama tidak ditemukan di daftar tim.</span>';
+          srchList.style.display = 'flex';
+          return;
+        }
+        srchList.innerHTML = hits.map(p =>
+          '<button type="button" data-pick-staff="' + p.id + '" style="padding:5px 10px;border-radius:999px;border:1px solid #10b981;background:#ecfdf5;color:#065f46;font-size:11.5px;font-weight:800;cursor:pointer;">'
+          + esc(p.name) + ' <span style="opacity:.72;font-weight:700;">(' + esc(p.team) + ')</span></button>'
+        ).join('');
+        srchList.style.display = 'flex';
+        srchList.querySelectorAll('[data-pick-staff]').forEach(btn => {
+          btn.onclick = () => {
+            st.highlightStaffId = btn.getAttribute('data-pick-staff');
+            renderLihat();
+          };
+        });
+      };
+      srchInp.oninput = e => {
+        const val = e.target.value;
+        if (!val.trim() && st.highlightStaffId) {
+          st.highlightStaffId = '';
+          renderLihat();
+          return;
+        }
+        renderHits(val);
+      };
+      srchInp.onkeydown = e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const q = srchInp.value.trim().toLowerCase();
+          if (!q) return;
+          const match = st.staff.find(p => p.name.toLowerCase() === q) || st.staff.find(p => p.name.toLowerCase().includes(q));
+          if (match) {
+            st.highlightStaffId = match.id;
+            renderLihat();
+          }
+        }
+      };
+    }
     const clr = el.querySelector('#jdClearMe');
     if (clr) clr.onclick = () => { st.highlightStaffId = ''; renderLihat(); };
     el.querySelector('#jdZoomOut').onclick = () => { st.zoom = Math.max(75, st.zoom - 10); renderLihat(); };
@@ -22355,7 +24118,7 @@ window.JadwalMod = (function () {
 
 
 <script id="pabMaskRevealScrollScript">
-/* ==================== SCROLL MASK REVEAL ENGINE v3.1 (ALL 5 FEATURES + SLOW 1.2s WIPE) ==================== */
+/* ==================== ZERO-JANK INTERSECTIONOBSERVER MASK REVEAL ENGINE v4 ==================== */
 (function () {
   'use strict';
 
@@ -22367,25 +24130,28 @@ window.JadwalMod = (function () {
     '#pane-beranda .dp-toolbar-card',
     '#pane-beranda .dp-pt-card',
     '#pane-beranda .card',
-    /* Mutu */
+    /* Mutu (inside Beranda) */
     '#pane-mutu .cmd-hero',
     '#pane-mutu .mutu-gauge-card',
     '#pane-mutu .mutu-tbl-wrap',
     '#pane-mutu .card',
-    /* Input Pasien (Semua Step & Kartu) */
+    /* SSC (WHO Surgical Safety Checklist) */
+    '#pane-ssc .ssc-card',
+    '#pane-ssc .ssc-phase-card',
+    /* Input Pasien */
     '#pane-input .pic-cmd-shell',
     '#pane-input .pic-sec-card',
     '#pane-input .mutu-inline-box',
     '#pane-input .dup-card',
     '#pane-input .pis-nav-bar',
     '#pane-input .card',
-    /* Dosis Obat (Obat, Cairan & ETT, Pump, GDS, Elektrolit) */
+    /* Dosis Obat */
     '#pane-dosis .dm-sticky.dmc-sticky',
     '#pane-dosis .dm-grp > summary',
     '#pane-dosis .dm-drug-card',
     '#pane-dosis .dm-card',
     '#pane-dosis .dm-pump-card',
-    /* Jadwal Dinas (Lihat & Buat Jadwal) */
+    /* Jadwal Dinas */
     '#pane-jadwal .jd-hero',
     '#pane-jadwal .jd-card',
     '#pane-jadwal .jd-duty-box',
@@ -22393,120 +24159,178 @@ window.JadwalMod = (function () {
     '#pane-jadwal .jd-cal-card',
     '#pane-jadwal .jd-staff-card',
     '#pane-jadwal .jd-audit-box',
-    '#pane-jadwal .jd-tbl-wrap'
+    '#pane-jadwal .jd-tbl-wrap',
+    '#pane-ssc .ssc-phase-card',
+    '#pane-ssc .ssc-item',
+    '#pane-ssc .ssc-ro-banner'
   ].join(', ');
 
-  let scrollTick = false;
+  let io = null;
+  let observedSet = new WeakSet();
 
-  function triggerWipe(el, delayMs) {
+  function playMaskReveal(el, delayMs) {
     if (!el || el.dataset.mrState === 'anim' || el.dataset.mrState === 'done') return;
     el.dataset.mrState = 'anim';
-    const start = () => {
-      if (el.dataset.mrState !== 'anim') return;
-      el.classList.remove('pab-mr-ready', 'pab-mr-done');
-      el.style.animationDelay = '0ms';
-      void el.offsetWidth; // Force reflow so keyframes always play from 0%
-      el.classList.add('pab-mr-anim');
-      setTimeout(() => {
-        if (el.dataset.mrState === 'anim') {
-          el.classList.remove('pab-mr-anim');
-          el.classList.add('pab-mr-done');
-          el.dataset.mrState = 'done';
+    el.style.animationDelay = (delayMs || 0) + 'ms';
+    el.classList.remove('pab-mr-ready', 'pab-mr-done');
+    el.classList.add('pab-mr-anim');
+    const cleanAfter = 1280 + (delayMs || 0);
+    setTimeout(() => {
+      if (el.dataset.mrState === 'anim') {
+        el.classList.remove('pab-mr-anim');
+        el.classList.add('pab-mr-done');
+        el.style.animationDelay = '';
+        el.dataset.mrState = 'done';
+      }
+    }, cleanAfter);
+  }
+
+  function createObserver() {
+    if (io) io.disconnect();
+    observedSet = new WeakSet();
+    if (typeof IntersectionObserver === 'undefined') return null;
+
+    io = new IntersectionObserver((entries) => {
+      let batch = 0;
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        const el = entry.target;
+        const st = el.dataset.mrState || '';
+
+        if (entry.isIntersecting) {
+          if (st === 'ready' || st === '') {
+            const delay = Math.min(batch * 85, 340);
+            batch++;
+            playMaskReveal(el, delay);
+          }
+        } else {
+          // Off-screen below viewport -> re-arm cheaply using entry.boundingClientRect (zero layout thrash!)
+          if (entry.boundingClientRect && entry.boundingClientRect.top > 0) {
+            if (st !== 'ready') {
+              el.dataset.mrState = 'ready';
+              el.classList.remove('pab-mr-anim', 'pab-mr-done');
+              el.classList.add('pab-mr-ready');
+            }
+          } else if (st === 'ready') {
+            // Scrolled past above viewport -> ensure visible
+            el.dataset.mrState = 'done';
+            el.classList.remove('pab-mr-ready', 'pab-mr-anim');
+            el.classList.add('pab-mr-done');
+          }
         }
-      }, 1280);
-    };
-    if (delayMs > 0) setTimeout(start, delayMs);
-    else start();
+      }
+    }, {
+      root: null,
+      rootMargin: '60px 0px 60px 0px',
+      threshold: 0
+    });
+    return io;
   }
 
   function isHiddenByAncestor(el) {
-    if (el.offsetParent === null) return true;
-    const bctPanel = el.closest('.bct-panel');
-    if (bctPanel && !bctPanel.classList.contains('active')) return true;
-    const stepPanel = el.closest('.pis-step-panel');
-    if (stepPanel && !stepPanel.classList.contains('active')) return true;
+    const bct = el.closest('.bct-panel');
+    if (bct && !bct.classList.contains('active')) return true;
+    const step = el.closest('.pis-step-panel');
+    if (step && !step.classList.contains('active')) return true;
     return false;
   }
 
-  function checkAllInActivePane(forceInitialWipe) {
+  function bindActivePane(resetExisting) {
+    const activePane = document.querySelector('.tab-pane.active');
+    if (!activePane) return;
+    if (!io || resetExisting) createObserver();
+    if (!io) return;
+
+    const raw = Array.from(activePane.querySelectorAll(TARGET_SELECTOR));
+    const els = raw.filter(el => !el.querySelector(TARGET_SELECTOR));
+
+    const vh = window.innerHeight || 800;
+    const toRevealNow = [];
+    // Pass 1: Read-only layout check ONLY on tab switch (never during scroll)
+    const visibleEls = els.filter(el => !isHiddenByAncestor(el));
+    const tops = visibleEls.map(el => el.getBoundingClientRect().top);
+
+    // Pass 2: Batched DOM writes (zero layout thrashing)
+    visibleEls.forEach((el, idx) => {
+      const top = tops[idx];
+      if (resetExisting || !observedSet.has(el)) {
+        delete el.dataset.mrState;
+        el.classList.remove('pab-mr-anim', 'pab-mr-done');
+        el.classList.add('pab-mr-ready');
+        el.dataset.mrState = 'ready';
+        io.observe(el);
+        observedSet.add(el);
+        if (top >= -20 && top < vh - 12) {
+          toRevealNow.push(el);
+        }
+      }
+    });
+    toRevealNow.forEach((el, i) => playMaskReveal(el, Math.min(i * 85, 340)));
+  }
+
+  let rebindTimer = null;
+  function scheduleRebind(resetExisting) {
+    if (rebindTimer) clearTimeout(rebindTimer);
+    rebindTimer = setTimeout(() => {
+      rebindTimer = null;
+      bindActivePane(resetExisting);
+    }, 50);
+  }
+
+  let settleTimer = null;
+  function sweepVisibleReady() {
     const activePane = document.querySelector('.tab-pane.active');
     if (!activePane) return;
     const vh = window.innerHeight || 800;
-    const rawEls = Array.from(activePane.querySelectorAll(TARGET_SELECTOR));
-    // Exclude parent containers that wrap inner matched targets to prevent double-clipping
-    const els = rawEls.filter(el => !el.querySelector(TARGET_SELECTOR));
-    let batch = 0;
-
-    els.forEach(el => {
-      if (isHiddenByAncestor(el)) return;
-
-      const rect = el.getBoundingClientRect();
-      if (rect.height < 6) return;
-      const state = el.dataset.mrState || '';
-
-      // Below viewport: arm/re-arm into hidden mask state so sliding down ALWAYS plays wipe
-      if (rect.top > vh - 6) {
-        if (state !== 'ready') {
-          el.dataset.mrState = 'ready';
-          el.classList.remove('pab-mr-anim', 'pab-mr-done');
-          el.classList.add('pab-mr-ready');
-        }
-        return;
-      }
-
-      // Inside viewport: trigger slow 1.2s mask reveal
-      if (rect.top <= vh - 20 && rect.bottom > 10) {
-        if (state === 'ready' || (forceInitialWipe && state === '')) {
-          el.classList.add('pab-mr-ready');
-          const d = Math.min(batch * 100, 400);
-          batch++;
-          triggerWipe(el, d);
-        } else if (state === '') {
-          el.dataset.mrState = 'done';
-          el.classList.add('pab-mr-done');
-        }
-      } else if (rect.bottom <= 10 && state === 'ready') {
-        el.dataset.mrState = 'done';
-        el.classList.remove('pab-mr-ready', 'pab-mr-anim');
-        el.classList.add('pab-mr-done');
+    const stuck = Array.from(activePane.querySelectorAll('.pab-mr-ready'));
+    if (!stuck.length) return;
+    // Pass 1: Read rects once (no layout thrash)
+    const rects = stuck.map(el => el.getBoundingClientRect());
+    // Pass 2: Reveal any visible card cleanly
+    let n = 0;
+    stuck.forEach((el, idx) => {
+      const r = rects[idx];
+      if (r.height > 4 && r.top < vh + 10 && r.bottom > 0) {
+        playMaskReveal(el, Math.min(n * 70, 280));
+        n++;
       }
     });
   }
 
-  function resetPaneForFreshWipe(pane) {
-    if (!pane) return;
-    pane.querySelectorAll('[data-mr-state]').forEach(el => {
-      delete el.dataset.mrState;
-      el.classList.remove('pab-mr-ready', 'pab-mr-anim', 'pab-mr-done');
-    });
-    requestAnimationFrame(() => {
-      setTimeout(() => checkAllInActivePane(true), 45);
-    });
+  function scheduleSettleSweep() {
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(sweepVisibleReady, 120);
   }
 
-  function onAnyScroll() {
-    if (scrollTick) return;
-    scrollTick = true;
-    requestAnimationFrame(() => {
-      scrollTick = false;
-      checkAllInActivePane(false);
-    });
+  let scrollEndTimer = null;
+  function onScrollIdleSafety() {
+    if (scrollEndTimer) clearTimeout(scrollEndTimer);
+    scrollEndTimer = setTimeout(() => {
+      const pane = document.querySelector('.tab-pane.active');
+      if (!pane) return;
+      const vh = window.innerHeight || 800;
+      const stuck = Array.from(pane.querySelectorAll('.pab-mr-ready'));
+      if (!stuck.length) return;
+      const toShow = stuck.filter(el => {
+        const r = el.getBoundingClientRect();
+        return r.height > 0 && r.top < vh + 40 && r.bottom > -20;
+      });
+      toShow.forEach((el, i) => playMaskReveal(el, Math.min(i * 75, 300)));
+    }, 140);
   }
 
   function boot() {
-    checkAllInActivePane(true);
-    window.addEventListener('scroll', onAnyScroll, { passive: true });
-    document.addEventListener('scroll', onAnyScroll, { passive: true, capture: true });
-    window.addEventListener('resize', onAnyScroll, { passive: true });
+    createObserver();
+    bindActivePane(true);
+    window.addEventListener('scroll', onScrollIdleSafety, { passive: true });
+    document.addEventListener('scroll', onScrollIdleSafety, { passive: true, capture: true });
+    // Zero-jank post-scroll safety sweep (fires ONLY 120ms after scroll stops)
+    window.addEventListener('scroll', scheduleSettleSweep, { passive: true });
+    document.addEventListener('scroll', scheduleSettleSweep, { passive: true, capture: true });
 
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-tab], [data-pane], [data-dsub], [data-jdsub], [data-bct], .pis-step-btn, .bnav-btn, .nav-btn, .jd-tab-btn, .mutu-subtab');
-      if (btn) {
-        setTimeout(() => {
-          const active = document.querySelector('.tab-pane.active');
-          if (active) resetPaneForFreshWipe(active);
-        }, 70);
-      }
+      if (btn) scheduleRebind(true);
     });
 
     if (typeof MutationObserver !== 'undefined') {
@@ -22515,15 +24339,15 @@ window.JadwalMod = (function () {
           const t = muts[i].target;
           if (!t || !t.classList) continue;
           if (t.classList.contains('tab-pane') && t.classList.contains('active')) {
-            resetPaneForFreshWipe(t);
+            scheduleRebind(true);
             return;
           }
           if ((t.classList.contains('bct-panel') || t.classList.contains('pis-step-panel')) && t.classList.contains('active')) {
-            resetPaneForFreshWipe(t.closest('.tab-pane') || t);
+            scheduleRebind(true);
             return;
           }
           if (t.id && (t.id.indexOf('dosis_pane') === 0 || t.id.indexOf('jd') === 0) && t.style.display !== 'none') {
-            resetPaneForFreshWipe(t.closest('.tab-pane') || t);
+            scheduleRebind(true);
             return;
           }
         }
@@ -22535,8 +24359,7 @@ window.JadwalMod = (function () {
       let moTimer = null;
       const domObs = new MutationObserver(() => {
         if (moTimer) clearTimeout(moTimer);
-        // Newly injected dynamic cards also get a smooth mask reveal!
-        moTimer = setTimeout(() => checkAllInActivePane(true), 80);
+        moTimer = setTimeout(() => bindActivePane(false), 40);
       });
       const mainEl = document.querySelector('main.content') || document.body;
       domObs.observe(mainEl, { childList: true, subtree: true });
@@ -22548,12 +24371,904 @@ window.JadwalMod = (function () {
 })();
 </script>
 
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+<script id="pabSscScript">
+/* ==================== SURGICAL SAFETY CHECKLIST (WHO 2009) — 4-SESSION WIZARD (v25) ==================== */
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'pab_ssc_records_v1';
+
+  const WHO_PHASES = [
+    {
+      step: 2,
+      key: 'signin',
+      cls: 'phase-signin',
+      title: 'SESI 2 • SIGN IN',
+      sub: 'Sebelum Induksi Anestesi (Perawat Sirkuler)',
+      items: [
+        { id: 'si1', num: 1, label: 'Konfirmasi Identitas Pasien', sub: 'Selamat Pagi Bapak/Ibu, izin perkenalkan saya (Sebutkan Nama), izin ini Dokter Dokter Yang akan melakukan Operasi (Namanya) dan Dokter yang  (Sebutkan Namanya). Sebelum operasi kita izin konfirmasi terlebih dahulu, bisa disebutkan Nama dan Tanggal Lahir? Kemudian Perawat Sirkuler mencocokkan Nomor Rekam Medis.', opts: ['Ya', 'Tidak'], safe: 'Ya' },
+        { id: 'si2', num: 2, label: 'Konfirmasi Lokasi Operasi dan Rencana Operasi', sub: 'Ibu/Bapak hari ini mau operasi apa? Lokasi operasinya di mana? Izin DPJP Bedah mohon untuk menandai lokasi operasi! Kemudian DPJP Bedah menandai lokasi operasi.', opts: ['Ya', 'N/A'], safe: 'Ya' },
+        { id: 'si3', num: 3, label: 'Kelengkapan Obat, Alat, dan Mesin Anestesi', sub: 'Mohon izin untuk Dokter Anestesi, apakah obat, alat, dan mesin anestesi sudah lengkap dan berfungsi dengan baik?', opts: ['Ya', 'Tidak'], safe: 'Ya' },
+        { id: 'si4', num: 4, label: 'Pulse Oxymetri', sub: 'Apakah Pulse Oxymetri terpasang dan berfungsi dengan baik?', opts: ['Ya', 'Tidak'], safe: 'Ya' },
+        { id: 'si5', num: 5, label: 'Alergi', sub: 'Apakah pasien memiliki riwayat alergi?', opts: ['Tidak', 'Ya (Ada Alergi)'], safe: 'Tidak', warnVal: 'Ya (Ada Alergi)', notePlaceholder: 'Sebutkan alergi obat/makanan/lateks...' },
+        { id: 'si6', num: 6, label: 'Risiko Jalan Nafas', sub: 'Apakah antisipasi risiko jalan nafas sudah dipersiapkan?', opts: ['Tidak', 'Ya (Alat Siap)'], safe: 'Tidak', warnVal: 'Ya (Alat Siap)', notePlaceholder: 'Catatan Mallampati / alat bantu airway...' },
+        { id: 'si7', num: 7, label: 'Risiko Kehilangan Darah', sub: 'Apakah risiko kehilangan darah sudah diantisipasi?', opts: ['Ya (IV/Darah Siap)', 'Tidak'], safe: 'Ya (IV/Darah Siap)', warnVal: 'Tidak', notePlaceholder: 'Rencana akses IV / stok darah PRC...' }
+      ]
+    },
+    {
+      step: 3,
+      key: 'timeout',
+      cls: 'phase-timeout',
+      title: 'SESI 3 • TIME OUT',
+      sub: 'Sebelum Tindakan Insisi (Dipandu Perawat Sirkuler)',
+      items: [
+        { id: 'to1', num: 8, label: 'Perkenalan Anggota Tim', sub: '"Silakan masing-masing anggota tim memperkenalkan nama dan perannya, dimulai dari Dokter Operator Bedah, Asisten Bedah, Perawat Instrumen, Dokter Anestesi, dan Penata Anestesi."', opts: ['Ya', 'Tidak'], safe: 'Ya' },
+        { id: 'to2', num: 9, label: 'Konfirmasi Nama Pasien, Umur, Diagnosa, Lokasi Operasi dan Tindakan Operasi', sub: 'Mohon izin untuk Dokter Operator Bedah, silakan disebutkan Nama pasien, umur, Diagnosa, Lokasi Operasi dan Tindakan Operasi!', opts: ['Ya', 'Tidak'], safe: 'Ya' },
+        { id: 'to3', num: 10, label: 'Antibiotik Profilaksis 1 Jam Sebelum Operasi', sub: 'Apakah Antibiotik Profilaksis sudah diberikan?', opts: ['Ya', 'N/A'], safe: 'Ya', notePlaceholder: 'Contoh: Cefazolin 2g IV pukul 08:15...' },
+        { id: 'to4', num: 11, label: 'Perhatian Khusus Pembedahan, Lama Operasi, dan Perdarahan', sub: 'Apakah ada perhatian khusus pada pasien ini? Berapa lama estimasi operasi? Berapa banyak estimasi perdarahan?', opts: ['Sudah Dibahas', 'Tidak Ada'], safe: 'Sudah Dibahas', notePlaceholder: 'Perhatian khusus, estimasi lama operasi & estimasi perdarahan...' },
+        { id: 'to5', num: 12, label: 'Perhatian Khusus Anestesi', sub: 'Untuk Dokter Anestesi, berapa skor Status Fisik dan apakah ada perhatian khusus pada pasien ini?', opts: ['Sudah Dibahas', 'Tidak Ada'], safe: 'Sudah Dibahas', notePlaceholder: 'Skor Status Fisik (ASA) & perhatian khusus anestesi...' },
+        { id: 'to6', num: 13, label: 'Kelengkapan Perlengkapan Instrumen dan Sterilisasi', sub: 'Untuk Instrumen, apakah perlengkapan steril, lengkap dan berfungsi dengan baik?', opts: ['Steril & Siap', 'Ada Kendala'], safe: 'Steril & Siap', warnVal: 'Ada Kendala', notePlaceholder: 'Catatan kelengkapan instrumen & sterilitas...' },
+        { id: 'to7', num: 14, label: 'Pemeriksaan Penunjang', sub: 'Untuk Dokter Operator dan Anestesi, apakah ada pemeriksaan penunjang yang perlu ditampilkan seperti Rontgen, CT-Scan, MRI, USG, atau hasil lab kritis?', opts: ['Ya', 'N/A'], safe: 'Ya', notePlaceholder: 'Rontgen / CT-Scan / MRI / USG / hasil lab kritis...' }
+      ]
+    },
+    {
+      step: 4,
+      key: 'signout',
+      cls: 'phase-signout',
+      title: 'SESI 4 • SIGN OUT',
+      sub: 'Sebelum Menutup Luka Operasi (Serah Terima ke Ruang Pemulihan)',
+      items: [
+        { id: 'so1', num: 15, label: 'Konfirmasi Prosedur tindakan yang dilakukan', sub: 'Untuk Dokter Bedah, apakah Tindakan Operasi sesuai seperti Time Out', opts: ['Ya', 'Tidak'], safe: 'Ya' },
+        { id: 'so2', num: 16, label: 'Kelengkapan Alat dan Instrumen', sub: 'Untuk Instrument Apakah Instrumen, Kasa, Jarum lengkap?', opts: ['Lengkap', 'Tidak Lengkap'], safe: 'Lengkap', warnVal: 'Tidak Lengkap', isCount: true },
+        { id: 'so3', num: 17, label: 'Pelabelan Spesiment', sub: 'Apakah ada jaringan spesimen yang perlu di periksa?', opts: ['Ya', 'Tidak Ada'], safe: 'Ya', notePlaceholder: 'Jenis spesimen jaringan (jika ada)...' },
+        { id: 'so4', num: 18, label: 'Perhatian di Ruang Pemulihan', sub: 'Untuk Dokter Bedah dan Dokter Anestesi apakah ada Catatan perhatian Khusus pasca anestesi dan bedah?', opts: ['Disampaikan', 'Tidak Ada'], safe: 'Disampaikan', notePlaceholder: 'Catatan perhatian khusus pasca anestesi dan bedah...' }
+      ]
+    }
+  ];
+
+  function todayIso() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function nowHM() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function normField(v) {
+    if (Array.isArray(v)) return v.filter(Boolean).join(', ');
+    return String(v == null ? '' : v).trim();
+  }
+  function extractPatientRecord(p, idx) {
+    const nama = normField(p.nama);
+    const rm = normField(p.norm || p.rm);
+    const tanggal = normField(p.tanggal) || todayIso();
+    const tindakan = normField(p.tindakan || p.diagnosis || p.diagnosa);
+    const operator = normField(p.dpjp || p.operator || p.dokterBedah);
+    const anestesi = normField(p.dpjpAnes || p.dokterAnestesi);
+    const penata = normField(p.penata || p.penataAnestesi);
+    const perawat = normField(p.sirkuler || p.perawat || p.perawatSirkuler);
+    const instrumen = normField(p.instrumen);
+    const asisten = normField(p.asisten);
+    const sourceKey = normField(p.id) || (rm + '|' + nama + '|' + tanggal + '|' + idx);
+    return { sourceKey, nama, rm, tanggal, tindakan, operator, anestesi, penata, perawat, instrumen, asisten };
+  }
+
+  function freshForm() {
+    return {
+      id: '',
+      sourceKey: '',
+      patientSelected: false,
+      tanggal: todayIso(),
+      nama: '',
+      rm: '',
+      tindakan: '',
+      operator: '',
+      anestesi: '',
+      penata: '',
+      perawat: '',
+      instrumen: '',
+      asisten: '',
+      jamSignIn: '',
+      jamTimeOut: '',
+      jamSignOut: '',
+      cntKasa: '',
+      cntJarum: '',
+      cntInstrumen: '',
+      answers: {},
+      notes: {}
+    };
+  }
+
+  const STRICT_STEP_LOCK = false; // Buka bebas Sesi 1-4 untuk edit/review; ubah ke true nanti saat sudah fix
+  let form = freshForm();
+  let currentStep = 1; // 1: Pilih Pasien, 2: Sign In, 3: Time Out, 4: Sign Out
+  let searchQuery = '';
+
+  function loadRecords() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+  function saveRecords(arr) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function getPasienList() {
+    try {
+      const raw = localStorage.getItem('pab_v1_laporan');
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+
+  function countDone(phaseKey) {
+    let total = 0, done = 0;
+    WHO_PHASES.forEach(p => {
+      if (phaseKey && p.key !== phaseKey) return;
+      p.items.forEach(it => {
+        total++;
+        if (form.answers[it.id]) done++;
+      });
+    });
+    return { done, total };
+  }
+
+  let activeDetailIdx = -1;
+
+  function getSortedPatients(patients) {
+    // Newest first (highest index / latest timestamp first)
+    return patients
+      .map((p, idx) => ({ idx, raw: p, data: extractPatientRecord(p, idx) }))
+      .reverse();
+  }
+
+  function renderPatientListHtml(patients, history) {
+    const q = searchQuery.trim().toLowerCase();
+    const sorted = getSortedPatients(patients);
+    const filtered = sorted.filter(x => {
+      if (!q) return true;
+      const d = x.data;
+      const hay = (d.nama + ' ' + d.rm + ' ' + d.tindakan + ' ' + d.operator + ' ' + d.tanggal).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    if (!patients.length) {
+      return '<div class="ssc-empty-box" style="padding:14px;border-radius:14px;text-align:center;">'
+        + '<strong>Belum ada data pasien di Menu Input.</strong><br>'
+        + '<span style="font-size:11.5px;">Tambahkan pasien di Menu + Input terlebih dahulu.</span>'
+        + '<div style="margin-top:8px;"><button type="button" class="ssc-go-input-btn" id="sscBtnGoInput">+ Menu Input</button></div>'
+        + '</div>';
+    }
+    if (!filtered.length) {
+      return '<div class="ssc-empty-box" style="padding:12px;border-radius:14px;text-align:center;font-size:12px;">'
+        + 'Tidak ada rekomendasi pasien untuk <strong>"' + esc(searchQuery) + '"</strong>.</div>';
+    }
+
+    // Show 5 latest patients without search (zero-scroll), or up to 6 instant matches when searching
+    const shown = q ? filtered.slice(0, 6) : filtered.slice(0, 5);
+    const labelTxt = q
+      ? ('Rekomendasi Pencarian (' + filtered.length + ' cocok)')
+      : ('5 Pasien Terbaru • Ketuk kartu untuk detail & SSC');
+
+    return '<div class="ssc-s1-subrow"><span>' + labelTxt + '</span><span>Total: ' + patients.length + '</span></div>'
+      + '<div class="ssc-pt-mini-list">'
+      + shown.map((item, i) => {
+          const d = item.data;
+          const existing = history.find(h =>
+            (h.sourceKey && h.sourceKey === d.sourceKey) ||
+            (h.nama && h.nama === d.nama && h.rm === d.rm && h.tanggal === d.tanggal)
+          );
+          const doneCnt = existing ? Object.keys(existing.answers || {}).length : 0;
+          const pill = existing
+            ? '<span class="ssc-pt-mini-pill' + (doneCnt >= 18 ? ' done' : '') + '">SSC ' + doneCnt + '/18</span>'
+            : '<span class="ssc-pt-mini-pill">Siap SSC</span>';
+          const delay = (i * 55) + 'ms';
+          return '<button type="button" class="ssc-pt-mini" style="animation-delay:' + delay + ';" data-ssc-detail="' + item.idx + '">'
+            + '<div class="ssc-pt-mini-main">'
+            + '  <div class="ssc-pt-mini-top"><span class="ssc-pt-mini-name">' + esc(d.nama || 'Tanpa Nama') + '</span>' + pill + '</div>'
+            + '  <div class="ssc-pt-mini-sub">RM ' + esc(d.rm || '-') + ' • ' + esc(d.tindakan || 'Belum ada tindakan') + (d.operator ? (' • ' + esc(d.operator)) : '') + '</div>'
+            + '</div>'
+            + '<span class="ssc-pt-mini-arrow">›</span>'
+            + '</button>';
+        }).join('')
+      + '</div>';
+  }
+
+  function closeDetailModal() {
+    const old = document.getElementById('sscPtDetailModal');
+    if (old) old.remove();
+    activeDetailIdx = -1;
+  }
+
+  function openPatientDetailModal(idx) {
+    const pts = getPasienList();
+    if (isNaN(idx) || !pts[idx]) return;
+    activeDetailIdx = idx;
+    const raw = pts[idx];
+    const d = extractPatientRecord(raw, idx);
+    const history = loadRecords();
+    const existing = history.find(h =>
+      (h.sourceKey && h.sourceKey === d.sourceKey) ||
+      (h.nama && h.nama === d.nama && h.rm === d.rm && h.tanggal === d.tanggal)
+    );
+    const doneCnt = existing ? Object.keys(existing.answers || {}).length : 0;
+
+    closeDetailModal();
+    activeDetailIdx = idx;
+
+    const modal = document.createElement('div');
+    modal.id = 'sscPtDetailModal';
+    modal.innerHTML = ''
+      + '<div class="ssc-det-card" role="dialog" aria-modal="true" aria-label="Detail Pasien SSC">'
+      + '  <div class="ssc-det-hdr">'
+      + '    <button type="button" class="ssc-det-close" id="sscDetailCloseBtn" aria-label="Tutup">&times;</button>'
+      + '    <h3 class="ssc-det-name">' + esc(d.nama || 'Tanpa Nama') + '</h3>'
+      + '    <div class="ssc-det-badges">'
+      + '      <span class="ssc-det-badge">RM: ' + esc(d.rm || '-') + '</span>'
+      + '      <span class="ssc-det-badge">' + esc(d.tanggal || '-') + '</span>'
+      + '      <span class="ssc-det-badge' + (doneCnt >= 18 ? ' ok' : '') + '">' + (existing ? ('SSC ' + doneCnt + '/18') : 'Belum SSC') + '</span>'
+      + '    </div>'
+      + '  </div>'
+      + '  <div class="ssc-det-body">'
+      + '    <div class="ssc-det-grid">'
+      + '      <div class="ssc-det-cell full"><span>Tindakan / Prosedur</span><strong>' + esc(d.tindakan || '-') + '</strong></div>'
+      + '      <div class="ssc-det-cell"><span>Dokter Operator</span><strong>' + esc(d.operator || '-') + '</strong></div>'
+      + '      <div class="ssc-det-cell"><span>Dokter Anestesi</span><strong>' + esc(d.anestesi || '-') + '</strong></div>'
+      + '      <div class="ssc-det-cell"><span>Penata Anestesi</span><strong>' + esc(d.penata || '-') + '</strong></div>'
+      + '      <div class="ssc-det-cell"><span>Perawat Sirkuler</span><strong>' + esc(d.perawat || '-') + '</strong></div>'
+      + (d.instrumen || d.asisten ? '<div class="ssc-det-cell full"><span>Instrumen / Asisten</span><strong>' + esc([d.instrumen, d.asisten].filter(Boolean).join(' / ')) + '</strong></div>' : '')
+      + '    </div>'
+      + '    <div class="ssc-det-actions">'
+      + '      <button type="button" class="ssc-act-btn edit" id="sscDetailEditBtn">✎ Edit</button>'
+      + '      <button type="button" class="ssc-act-btn del" id="sscDetailDelBtn">🗑 Hapus</button>'
+      + '      <button type="button" class="ssc-act-btn ssc" id="sscDetailStartSscBtn">✓ SSC →</button>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+
+    modal.addEventListener('click', (ev) => {
+      if (ev.target === modal || ev.target.closest('#sscDetailCloseBtn')) {
+        closeDetailModal();
+        return;
+      }
+      if (ev.target.closest('#sscDetailStartSscBtn')) {
+        const picked = activeDetailIdx;
+        closeDetailModal();
+        selectPatientFromInput(picked);
+        return;
+      }
+      if (ev.target.closest('#sscDetailEditBtn')) {
+        const rawId = raw && raw.id;
+        closeDetailModal();
+        if (rawId && typeof window.__pabOpenEditModal === 'function') {
+          window.__pabOpenEditModal(rawId);
+        } else {
+          goToInputMenu();
+        }
+        return;
+      }
+      if (ev.target.closest('#sscDetailDelBtn')) {
+        if (!confirm('Hapus data pasien "' + (d.nama || 'Tanpa Nama') + '" beserta data SSC-nya?')) return;
+        const allPts = getPasienList();
+        const nextPts = allPts.filter((p, i) => (raw && raw.id) ? p.id !== raw.id : i !== idx);
+        if (window.__pabDataBridge && typeof window.__pabDataBridge.saveAll === 'function') {
+          window.__pabDataBridge.saveAll(nextPts);
+          if (typeof window.__pabDataBridge.renderFeed === 'function') window.__pabDataBridge.renderFeed();
+        } else {
+          try { localStorage.setItem('pab_v1_laporan', JSON.stringify(nextPts)); } catch (e) {}
+        }
+        const nextHist = loadRecords().filter(h => !(
+          (h.sourceKey && h.sourceKey === d.sourceKey) ||
+          (h.nama && h.nama === d.nama && h.rm === d.rm && h.tanggal === d.tanggal)
+        ));
+        saveRecords(nextHist);
+        if (window.PasienMod && typeof window.PasienMod.refresh === 'function') window.PasienMod.refresh();
+        closeDetailModal();
+        if (typeof showToast === 'function') showToast('Data pasien berhasil dihapus.');
+        render();
+        return;
+      }
+    });
+
+    document.body.appendChild(modal);
+  }
+
+  function renderReadOnlyBanner() {
+    if (!form.patientSelected) {
+      return '<div class="ssc-ro-banner ssc-ro-preview">'
+        + '<div class="ssc-ro-top">'
+        + '<span class="ssc-ro-lock-tag" style="background:#FEF3C7;color:#92400E;border-color:#FCD34D;">✎ Mode Bebas Edit Sesi 1–4 (Belum Pilih Pasien)</span>'
+        + '<button type="button" class="ssc-mini-btn" data-ssc-step="1">↺ Pilih Pasien (Sesi 1)</button>'
+        + '</div></div>';
+    }
+    return '<div class="ssc-ro-banner">'
+      + '<div class="ssc-ro-top">'
+      + '<span class="ssc-ro-lock-tag">🔒 Data Terkunci dari Menu Input (Read-Only)</span>'
+      + '<button type="button" class="ssc-mini-btn" data-ssc-step="1">↺ Ganti Pasien (Sesi 1)</button>'
+      + '</div>'
+      + '<div class="ssc-ro-grid">'
+      + '<div class="ssc-ro-item"><span>Nama Pasien</span><strong>' + esc(form.nama || '-') + '</strong></div>'
+      + '<div class="ssc-ro-item"><span>No. RM / Tanggal</span><strong>' + esc((form.rm || '-') + ' • ' + (form.tanggal || '-')) + '</strong></div>'
+      + '<div class="ssc-ro-item"><span>Tindakan / Prosedur</span><strong>' + esc(form.tindakan || '-') + '</strong></div>'
+      + '<div class="ssc-ro-item"><span>Dokter Operator</span><strong>' + esc(form.operator || '-') + '</strong></div>'
+      + '<div class="ssc-ro-item"><span>Dokter Anestesi</span><strong>' + esc(form.anestesi || '-') + '</strong></div>'
+      + '<div class="ssc-ro-item"><span>Penata Anestesi</span><strong>' + esc(form.penata || '-') + '</strong></div>'
+      + '<div class="ssc-ro-item"><span>Perawat Sirkuler</span><strong>' + esc(form.perawat || '-') + '</strong></div>'
+      + (form.instrumen || form.asisten ? '<div class="ssc-ro-item"><span>Instrumen / Asisten</span><strong>' + esc([form.instrumen, form.asisten].filter(Boolean).join(' / ')) + '</strong></div>' : '')
+      + '</div></div>';
+  }
+
+  function render() {
+    const root = document.getElementById('sscRoot');
+    if (!root) return;
+
+    if (STRICT_STEP_LOCK && !form.patientSelected && currentStep > 1) currentStep = 1;
+
+    const allC = countDone();
+    const siC = countDone('signin');
+    const toC = countDone('timeout');
+    const soC = countDone('signout');
+    const pct = Math.round((allC.done / allC.total) * 100);
+    const patients = getPasienList();
+    const history = loadRecords();
+    const lockedCls = (STRICT_STEP_LOCK && !form.patientSelected) ? ' locked' : '';
+
+    const radius = 25;
+    const circ = +(2 * Math.PI * radius).toFixed(2);
+    const dashOff = +(circ * (1 - pct / 100)).toFixed(2);
+    const siPct = Math.round((siC.done / siC.total) * 100);
+    const toPct = Math.round((toC.done / toC.total) * 100);
+    const soPct = Math.round((soC.done / soC.total) * 100);
+    const statusTxt = pct === 100
+      ? '✓ Siap Operasi Aman (100%)'
+      : (currentStep === 1 ? (form.patientSelected ? ('Pasien: ' + esc(form.nama)) : 'Ketuk Sesi 1–4 untuk cek / isi')
+        : (currentStep === 2 ? 'Fase Sign In • Sebelum Induksi'
+          : (currentStep === 3 ? 'Fase Time Out • Sebelum Insisi' : 'Fase Sign Out • Sebelum Keluar OK')));
+    const stageCls = pct === 100 ? ' st-full' : (pct >= 50 ? ' st-mid' : '');
+    const linePct = currentStep === 1 ? 0 : (currentStep === 2 ? 33 : (currentStep === 3 ? 66 : 100));
+
+    let html = '';
+
+    // 1. Interactive Animated OR Safety Telemetry Cockpit + Connected 4-Node Stepper (v27)
+    html += '<div class="ssc-prog-cockpit ssc-cockpit-v27' + stageCls + '">'
+      + '<div class="ssc-v27-top">'
+      + '  <div class="ssc-v27-ring' + (pct === 100 ? ' is-complete' : '') + '">'
+      + '    <svg viewBox="0 0 60 60">'
+      + '      <defs><linearGradient id="sscRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">'
+      + '        <stop offset="0%" stop-color="#38BDF8"/><stop offset="55%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#34D399"/>'
+      + '      </linearGradient></defs>'
+      + '      <circle class="ssc-v27-rbg" cx="30" cy="30" r="' + radius + '"/>'
+      + '      <circle class="ssc-v27-rfg" cx="30" cy="30" r="' + radius + '" stroke-dasharray="' + circ + '" stroke-dashoffset="' + dashOff + '"/>'
+      + '    </svg>'
+      + '    <div class="ssc-v27-rpct"><strong>' + pct + '%</strong><span>WHO</span></div>'
+      + '  </div>'
+      + '  <div class="ssc-v27-info">'
+      + '    <div class="ssc-v27-hrow">'
+      + '      <span class="ssc-v27-title">Progres Kelengkapan SSC</span>'
+      + '      <span class="ssc-v27-pill">' + allC.done + ' / ' + allC.total + ' Item</span>'
+      + '    </div>'
+      + '    <div class="ssc-v27-sub">' + statusTxt + '</div>'
+      + '    <div class="ssc-v27-segbar" role="group" aria-label="Progres per fase SSC">'
+      + '      <button type="button" class="ssc-v27-seg seg-si' + (currentStep === 2 ? ' cur' : '') + '" data-ssc-step="2" title="Sign In (' + siC.done + '/' + siC.total + ')">'
+      + '        <span class="ssc-v27-seg-fill" style="width:' + siPct + '%;"></span>'
+      + '      </button>'
+      + '      <button type="button" class="ssc-v27-seg seg-to' + (currentStep === 3 ? ' cur' : '') + '" data-ssc-step="3" title="Time Out (' + toC.done + '/' + toC.total + ')">'
+      + '        <span class="ssc-v27-seg-fill" style="width:' + toPct + '%;"></span>'
+      + '      </button>'
+      + '      <button type="button" class="ssc-v27-seg seg-so' + (currentStep === 4 ? ' cur' : '') + '" data-ssc-step="4" title="Sign Out (' + soC.done + '/' + soC.total + ')">'
+      + '        <span class="ssc-v27-seg-fill" style="width:' + soPct + '%;"></span>'
+      + '      </button>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>'
+      + '<div class="ssc-v27-stepper">'
+      + '  <div class="ssc-v27-line"><span style="width:' + linePct + '%;"></span></div>'
+      + '  <button type="button" class="ssc-v27-node' + (currentStep === 1 ? ' active' : '') + (form.patientSelected ? ' done' : '') + '" data-ssc-step="1">'
+      + '    <span class="ssc-v27-dot">' + (form.patientSelected ? '✓' : '1') + '</span>'
+      + '    <span class="ssc-v27-nlbl">Pasien</span>'
+      + '    <span class="ssc-v27-ncnt">' + (form.patientSelected ? 'Siap' : 'Sesi 1') + '</span>'
+      + '  </button>'
+      + '  <button type="button" class="ssc-v27-node' + (currentStep === 2 ? ' active' : '') + (siC.done === siC.total ? ' done' : '') + lockedCls + '" data-ssc-step="2">'
+      + '    <span class="ssc-v27-dot">' + (siC.done === siC.total ? '✓' : '2') + '</span>'
+      + '    <span class="ssc-v27-nlbl">Sign In</span>'
+      + '    <span class="ssc-v27-ncnt">' + siC.done + '/' + siC.total + '</span>'
+      + '  </button>'
+      + '  <button type="button" class="ssc-v27-node' + (currentStep === 3 ? ' active' : '') + (toC.done === toC.total ? ' done' : '') + lockedCls + '" data-ssc-step="3">'
+      + '    <span class="ssc-v27-dot">' + (toC.done === toC.total ? '✓' : '3') + '</span>'
+      + '    <span class="ssc-v27-nlbl">Time Out</span>'
+      + '    <span class="ssc-v27-ncnt">' + toC.done + '/' + toC.total + '</span>'
+      + '  </button>'
+      + '  <button type="button" class="ssc-v27-node' + (currentStep === 4 ? ' active' : '') + (soC.done === soC.total ? ' done' : '') + lockedCls + '" data-ssc-step="4">'
+      + '    <span class="ssc-v27-dot">' + (soC.done === soC.total ? '✓' : '4') + '</span>'
+      + '    <span class="ssc-v27-nlbl">Sign Out</span>'
+      + '    <span class="ssc-v27-ncnt">' + soC.done + '/' + soC.total + '</span>'
+      + '  </button>'
+      + '</div></div>';
+
+    if (currentStep === 1) {
+      // SESI 1: BERSIH TOTAL — "Operasi apa Hari ini?", Pencarian Live Rekomendasi, & 5 Pasien Terbaru (Zero-Scroll)
+      html += '<div class="ssc-s1-wrap">'
+        + '<h2 class="ssc-s1-greet pab-split-text">Operasi apa Hari ini?</h2>'
+        + '<div class="ssc-s1-search-box">'
+        + '  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>'
+        + '  <input type="search" id="sscSearchPasien" value="' + esc(searchQuery) + '" placeholder="Cari nama pasien, No. RM, atau tindakan..." autocomplete="off">'
+        + (searchQuery ? '<button type="button" class="ssc-s1-clear" id="sscClearSearch" aria-label="Hapus pencarian">&times;</button>' : '')
+        + '</div>'
+        + '<div id="sscPtListContainer">' + renderPatientListHtml(patients, history) + '</div>'
+        + '</div>';
+    } else {
+      // SESI 2 (SIGN IN), SESI 3 (TIME OUT), atau SESI 4 (SIGN OUT)
+      html += renderReadOnlyBanner();
+
+      const p = WHO_PHASES.find(x => x.step === currentStep) || WHO_PHASES[0];
+      const timeField = p.key === 'signin' ? 'jamSignIn' : (p.key === 'timeout' ? 'jamTimeOut' : 'jamSignOut');
+      if (p.key === 'signin' && !form.jamSignIn) {
+        form.jamSignIn = nowHM();
+      }
+
+      html += '<div class="ssc-phase-card ' + p.cls + '" id="sscPhase_' + p.key + '">'
+        + '<div class="ssc-phase-hdr">'
+        + '<div class="ssc-phase-title"><strong>' + p.title + '</strong><span>' + p.sub + '</span></div>'
+        + '<div class="ssc-phase-tools">'
+        + '<input type="time" class="ssc-time-inp" data-ssc-time="' + timeField + '" value="' + esc(form[timeField]) + '" title="Jam pelaksanaan">'
+        + (p.key !== 'signin' ? '<button type="button" class="ssc-mini-btn" data-ssc-now="' + timeField + '">⏱ Jam Sekarang</button>' : '')
+        + '<button type="button" class="ssc-mini-btn ok" data-ssc-allok="' + p.key + '">✓ Semua Aman</button>'
+        + '</div></div>';
+
+      if (p.key === 'timeout') {
+        const namaSirk = form.perawat ? esc(form.perawat) : '[Nama]';
+        html += '<div class="ssc-opening-box" style="margin:0 0 12px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:1px solid #FCD34D;color:#0F172A;">'
+          + '<div style="font-size:12px;font-weight:800;color:#92400E;margin-bottom:4px;letter-spacing:0.02em;">Salam Pembuka Time Out</div>'
+          + '<div style="font-size:12.5px;line-height:1.55;color:#1E293B;">&ldquo;Assalamu&#39;alaikum warahmatullahi wabarakatuh. Selamat pagi/siang/malam, Sebelum tindakan insisi dimulai, izinkan saya, <strong>' + namaSirk + '</strong>, selaku perawat sirkuler, untuk memandu jalannya Time Out pada hari ini.&rdquo;</div>'
+          + '</div>';
+      }
+      if (p.key === 'signout') {
+        html += '<div class="ssc-opening-box" style="margin:0 0 12px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#ECFDF5 0%,#D1FAE5 100%);border:1px solid #6EE7B7;color:#0F172A;">'
+          + '<div style="font-size:12px;font-weight:800;color:#065F46;margin-bottom:4px;letter-spacing:0.02em;">Sign Out</div>'
+          + '<div style="font-size:12.5px;line-height:1.55;color:#1E293B;">&ldquo;Baiklah Sebelum Menutup luka operasi, kita Time Out terlebih dahulu&rdquo;</div>'
+          + '</div>';
+      }
+
+      p.items.forEach(it => {
+        const val = form.answers[it.id] || '';
+        const isWarn = it.warnVal && val === it.warnVal;
+        const itemCls = val ? (isWarn ? ' checked-warn' : ' checked-ok') : '';
+        html += '<div class="ssc-item' + itemCls + '">'
+          + '<div class="ssc-item-top">'
+          + '<span class="ssc-item-num">' + it.num + '</span>'
+          + '<div class="ssc-item-text">' + it.label + '<span class="ssc-item-sub">' + it.sub + '</span></div>'
+          + '</div>'
+          + '<div class="ssc-opts">'
+          + it.opts.map(opt => {
+              let aCls = '';
+              if (val === opt) {
+                if (it.warnVal && opt === it.warnVal) aCls = ' active-warn';
+                else if (opt === 'N/A' || opt === 'Tidak Ada') aCls = ' active-na';
+                else aCls = ' active-ya';
+              }
+              return '<button type="button" class="ssc-opt-btn' + aCls + '" data-ssc-ans="' + it.id + '" data-ssc-val="' + esc(opt) + '">' + esc(opt) + '</button>';
+            }).join('')
+          + '</div>';
+
+        if (it.isCount) {
+          html += '<div class="ssc-count-grid">'
+            + '<input type="text" class="ssc-note-inp" data-ssc-field="cntKasa" value="' + esc(form.cntKasa) + '" placeholder="Kasa (awal/akhir)">'
+            + '<input type="text" class="ssc-note-inp" data-ssc-field="cntJarum" value="' + esc(form.cntJarum) + '" placeholder="Jarum (awal/akhir)">'
+            + '<input type="text" class="ssc-note-inp" data-ssc-field="cntInstrumen" value="' + esc(form.cntInstrumen) + '" placeholder="Instrumen (lengkap)">'
+            + '</div>';
+        }
+        if (it.notePlaceholder) {
+          html += '<input type="text" class="ssc-note-inp" data-ssc-note="' + it.id + '" value="' + esc(form.notes[it.id] || '') + '" placeholder="' + esc(it.notePlaceholder) + '">';
+        }
+        html += '</div>';
+      });
+      if (p.key === 'signin') {
+        html += '<div class="ssc-closing-box" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#F0F9FF 0%,#ECFDF5 100%);border:1px solid #BAE6FD;color:#0F172A;">'
+          + '<div style="font-size:12px;font-weight:800;color:#0369A1;margin-bottom:4px;letter-spacing:0.02em;">Salam Penutup</div>'
+          + '<div style="font-size:12.5px;line-height:1.5;color:#1E293B;">Baik Bapak/Ibu, sebelum melakukan operasi ada baiknya kita berdoa terlebih dahulu menurut agama dan kepercayaan masing-masing, berdoa dimulai! ... Selesai.</div>'
+          + '</div>';
+      } else if (p.key === 'timeout') {
+        html += '<div class="ssc-closing-box" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:1px solid #FCD34D;color:#0F172A;">'
+          + '<div style="font-size:12px;font-weight:800;color:#92400E;margin-bottom:4px;letter-spacing:0.02em;">Penutup Time Out &amp; Doa</div>'
+          + '<div style="font-size:12.5px;line-height:1.55;color:#1E293B;">Time Out Selesai, Sebelum melakukan operasi ada baiknya kita berdoa menurut agama dan kepercayaan masing-masing, berdoa dimulai!</div>'
+          + '</div>';
+      }
+      html += '</div>';
+
+      // Navigasi Sesi (Prev / Next)
+      html += '<div class="ssc-wiz-nav">';
+      if (currentStep === 2) {
+        html += '<button type="button" class="ssc-wiz-btn" data-ssc-step="1">← Sesi 1: Pilih Pasien</button>'
+          + '<button type="button" class="ssc-wiz-btn next" data-ssc-step="3">Lanjut Sesi 3: Time Out →</button>';
+      } else if (currentStep === 3) {
+        html += '<button type="button" class="ssc-wiz-btn" data-ssc-step="2">← Sesi 2: Sign In</button>'
+          + '<button type="button" class="ssc-wiz-btn next" data-ssc-step="4">Lanjut Sesi 4: Sign Out →</button>';
+      } else {
+        html += '<button type="button" class="ssc-wiz-btn" data-ssc-step="3">← Sesi 3: Time Out</button>'
+          + '<button type="button" class="ssc-wiz-btn next" id="sscBtnSave">💾 Simpan SSC</button>';
+      }
+      html += '</div>';
+
+      // Actions Bar (Simpan bertahap + Cetak A4)
+      html += '<div class="ssc-actions-bar" style="margin-top:10px;">'
+        + (currentStep !== 4 ? '<button type="button" class="ssc-act-btn save" id="sscBtnSave">💾 Simpan Progres</button>' : '')
+        + '<button type="button" class="ssc-act-btn print" id="sscBtnPrint">🖨️ Cetak A4</button>'
+        + '<button type="button" class="ssc-act-btn" id="sscBtnReset">↺ Pilih Pasien Lain</button>'
+        + '</div>';
+    }
+
+    root.innerHTML = html;
+  }
+
+  function printSscA4() {
+    if (!form.patientSelected || !form.nama) {
+      alert('Pilih pasien terlebih dahulu di Sesi 1 sebelum mencetak Formulir SSC A4.');
+      return;
+    }
+    const win = window.open('', '_blank', 'width=900,height=1100');
+    if (!win) { alert('Izinkan pop-up browser untuk mencetak Formulir SSC A4.'); return; }
+
+    function phaseRows(p) {
+      return p.items.map(it => {
+        const v = form.answers[it.id] || '—';
+        const nt = form.notes[it.id] ? '<div style="font-size:9pt;color:#334155;margin-top:2px;">Cat: ' + esc(form.notes[it.id]) + '</div>' : '';
+        const cnt = it.isCount && (form.cntKasa || form.cntJarum || form.cntInstrumen)
+          ? '<div style="font-size:9pt;color:#334155;margin-top:2px;">Kasa: ' + esc(form.cntKasa || '-') + ' | Jarum: ' + esc(form.cntJarum || '-') + ' | Instrumen: ' + esc(form.cntInstrumen || '-') + '</div>'
+          : '';
+        return '<tr><td style="width:22px;text-align:center;">' + it.num + '</td><td>' + esc(it.label) + nt + cnt + '</td><td style="width:92px;text-align:center;font-weight:700;">' + esc(v) + '</td></tr>';
+      }).join('');
+    }
+
+    const docHtml = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Formulir SSC WHO - RSUD Sungai Lilin</title>'
+      + '<style>@page{size:A4 portrait;margin:12mm;}body{font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;color:#000;margin:0;}'
+      + 'h2{margin:0;font-size:13pt;text-align:center;}p.sub{margin:2px 0 8px;text-align:center;font-size:9pt;}'
+      + 'table{width:100%;border-collapse:collapse;margin-bottom:8px;}th,td{border:1px solid #1E293B;padding:4px 6px;vertical-align:top;}'
+      + 'th{background:#F1F5F9;text-align:left;font-size:9.5pt;}'
+      + '.meta td{border:1px solid #94A3B8;font-size:9pt;}.sig{width:100%;margin-top:14px;border:none;}.sig td{border:none;text-align:center;width:33.3%;padding-top:4px;}'
+      + '.foot{font-size:8pt;color:#475569;margin-top:8px;text-align:center;}</style></head><body>'
+      + '<h2>SURGICAL SAFETY CHECKLIST (SSC)</h2>'
+      + '<p class="sub">INSTALASI BEDAH SENTRAL (IBS) • RSUD SUNGAI LILIN<br>Berdasarkan WHO Surgical Safety Checklist, &copy; World Health Organization 2009</p>'
+      + '<table class="meta"><tr>'
+      + '<td><strong>Nama Pasien:</strong> ' + esc(form.nama || '-') + '</td><td><strong>No. RM:</strong> ' + esc(form.rm || '-') + '</td><td><strong>Tanggal:</strong> ' + esc(form.tanggal || '-') + '</td></tr>'
+      + '<tr><td><strong>Prosedur:</strong> ' + esc(form.tindakan || '-') + '</td><td><strong>Dokter Operator:</strong> ' + esc(form.operator || '-') + '</td><td><strong>Dokter Anestesi:</strong> ' + esc(form.anestesi || '-') + '</td></tr>'
+      + '<tr><td><strong>Penata Anestesi:</strong> ' + esc(form.penata || '-') + '</td><td colspan="2"><strong>Perawat Sirkuler:</strong> ' + esc(form.perawat || '-') + '</td></tr></table>'
+      + WHO_PHASES.map(p => {
+          const tf = p.key === 'signin' ? form.jamSignIn : (p.key === 'timeout' ? form.jamTimeOut : form.jamSignOut);
+          return '<table><thead><tr><th colspan="2">' + p.title + ' — ' + p.sub + '</th><th style="text-align:center;">Jam: ' + esc(tf || '__:__') + '</th></tr></thead><tbody>' + phaseRows(p) + '</tbody></table>';
+        }).join('')
+      + '<table class="sig"><tr><td>Dokter Operator<br><br><br><br>( ' + esc(form.operator || '____________________') + ' )</td>'
+      + '<td>Dokter / Penata Anestesi<br><br><br><br>( ' + esc(form.anestesi || form.penata || '____________________') + ' )</td>'
+      + '<td>Perawat Sirkuler<br><br><br><br>( ' + esc(form.perawat || '____________________') + ' )</td></tr></table>'
+      + '<div class="foot">Based on the WHO Surgical Safety Checklist, &copy; World Health Organization 2009. All rights reserved.</div>'
+      + '<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script><script id="pabSwRegister">
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(function (reg) {
+        try { reg.update(); } catch (e) {}
+      })
+      .catch(function () {});
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    });
   });
-}
+})();
+</script>
+</body></html>';
+
+    win.document.open();
+    win.document.write(docHtml);
+    win.document.close();
+  }
+
+  function goToInputMenu() {
+    const inpBtn = document.querySelector('[data-tab="input"]');
+    if (inpBtn) inpBtn.click();
+    else if (typeof switchTab === 'function') switchTab('input');
+  }
+
+  function selectPatientFromInput(idx) {
+    const pts = getPasienList();
+    if (isNaN(idx) || !pts[idx]) return;
+    const d = extractPatientRecord(pts[idx], idx);
+    const history = loadRecords();
+    const existing = history.find(h =>
+      (h.sourceKey && h.sourceKey === d.sourceKey) ||
+      (h.nama && h.nama === d.nama && h.rm === d.rm && h.tanggal === d.tanggal)
+    );
+
+    if (existing) {
+      form = JSON.parse(JSON.stringify(existing));
+      // Sync latest patient & team details from Menu Input (read-only source of truth)
+      form.sourceKey = d.sourceKey;
+      form.patientSelected = true;
+      form.nama = d.nama;
+      form.rm = d.rm;
+      form.tanggal = d.tanggal;
+      form.tindakan = d.tindakan;
+      form.operator = d.operator;
+      form.anestesi = d.anestesi;
+      form.penata = d.penata;
+      form.perawat = d.perawat;
+      form.instrumen = d.instrumen;
+      form.asisten = d.asisten;
+    } else {
+      form = freshForm();
+      form.sourceKey = d.sourceKey;
+      form.patientSelected = true;
+      form.nama = d.nama;
+      form.rm = d.rm;
+      form.tanggal = d.tanggal;
+      form.tindakan = d.tindakan;
+      form.operator = d.operator;
+      form.anestesi = d.anestesi;
+      form.penata = d.penata;
+      form.perawat = d.perawat;
+      form.instrumen = d.instrumen;
+      form.asisten = d.asisten;
+    }
+    currentStep = 2; // Langsung masuk Sesi 2: Sign In
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function bindEvents() {
+    const root = document.getElementById('sscRoot');
+    if (!root || root.dataset.sscBound === '1') return;
+    root.dataset.sscBound = '1';
+
+    root.addEventListener('click', (e) => {
+      if (e.target.closest('#sscBtnGoInput') || e.target.closest('#sscBtnGoInputTop')) {
+        goToInputMenu();
+        return;
+      }
+      if (e.target.closest('#sscClearSearch')) {
+        searchQuery = '';
+        const inp = document.getElementById('sscSearchPasien');
+        if (inp) { inp.value = ''; inp.focus(); }
+        const listBox = document.getElementById('sscPtListContainer');
+        if (listBox) listBox.innerHTML = renderPatientListHtml(getPasienList(), loadRecords());
+        const clr = document.getElementById('sscClearSearch');
+        if (clr) clr.remove();
+        return;
+      }
+      const detCard = e.target.closest('[data-ssc-detail]');
+      if (detCard) {
+        openPatientDetailModal(parseInt(detCard.getAttribute('data-ssc-detail'), 10));
+        return;
+      }
+      const pickCard = e.target.closest('[data-ssc-pick]');
+      if (pickCard) {
+        selectPatientFromInput(parseInt(pickCard.getAttribute('data-ssc-pick'), 10));
+        return;
+      }
+      const stepBtn = e.target.closest('[data-ssc-step]');
+      if (stepBtn) {
+        const targetStep = parseInt(stepBtn.getAttribute('data-ssc-step'), 10);
+        if (STRICT_STEP_LOCK && targetStep > 1 && !form.patientSelected) {
+          if (typeof showToast === 'function') showToast('Pilih pasien dari Menu Input di Sesi 1 terlebih dahulu.');
+          else alert('Pilih pasien dari Menu Input di Sesi 1 terlebih dahulu.');
+          return;
+        }
+        currentStep = targetStep;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const ansBtn = e.target.closest('[data-ssc-ans]');
+      if (ansBtn) {
+        const id = ansBtn.getAttribute('data-ssc-ans');
+        const val = ansBtn.getAttribute('data-ssc-val');
+        form.answers[id] = (form.answers[id] === val) ? '' : val;
+        if (!form.answers[id]) delete form.answers[id];
+        render();
+        return;
+      }
+      const nowBtn = e.target.closest('[data-ssc-now]');
+      if (nowBtn) {
+        form[nowBtn.getAttribute('data-ssc-now')] = nowHM();
+        render();
+        return;
+      }
+      const allBtn = e.target.closest('[data-ssc-allok]');
+      if (allBtn) {
+        const pk = allBtn.getAttribute('data-ssc-allok');
+        const ph = WHO_PHASES.find(x => x.key === pk);
+        if (ph) {
+          ph.items.forEach(it => { form.answers[it.id] = it.safe; });
+          const tf = pk === 'signin' ? 'jamSignIn' : (pk === 'timeout' ? 'jamTimeOut' : 'jamSignOut');
+          if (!form[tf]) form[tf] = nowHM();
+          render();
+        }
+        return;
+      }
+      if (e.target.closest('#sscBtnSave')) {
+        if (!form.patientSelected || !form.nama.trim()) {
+          alert('Pilih pasien terlebih dahulu di Sesi 1.');
+          currentStep = 1;
+          render();
+          return;
+        }
+        const list = loadRecords();
+        if (!form.id) form.id = 'ssc_' + Date.now();
+        const copy = JSON.parse(JSON.stringify(form));
+        const idx = list.findIndex(r => r.id === copy.id);
+        if (idx >= 0) list[idx] = copy; else list.unshift(copy);
+        saveRecords(list);
+        if (typeof showToast === 'function') showToast('Lembar SSC pasien ' + copy.nama + ' tersimpan.');
+        else alert('Lembar SSC tersimpan.');
+        render();
+        return;
+      }
+      if (e.target.closest('#sscBtnPrint')) {
+        printSscA4();
+        return;
+      }
+      if (e.target.closest('#sscBtnReset')) {
+        form = freshForm();
+        currentStep = 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const loadBtn = e.target.closest('[data-ssc-load]');
+      if (loadBtn) {
+        const id = loadBtn.getAttribute('data-ssc-load');
+        const rec = loadRecords().find(r => r.id === id);
+        if (rec) {
+          form = JSON.parse(JSON.stringify(rec));
+          form.patientSelected = true;
+          currentStep = 2;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+      const delBtn = e.target.closest('[data-ssc-del]');
+      if (delBtn) {
+        const id = delBtn.getAttribute('data-ssc-del');
+        if (!confirm('Hapus riwayat SSC ini?')) return;
+        saveRecords(loadRecords().filter(r => r.id !== id));
+        render();
+        return;
+      }
+    });
+
+    root.addEventListener('change', (e) => {
+      const tf = e.target.getAttribute('data-ssc-time');
+      if (tf) { form[tf] = e.target.value; }
+    });
+
+    root.addEventListener('input', (e) => {
+      if (e.target.id === 'sscSearchPasien') {
+        searchQuery = e.target.value || '';
+        const listBox = document.getElementById('sscPtListContainer');
+        if (listBox) listBox.innerHTML = renderPatientListHtml(getPasienList(), loadRecords());
+        const wrap = e.target.closest('.ssc-s1-search-box');
+        if (wrap) {
+          let clr = wrap.querySelector('#sscClearSearch');
+          if (searchQuery && !clr) {
+            clr = document.createElement('button');
+            clr.type = 'button'; clr.className = 'ssc-s1-clear'; clr.id = 'sscClearSearch';
+            clr.setAttribute('aria-label', 'Hapus pencarian'); clr.innerHTML = '&times;';
+            wrap.appendChild(clr);
+          } else if (!searchQuery && clr) {
+            clr.remove();
+          }
+        }
+        return;
+      }
+      const f = e.target.getAttribute('data-ssc-field');
+      if (f) { form[f] = e.target.value; return; }
+      const nk = e.target.getAttribute('data-ssc-note');
+      if (nk) { form.notes[nk] = e.target.value; return; }
+    });
+  }
+
+  window.SscMod = { render, init: function () { bindEvents(); render(); } };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { bindEvents(); render(); });
+  else { bindEvents(); render(); }
+})();
+</script>
+
+<script id="pabAliveMotionEngine">
+/* ==========================================================================
+   OFFLINE "PWA HIDUP" ENGINE (GSAP SplitText + Motion Springs + Lenis Desktop)
+   Zero external CDN dependency — 100% offline-ready in OR!
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  // 1. GSAP SplitText-style Word-by-Word Reveal on Hero Headings
+  function runSplitText(container) {
+    const scope = container || document.querySelector('.tab-pane.active') || document;
+    const targets = scope.querySelectorAll('.pab-split-text, .tab-pane.active h1, .tab-pane.active .dmv20-title');
+    targets.forEach(el => {
+      if (!el || el.offsetParent === null) return;
+      const orig = el.dataset.stOrig || el.textContent.trim();
+      if (!orig) return;
+      el.dataset.stOrig = orig;
+      const words = orig.split(/\s+/);
+      el.innerHTML = words.map((w, i) =>
+        '<span class="pab-st-word" style="animation-delay:' + (i * 65) + 'ms;">' + w + '</span>'
+      ).join(' ');
+    });
+  }
+
+  // Trigger SplitText when switching tabs or when SSC renders Sesi 1
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-tab], [data-ssc-step], .bnav-btn, .nav-btn')) {
+      setTimeout(() => runSplitText(), 60);
+    }
+  });
+  if (typeof MutationObserver !== 'undefined') {
+    const stObs = new MutationObserver((muts) => {
+      for (let i = 0; i < muts.length; i++) {
+        const t = muts[i].target;
+        if (t && t.classList && t.classList.contains('tab-pane') && t.classList.contains('active')) {
+          setTimeout(() => runSplitText(t), 55);
+          return;
+        }
+      }
+    });
+    document.querySelectorAll('.tab-pane').forEach(p => stObs.observe(p, { attributes: true, attributeFilter: ['class'] }));
+  }
+
+  // 2. Lenis-style Smooth Inertia Wheel Scroll (Desktop Mouse/Trackpad ONLY; Mobile stays 100% native 120fps touch!)
+  function initDesktopLenis() {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let rafId = null;
+
+    function step() {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) < 0.6) {
+        currentY = targetY;
+        window.scrollTo(0, currentY);
+        rafId = null;
+        return;
+      }
+      currentY += diff * 0.12;
+      window.scrollTo(0, currentY);
+      rafId = requestAnimationFrame(step);
+    }
+
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) return;
+      // Skip if scrolling inside an inner scrollable container (table, modal, textarea)
+      let node = e.target;
+      while (node && node !== document.body && node !== document.documentElement) {
+        const cs = getComputedStyle(node);
+        const canScrollY = (cs.overflowY === 'auto' || cs.overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 2;
+        if (canScrollY) return;
+        node = node.parentElement;
+      }
+      e.preventDefault();
+      if (!rafId) currentY = targetY = window.scrollY;
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      targetY = Math.max(0, Math.min(maxY, targetY + e.deltaY));
+      if (!rafId) rafId = requestAnimationFrame(step);
+    }, { passive: false });
+  }
+
+  function bootAlive() {
+    setTimeout(() => runSplitText(), 120);
+    initDesktopLenis();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootAlive);
+  else bootAlive();
+})();
 </script>
 </body>
 </html>

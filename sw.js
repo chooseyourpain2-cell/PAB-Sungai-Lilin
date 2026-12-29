@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pab-rsud-sungai-lilin-v23';
+const CACHE_NAME = 'pab-rsud-sungai-lilin-v26';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,9 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then((cache) => Promise.all(
+        CORE_ASSETS.map((u) => fetch(u, { cache: 'no-store' }).then((r) => r.ok ? cache.put(u, r) : null).catch(() => null))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -34,19 +36,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for navigation & manifest.json so theme/manifest updates never stick in cache
-  if (req.mode === 'navigate' || url.pathname.endsWith('/manifest.json') || url.pathname.endsWith('manifest.json')) {
+  // Always network-first with no-store for HTML navigation & manifest.json so new versions show immediately
+  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/manifest.json') || url.pathname.endsWith('manifest.json')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            const cacheKey = req.mode === 'navigate' ? './index.html' : './manifest.json';
+            const cacheKey = url.pathname.endsWith('manifest.json') ? './manifest.json' : './index.html';
             caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
           }
           return res;
         })
-        .catch(() => caches.match(req.mode === 'navigate' ? './index.html' : './manifest.json'))
+        .catch(() => caches.match(url.pathname.endsWith('manifest.json') ? './manifest.json' : './index.html'))
     );
     return;
   }
