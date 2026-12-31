@@ -12366,14 +12366,19 @@ html {
 <style id="pabBottomClearanceV34CSS">
 @media (max-width: 900px) {
   main.content {
-    padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .tab-pane.active {
-    padding-bottom: 24px !important;
+    padding-bottom: 0 !important;
   }
   #pane-input .pis-nav-bar {
-    margin-bottom: 20px !important;
+    margin-top: 14px !important;
+    margin-bottom: 8px !important;
     position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
     z-index: 2 !important;
   }
 }
@@ -12383,57 +12388,216 @@ html {
   /* Safe bottom clearance so Input form & SSC buttons never overlap the floating bottom dock */
   @media (max-width: 900px) {
     #pane-input, #pane-ssc, #pane-dosis, #pane-jadwal, #pane-beranda {
-      padding-bottom: 118px !important;
+      padding-bottom: 0 !important;
     }
   }
 
-  /* In-App A4 Portrait SSC Print Document inside #printPreviewModal */
+  /* In-App A4 Landscape Official WHO 3-Column SSC Print Document (1 Sheet) */
   #activePrintPaper.ssc-print-paper {
-    width: 210mm !important;
-    min-height: 297mm !important;
-    padding: 12mm !important;
+    width: 297mm !important;
+    min-height: 210mm !important;
+    max-height: 210mm !important;
+    padding: 8mm 10mm 7mm !important;
     background: #FFFFFF !important;
     color: #000000 !important;
     box-sizing: border-box !important;
     font-family: Arial, Helvetica, sans-serif !important;
-    font-size: 9.5pt !important;
-    line-height: 1.35 !important;
+    font-size: 8pt !important;
+    line-height: 1.28 !important;
+    overflow: hidden !important;
+  }
+  .ssc-a4-doc {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .ssc-a4-kop {
+    display: grid;
+    grid-template-columns: 54px 1fr 54px;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2.5px double #000000;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .ssc-a4-kop img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+  }
+  .ssc-a4-kop-l1 {
+    font-size: 9.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #000000;
+  }
+  .ssc-a4-kop-l2 {
+    font-size: 12pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #000000;
+    margin: 1px 0;
+  }
+  .ssc-a4-kop-l3 {
+    font-size: 7.2pt;
+    color: #1E293B;
+  }
+  .ssc-a4-title-wrap {
+    text-align: center;
+    margin-bottom: 6px;
   }
   .ssc-a4-doc h2 {
     margin: 0 !important;
-    font-size: 13pt !important;
+    font-size: 12pt !important;
+    font-weight: 900 !important;
     text-align: center !important;
     color: #000000 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
   }
   .ssc-a4-sub {
-    margin: 2px 0 8px !important;
+    margin: 1px 0 0 !important;
     text-align: center !important;
-    font-size: 9pt !important;
-    color: #1E293B !important;
+    font-size: 9.5pt !important;
+    font-weight: 800 !important;
+    color: #000000 !important;
   }
   .ssc-a4-tbl {
     width: 100% !important;
     border-collapse: collapse !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 6px !important;
   }
-  .ssc-a4-tbl th, .ssc-a4-tbl td {
+  .ssc-a4-tbl td, .ssc-a4-tbl th {
     border: 1px solid #1E293B !important;
-    padding: 4px 6px !important;
+    padding: 3px 6px !important;
     vertical-align: top !important;
     color: #000000 !important;
-    font-size: 9pt !important;
-  }
-  .ssc-a4-tbl th {
-    background: #F1F5F9 !important;
-    text-align: left !important;
-    font-weight: 700 !important;
+    font-size: 7.6pt !important;
   }
   .ssc-a4-meta td {
-    border: 1px solid #94A3B8 !important;
+    background: #F8FAFC !important;
+    border: 1px solid #475569 !important;
+    padding: 3px 6px !important;
+  }
+  .ssc-who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .ssc-who-col {
+    border: 1.5px solid #0F172A;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .ssc-who-hdr {
+    padding: 5px 7px;
+    color: #FFFFFF;
+    border-bottom: 1.5px solid #0F172A;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .ssc-who-hdr.si { background: #1D4ED8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ssc-who-hdr.to { background: #0F766E !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ssc-who-hdr.so { background: #334155 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ssc-who-hdr strong { display: block; font-size: 9.2pt; font-weight: 900; letter-spacing: 0.4px; }
+  .ssc-who-hdr span { display: block; font-size: 6.7pt; font-weight: 400; opacity: 0.95; }
+  .ssc-who-time {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 2px;
+    padding: 2px 5px;
+    font-size: 6.9pt;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .ssc-who-body {
+    padding: 5px 7px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+  }
+  .ssc-who-item {
+    border-bottom: 0.6px solid #CBD5E1;
+    padding-bottom: 3.5px;
+  }
+  .ssc-who-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ssc-who-q {
+    font-size: 7.45pt;
+    font-weight: 700;
+    color: #0F172A;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    line-height: 1.24;
+  }
+  .ssc-who-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+    padding-left: 14px;
+    font-size: 7.1pt;
+    color: #1E293B;
+  }
+  .ssc-cb {
+    display: inline-block;
+    width: 9.5px;
+    height: 9.5px;
+    min-width: 9.5px;
+    border: 1.1px solid #0F172A;
+    text-align: center;
+    line-height: 8.5px;
+    font-size: 8pt;
+    font-weight: 900;
+    margin-top: 1px;
+    background: #FFFFFF;
+    color: #000000;
+  }
+  .ssc-cb.checked {
+    background: #0F172A !important;
+    color: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .ssc-who-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .ssc-who-note {
+    font-size: 6.7pt;
+    color: #334155;
+    padding-left: 14px;
+    margin-top: 1.5px;
+    font-style: italic;
+  }
+  .ssc-who-subhdr {
+    font-size: 7.2pt;
+    font-weight: 800;
+    color: #0F172A;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    margin-top: 1px;
+    padding: 1.5px 4px;
+    background: #F1F5F9 !important;
+    border-left: 2.5px solid #0F766E;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .ssc-a4-sig {
     width: 100% !important;
-    margin-top: 14px !important;
+    margin-top: 7px !important;
     border: none !important;
     border-collapse: collapse !important;
   }
@@ -12441,15 +12605,215 @@ html {
     border: none !important;
     text-align: center !important;
     width: 33.3% !important;
-    padding-top: 4px !important;
-    font-size: 9pt !important;
+    padding-top: 2px !important;
+    font-size: 7.6pt !important;
     color: #000000 !important;
   }
   .ssc-a4-foot {
-    font-size: 8pt !important;
+    font-size: 6.8pt !important;
     color: #475569 !important;
-    margin-top: 8px !important;
+    margin-top: 4px !important;
     text-align: center !important;
+    border-top: 0.6px solid #CBD5E1;
+    padding-top: 3px;
+  }
+  @media print {
+    body.pab-print-ssc-landscape @page { size: A4 landscape; margin: 0; }
+    #activePrintPaper.ssc-print-paper {
+      width: 297mm !important;
+      height: 210mm !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+    }
+  }
+</style>
+
+
+<style id="pabSscStickyIntegratedV36CSS">
+/* ==========================================================================
+   SSC v36: Sticky Progress Cockpit + Integrated Simple & Detailed Patient/Team
+   Does NOT modify progress ring, bar, segments, stepper, or animations!
+   ========================================================================== */
+/* Remove ancestor transform/filter so position: sticky pins reliably on all Android browsers */
+#pane-ssc.tab-pane.active {
+  transform: none !important;
+  will-change: auto !important;
+}
+#pane-ssc .ssc-cockpit-v27 {
+  position: sticky !important;
+  top: 6px !important;
+  z-index: 45 !important;
+  box-shadow: 0 10px 26px -6px rgba(11, 19, 43, 0.45) !important;
+}
+
+/* Integrated Patient & Team Strip inside Dark Cockpit */
+#pane-ssc .ssc-v36-pt-dock {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+  position: relative;
+  z-index: 2;
+}
+#pane-ssc .ssc-v36-pt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#pane-ssc .ssc-v36-pt-main {
+  min-width: 0;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+#pane-ssc .ssc-v36-pt-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+#pane-ssc .ssc-v36-lock-ic {
+  font-size: 11px;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+#pane-ssc .ssc-v36-name-txt {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #F8FAFC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#pane-ssc .ssc-v36-pt-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #BAE6FD;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+  opacity: 0.92;
+}
+#pane-ssc .ssc-v36-free-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FDE68A;
+}
+#pane-ssc .ssc-v36-pt-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+#pane-ssc .ssc-v36-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  background: rgba(56, 189, 248, 0.16);
+  color: #E0F2FE;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+#pane-ssc .ssc-v36-btn:hover,
+#pane-ssc .ssc-v36-btn.active {
+  background: rgba(56, 189, 248, 0.30);
+  border-color: rgba(125, 211, 252, 0.65);
+  color: #FFFFFF;
+}
+#pane-ssc .ssc-v36-btn.ghost {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #F1F5F9;
+}
+#pane-ssc .ssc-v36-btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+}
+
+/* Expandable Simple yet Detailed 2-Column Team Grid */
+#pane-ssc .ssc-v36-team-grid {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+#pane-ssc .ssc-v36-tcell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+#pane-ssc .ssc-v36-tcell.full {
+  grid-column: 1 / -1;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.22);
+}
+#pane-ssc .ssc-v36-tcell span {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #93C5FD;
+  opacity: 0.9;
+}
+#pane-ssc .ssc-v36-tcell strong {
+  font-size: 11px;
+  font-weight: 700;
+  color: #F8FAFC;
+  line-height: 1.28;
+  word-break: break-word;
+}
+
+@media print {
+  #pane-ssc .ssc-cockpit-v27 {
+    position: static !important;
+  }
+}
+</style>
+
+
+<style id="pabSscMetaV26CSS">
+  .ssc-a4-meta {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    margin-bottom: 6px !important;
+    border: 1.2px solid #1E293B !important;
+  }
+  .ssc-a4-meta td {
+    background: #FFFFFF !important;
+    border: 1px solid #475569 !important;
+    padding: 3px 6px 3.5px !important;
+    vertical-align: top !important;
+    word-break: break-word !important;
+  }
+  .ssc-a4-meta tr.ssc-meta-row-id td {
+    background: #F1F5F9 !important;
+  }
+  .ssc-a4-meta .ssc-meta-lbl {
+    display: block !important;
+    font-size: 6.1pt !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    color: #475569 !important;
+    line-height: 1.15 !important;
+    margin-bottom: 1.5px !important;
+  }
+  .ssc-a4-meta .ssc-meta-val {
+    display: block !important;
+    font-size: 7.7pt !important;
+    font-weight: 700 !important;
+    color: #0F172A !important;
+    line-height: 1.22 !important;
   }
 </style>
 
@@ -15179,7 +15543,7 @@ html {
     renderFeed();
     AppCore.toast(newRecs.length + ' data pasien berhasil tersimpan!');
     if (typeof window.__pabGoInputStep === 'function') window.__pabGoInputStep(1, false);
-    if (window.AppCore && typeof AppCore.switchTab === 'function') AppCore.switchTab('pasien');
+    if (typeof window.__sscOpenPatientList === 'function') window.__sscOpenPatientList(); if (window.AppCore && typeof AppCore.switchTab === 'function') AppCore.switchTab('ssc');
     // Sinkronkan batch ke Google Apps Script (save_batch) di latar belakang bila online
     sendBatchToServer(newRecs).then(res => {
       if (res && res.synced) AppCore.toast('Tersinkron ke Google Sheets (' + res.count + ' pasien)');
@@ -21689,7 +22053,7 @@ window.DosisMod = (function(){
 
     <div class="pab-rcp-actions">
       <button type="button" class="pab-rcp-btn pab-rcp-btn-sec" id="pabReceiptBtnInputAgain">Input Lagi</button>
-      <button type="button" class="pab-rcp-btn pab-rcp-btn-pri" id="pabReceiptBtnViewList">Lihat Data Pasien &rarr;</button>
+      <button type="button" class="pab-rcp-btn pab-rcp-btn-pri" id="pabReceiptBtnViewList">Edit Data &rarr;</button>
     </div>
   </div>
 </div>
@@ -21779,7 +22143,7 @@ window.DosisMod = (function(){
   }
 
   function findVisiblePasienNav() {
-    var candidates = document.querySelectorAll('[data-tab="pasien"]');
+    var candidates = document.querySelectorAll('[data-tab="ssc"], [data-tab="pasien"]');
     for (var i = 0; i < candidates.length; i++) {
       if (isElVisible(candidates[i])) return candidates[i];
     }
@@ -21830,13 +22194,22 @@ window.DosisMod = (function(){
   var btnView = document.getElementById('pabReceiptBtnViewList');
   var stampTimer = null;
 
-  function closeReceipt(goPasien) {
+  function closeReceipt(goSsc) {
     if (stampTimer) { clearTimeout(stampTimer); stampTimer = null; }
     if (rcpModal) {
       rcpModal.classList.remove('show', 'printing', 'stamped');
     }
-    if (goPasien && window.AppCore && typeof window.AppCore.switchTab === 'function') {
-      window.AppCore.switchTab('pasien');
+    if (goSsc && window.AppCore && typeof window.AppCore.switchTab === 'function') {
+      if (typeof window.__sscOpenPatientList === 'function') {
+        window.__sscOpenPatientList();
+      }
+      window.AppCore.switchTab('ssc');
+      setTimeout(function () {
+        if (typeof window.__sscOpenPatientList === 'function') {
+          window.__sscOpenPatientList();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 60);
     }
   }
 
@@ -24545,7 +24918,7 @@ window.JadwalMod = (function () {
     '#pane-jadwal .jd-tbl-wrap',
     '#pane-ssc .ssc-phase-card',
     '#pane-ssc .ssc-item',
-    '#pane-ssc .ssc-ro-banner'
+    '#pane-ssc .ssc-phase-card'
   ].join(', ');
 
   let io = null;
@@ -24902,11 +25275,27 @@ window.JadwalMod = (function () {
   let activeDetailIdx = -1;
 
   function getSortedPatients(patients) {
-    // Newest first (highest index / latest timestamp first)
+    // Newest first by createdAt (since Input uses arr.unshift, fallback keeps index 0 first)
     return patients
-      .map((p, idx) => ({ idx, raw: p, data: extractPatientRecord(p, idx) }))
-      .reverse();
+      .map((p, idx) => ({
+        idx,
+        raw: p,
+        ts: (p && (p.createdAt || p.updatedAt)) ? Number(p.createdAt || p.updatedAt) : 0,
+        data: extractPatientRecord(p, idx)
+      }))
+      .sort((a, b) => {
+        if (a.ts && b.ts && a.ts !== b.ts) return b.ts - a.ts;
+        return a.idx - b.idx;
+      });
   }
+
+  window.__sscOpenPatientList = function () {
+    currentStep = 1;
+    searchQuery = '';
+    activeDetailIdx = -1;
+    form.patientSelected = false;
+    render();
+  };
 
   function renderPatientListHtml(patients, history) {
     const q = searchQuery.trim().toLowerCase();
@@ -25060,28 +25449,46 @@ window.JadwalMod = (function () {
   }
 
   function renderReadOnlyBanner() {
+    if (currentStep === 1 && !form.patientSelected) return '';
     if (!form.patientSelected) {
-      return '<div class="ssc-ro-banner ssc-ro-preview">'
-        + '<div class="ssc-ro-top">'
-        + '<span class="ssc-ro-lock-tag" style="background:#FEF3C7;color:#92400E;border-color:#FCD34D;">✎ Mode Bebas Edit Sesi 1–4 (Belum Pilih Pasien)</span>'
-        + '<button type="button" class="ssc-mini-btn" data-ssc-step="1">↺ Pilih Pasien (Sesi 1)</button>'
-        + '</div></div>';
+      return '<div class="ssc-v36-pt-dock ssc-v36-preview">'
+        + '  <div class="ssc-v36-pt-row">'
+        + '    <div class="ssc-v36-pt-main">'
+        + '      <span class="ssc-v36-free-tag">✎ Mode Bebas Edit • Belum Pilih Pasien</span>'
+        + '    </div>'
+        + '    <div class="ssc-v36-pt-btns">'
+        + '      <button type="button" class="ssc-v36-btn" data-ssc-step="1">↺ Pilih</button>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
     }
-    return '<div class="ssc-ro-banner">'
-      + '<div class="ssc-ro-top">'
-      + '<span class="ssc-ro-lock-tag">🔒 Data Terkunci dari Menu Input (Read-Only)</span>'
-      + '<button type="button" class="ssc-mini-btn" data-ssc-step="1">↺ Ganti Pasien (Sesi 1)</button>'
-      + '</div>'
-      + '<div class="ssc-ro-grid">'
-      + '<div class="ssc-ro-item"><span>Nama Pasien</span><strong>' + esc(form.nama || '-') + '</strong></div>'
-      + '<div class="ssc-ro-item"><span>No. RM / Tanggal</span><strong>' + esc((form.rm || '-') + ' • ' + (form.tanggal || '-')) + '</strong></div>'
-      + '<div class="ssc-ro-item"><span>Tindakan / Prosedur</span><strong>' + esc(form.tindakan || '-') + '</strong></div>'
-      + '<div class="ssc-ro-item"><span>Dokter Operator</span><strong>' + esc(form.operator || '-') + '</strong></div>'
-      + '<div class="ssc-ro-item"><span>Dokter Anestesi</span><strong>' + esc(form.anestesi || '-') + '</strong></div>'
-      + '<div class="ssc-ro-item"><span>Penata Anestesi</span><strong>' + esc(form.penata || '-') + '</strong></div>'
-      + '<div class="ssc-ro-item"><span>Perawat Sirkuler</span><strong>' + esc(form.perawat || '-') + '</strong></div>'
-      + (form.instrumen || form.asisten ? '<div class="ssc-ro-item"><span>Instrumen / Asisten</span><strong>' + esc([form.instrumen, form.asisten].filter(Boolean).join(' / ')) + '</strong></div>' : '')
-      + '</div></div>';
+    const exp = !!window.__sscTeamExpanded;
+    const subParts = [form.rm, form.tanggal, form.tindakan].filter(Boolean).join(' • ') || '-';
+    const instAsst = [form.instrumen, form.asisten].filter(Boolean).join(' / ');
+    return '<div class="ssc-v36-pt-dock' + (exp ? ' is-open' : '') + '">'
+      + '  <div class="ssc-v36-pt-row">'
+      + '    <div class="ssc-v36-pt-main" data-ssc-toggle-team="1" role="button" tabindex="0" aria-expanded="' + (exp ? 'true' : 'false') + '">'
+      + '      <div class="ssc-v36-pt-name">'
+      + '        <span class="ssc-v36-lock-ic" title="Data terkunci dari Menu Input">🔒</span>'
+      + '        <span class="ssc-v36-name-txt">' + esc(form.nama || '-') + '</span>'
+      + '      </div>'
+      + '      <div class="ssc-v36-pt-sub">' + esc(subParts) + '</div>'
+      + '    </div>'
+      + '    <div class="ssc-v36-pt-btns">'
+      + '      <button type="button" class="ssc-v36-btn' + (exp ? ' active' : '') + '" data-ssc-toggle-team="1">' + (exp ? 'Tim ▴' : 'Tim ▾') + '</button>'
+      + '      <button type="button" class="ssc-v36-btn ghost" data-ssc-step="1" title="Ganti pasien">↺ Ganti</button>'
+      + '    </div>'
+      + '  </div>'
+      + '  <div class="ssc-v36-team-grid"' + (exp ? '' : ' style="display:none;"') + '>'
+      + '    <div class="ssc-v36-tcell"><span>No. RM / Tanggal</span><strong>' + esc((form.rm || '-') + ' • ' + (form.tanggal || '-')) + '</strong></div>'
+      + '    <div class="ssc-v36-tcell"><span>Tindakan</span><strong>' + esc(form.tindakan || '-') + '</strong></div>'
+      + '    <div class="ssc-v36-tcell"><span>Dokter Operator</span><strong>' + esc(form.operator || '-') + '</strong></div>'
+      + '    <div class="ssc-v36-tcell"><span>Dokter Anestesi</span><strong>' + esc(form.anestesi || '-') + '</strong></div>'
+      + '    <div class="ssc-v36-tcell"><span>Penata Anestesi</span><strong>' + esc(form.penata || '-') + '</strong></div>'
+      + '    <div class="ssc-v36-tcell"><span>Perawat Sirkuler</span><strong>' + esc(form.perawat || '-') + '</strong></div>'
+      + (instAsst ? '    <div class="ssc-v36-tcell full"><span>Instrumen / Asisten</span><strong>' + esc(instAsst) + '</strong></div>' : '')
+      + '  </div>'
+      + '</div>';
   }
 
   function render() {
@@ -25130,7 +25537,7 @@ window.JadwalMod = (function () {
       + '  </div>'
       + '  <div class="ssc-v27-info">'
       + '    <div class="ssc-v27-hrow">'
-      + '      <span class="ssc-v27-title">Progres Kelengkapan SSC</span>'
+      + '      <span class="ssc-v27-title">Surgical Safety Checklist</span>'
       + '      <span class="ssc-v27-pill">' + allC.done + ' / ' + allC.total + ' Item</span>'
       + '    </div>'
       + '    <div class="ssc-v27-sub">' + statusTxt + '</div>'
@@ -25169,7 +25576,9 @@ window.JadwalMod = (function () {
       + '    <span class="ssc-v27-nlbl">Sign Out</span>'
       + '    <span class="ssc-v27-ncnt">' + soC.done + '/' + soC.total + '</span>'
       + '  </button>'
-      + '</div></div>';
+      + '</div>'
+      + renderReadOnlyBanner()
+      + '</div>';
 
     if (currentStep === 1) {
       // SESI 1: BERSIH TOTAL — "Operasi apa Hari ini?", Pencarian Live Rekomendasi, & 5 Pasien Terbaru (Zero-Scroll)
@@ -25183,8 +25592,7 @@ window.JadwalMod = (function () {
         + '<div id="sscPtListContainer">' + renderPatientListHtml(patients, history) + '</div>'
         + '</div>';
     } else {
-      // SESI 2 (SIGN IN), SESI 3 (TIME OUT), atau SESI 4 (SIGN OUT)
-      html += renderReadOnlyBanner();
+      // SESI 2 (SIGN IN), SESI 3 (TIME OUT), atau SESI 4 (SIGN OUT) — data pasien & tim sudah tergabung di sticky header
 
       const p = WHO_PHASES.find(x => x.step === currentStep) || WHO_PHASES[0];
       const timeField = p.key === 'signin' ? 'jamSignIn' : (p.key === 'timeout' ? 'jamTimeOut' : 'jamSignOut');
@@ -25286,46 +25694,202 @@ window.JadwalMod = (function () {
     root.innerHTML = html;
   }
 
+  function getOfficialLogos() {
+    let mubaSrc = '';
+    let rsudSrc = '';
+    try {
+      const scripts = document.querySelectorAll('script');
+      for (let i = 0; i < scripts.length; i++) {
+        const txt = scripts[i].textContent || '';
+        const mt = txt.match(/const oldMubaImg = '(data:image\/[^']+)';/);
+        if (mt) { mubaSrc = mt[1]; break; }
+      }
+      const imgs = Array.from(document.querySelectorAll('img')).filter(i => (i.getAttribute('src') || '').startsWith('data:image/'));
+      if (imgs[0]) rsudSrc = imgs[0].getAttribute('src');
+    } catch (e) {}
+    return { mubaSrc, rsudSrc };
+  }
+
+  function whoBox(isChecked) {
+    return '<span class="ssc-cb' + (isChecked ? ' checked' : '') + '">' + (isChecked ? '&#10003;' : '&nbsp;') + '</span>';
+  }
+
+  function whoOpt(label, isChecked) {
+    return '<span class="ssc-who-opt">' + whoBox(isChecked) + '<span>' + esc(label) + '</span></span>';
+  }
+
   function printSscA4() {
     if (!form.patientSelected || !form.nama) {
       alert('Pilih pasien terlebih dahulu di Sesi 1 sebelum mencetak Formulir SSC A4.');
       return;
     }
 
-    function phaseRows(p) {
-      return p.items.map(it => {
-        const v = form.answers[it.id] || '—';
-        const nt = form.notes[it.id] ? '<div style="font-size:9pt;color:#334155;margin-top:2px;">Cat: ' + esc(form.notes[it.id]) + '</div>' : '';
-        const cnt = it.isCount && (form.cntKasa || form.cntJarum || form.cntInstrumen)
-          ? '<div style="font-size:9pt;color:#334155;margin-top:2px;">Kasa: ' + esc(form.cntKasa || '-') + ' | Jarum: ' + esc(form.cntJarum || '-') + ' | Instrumen: ' + esc(form.cntInstrumen || '-') + '</div>'
-          : '';
-        return '<tr><td style="width:24px;text-align:center;">' + it.num + '</td><td>' + esc(it.label) + nt + cnt + '</td><td style="width:94px;text-align:center;font-weight:700;">' + esc(v) + '</td></tr>';
-      }).join('');
-    }
+    const ans = form.answers || {};
+    const nt = form.notes || {};
+    const logos = getOfficialLogos();
 
-    const bodyHtml = '<div class="ssc-a4-doc">'
-      + '<h2>SURGICAL SAFETY CHECKLIST (SSC)</h2>'
-      + '<p class="ssc-a4-sub">INSTALASI BEDAH SENTRAL (IBS) &bull; RSUD SUNGAI LILIN<br>Berdasarkan WHO Surgical Safety Checklist, &copy; World Health Organization 2009</p>'
-      + '<table class="ssc-a4-tbl ssc-a4-meta"><tr>'
-      + '<td><strong>Nama Pasien:</strong> ' + esc(form.nama || '-') + '</td><td><strong>No. RM:</strong> ' + esc(form.rm || '-') + '</td><td><strong>Tanggal:</strong> ' + esc(form.tanggal || '-') + '</td></tr>'
-      + '<tr><td><strong>Prosedur:</strong> ' + esc(form.tindakan || '-') + '</td><td><strong>Dokter Operator:</strong> ' + esc(form.operator || '-') + '</td><td><strong>Dokter Anestesi:</strong> ' + esc(form.anestesi || '-') + '</td></tr>'
-      + '<tr><td><strong>Penata Anestesi:</strong> ' + esc(form.penata || '-') + '</td><td colspan="2"><strong>Perawat Sirkuler:</strong> ' + esc(form.perawat || '-') + '</td></tr></table>'
-      + WHO_PHASES.map(p => {
-          const tf = p.key === 'signin' ? form.jamSignIn : (p.key === 'timeout' ? form.jamTimeOut : form.jamSignOut);
-          return '<table class="ssc-a4-tbl"><thead><tr><th colspan="2">' + p.title + ' &mdash; ' + p.sub + '</th><th style="text-align:center;">Jam: ' + esc(tf || '__:__') + '</th></tr></thead><tbody>' + phaseRows(p) + '</tbody></table>';
-        }).join('')
-      + '<table class="ssc-a4-sig"><tr><td>Dokter Operator<br><br><br><br>( ' + esc(form.operator || '____________________') + ' )</td>'
-      + '<td>Dokter / Penata Anestesi<br><br><br><br>( ' + esc(form.anestesi || form.penata || '____________________') + ' )</td>'
-      + '<td>Perawat Sirkuler<br><br><br><br>( ' + esc(form.perawat || '____________________') + ' )</td></tr></table>'
-      + '<div class="ssc-a4-foot">Based on the WHO Surgical Safety Checklist, &copy; World Health Organization 2009. All rights reserved.</div>'
+    // Pure WHO Surgical Safety Checklist (2009) items — ZERO app conversational questions printed
+    const signInHtml = ''
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(ans.si1 === 'Ya') + '<span>Pasien telah mengonfirmasi identitas, lokasi, prosedur, dan <em>informed consent</em></span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Ya', ans.si1 === 'Ya') + whoOpt('Tidak', ans.si1 === 'Tidak') + '</div>'
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(!!ans.si2) + '<span>Lokasi operasi sudah diberi tanda</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Ya', ans.si2 === 'Ya') + whoOpt('Tidak berlaku', ans.si2 === 'N/A') + '</div>'
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(ans.si3 === 'Ya') + '<span>Mesin anestesi dan pemeriksaan obat telah lengkap</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Ya', ans.si3 === 'Ya') + whoOpt('Tidak', ans.si3 === 'Tidak') + '</div>'
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(ans.si4 === 'Ya') + '<span><em>Pulse oximeter</em> terpasang pada pasien dan berfungsi</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Ya', ans.si4 === 'Ya') + whoOpt('Tidak', ans.si4 === 'Tidak') + '</div>'
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q"><span>Riwayat alergi yang diketahui:</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Tidak', ans.si5 === 'Tidak') + whoOpt('Ya', ans.si5 === 'Ya (Ada Alergi)') + '</div>'
+      + (nt.si5 ? '<div class="ssc-who-note">Ket: ' + esc(nt.si5) + '</div>' : '')
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q"><span>Kesulitan jalan napas atau risiko aspirasi:</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Tidak', ans.si6 === 'Tidak') + whoOpt('Ya, alat & bantuan tersedia', ans.si6 === 'Ya (Alat Siap)') + '</div>'
+      + (nt.si6 ? '<div class="ssc-who-note">Ket: ' + esc(nt.si6) + '</div>' : '')
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q"><span>Risiko kehilangan darah &gt; 500 mL (7 mL/kg pada anak):</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Tidak', ans.si7 === 'Tidak') + whoOpt('Ya, 2 akses IV/sentral & cairan siap', ans.si7 === 'Ya (IV/Darah Siap)') + '</div>'
+      + (nt.si7 ? '<div class="ssc-who-note">Ket: ' + esc(nt.si7) + '</div>' : '')
       + '</div>';
 
-    // Render directly inside the native in-app #printPreviewModal (prevents blank about:blank popup on Android PWA!)
+    const timeOutHtml = ''
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(ans.to1 === 'Ya') + '<span>Konfirmasi seluruh anggota tim telah memperkenalkan nama dan perannya</span></div>'
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(ans.to2 === 'Ya') + '<span>Konfirmasi nama pasien, prosedur, dan lokasi insisi</span></div>'
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q"><span>Antibiotik profilaksis diberikan dalam 60 menit terakhir?</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Ya', ans.to3 === 'Ya') + whoOpt('Tidak berlaku', ans.to3 === 'N/A') + '</div>'
+      + (nt.to3 ? '<div class="ssc-who-note">Obat/Jam: ' + esc(nt.to3) + '</div>' : '')
+      + '</div>'
+      + '<div class="ssc-who-subhdr">Antisipasi Kejadian Kritis</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(!!ans.to4) + '<span><strong>Dokter Bedah:</strong> Langkah kritis/tidak rutin, estimasi lama operasi, &amp; antisipasi kehilangan darah</span></div>'
+      + (nt.to4 ? '<div class="ssc-who-note">Ket: ' + esc(nt.to4) + '</div>' : '')
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(!!ans.to5) + '<span><strong>Tim Anestesi:</strong> Risiko/perhatian khusus pasien &amp; status fisik ASA</span></div>'
+      + (nt.to5 ? '<div class="ssc-who-note">Ket: ' + esc(nt.to5) + '</div>' : '')
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(ans.to6 === 'Steril & Siap') + '<span><strong>Tim Keperawatan:</strong> Sterilitas (hasil indikator) &amp; masalah/kesiapan peralatan</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Steril & Siap', ans.to6 === 'Steril & Siap') + whoOpt('Ada kendala', ans.to6 === 'Ada Kendala') + '</div>'
+      + (nt.to6 ? '<div class="ssc-who-note">Ket: ' + esc(nt.to6) + '</div>' : '')
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q"><span>Pemeriksaan penunjang / pencitraan penting ditampilkan?</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Ya', ans.to7 === 'Ya') + whoOpt('Tidak berlaku', ans.to7 === 'N/A') + '</div>'
+      + (nt.to7 ? '<div class="ssc-who-note">Ket: ' + esc(nt.to7) + '</div>' : '')
+      + '</div>';
+
+    const countSummary = (form.cntKasa || form.cntJarum || form.cntInstrumen)
+      ? '<div class="ssc-who-note">Kasa: ' + esc(form.cntKasa || '-') + ' | Jarum: ' + esc(form.cntJarum || '-') + ' | Instrumen: ' + esc(form.cntInstrumen || '-') + '</div>'
+      : '';
+
+    const signOutHtml = ''
+      + '<div class="ssc-who-subhdr">Perawat Mengonfirmasi Secara Verbal</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(ans.so1 === 'Ya') + '<span>Nama prosedur yang dilakukan telah dicatat</span></div>'
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(ans.so2 === 'Lengkap') + '<span>Kelengkapan hitungan instrumen, kasa, dan jarum</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Lengkap', ans.so2 === 'Lengkap') + whoOpt('Tidak lengkap', ans.so2 === 'Tidak Lengkap') + '</div>'
+      + countSummary
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(!!ans.so3) + '<span>Pelabelan spesimen (dibacakan dengan jelas termasuk nama pasien)</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Ya', ans.so3 === 'Ya') + whoOpt('Tidak ada spesimen', ans.so3 === 'Tidak Ada') + '</div>'
+      + (nt.so3 ? '<div class="ssc-who-note">Spesimen: ' + esc(nt.so3) + '</div>' : '')
+      + '</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(false) + '<span>Apakah terdapat masalah peralatan yang perlu ditangani?</span></div>'
+      + '</div>'
+      + '<div class="ssc-who-subhdr">Dokter Bedah, Tim Anestesi &amp; Perawat</div>'
+      + '<div class="ssc-who-item">'
+      + '  <div class="ssc-who-q">' + whoBox(!!ans.so4) + '<span>Perhatian utama untuk pemulihan dan manajemen pascaoperasi pasien</span></div>'
+      + '  <div class="ssc-who-opts">' + whoOpt('Disampaikan', ans.so4 === 'Disampaikan') + whoOpt('Tidak ada', ans.so4 === 'Tidak Ada') + '</div>'
+      + (nt.so4 ? '<div class="ssc-who-note">Catatan: ' + esc(nt.so4) + '</div>' : '')
+      + '</div>';
+
+    const bodyHtml = '<div class="ssc-a4-doc">'
+      // 1. Kop RSUD Sungai Lilin
+      + '<div class="ssc-a4-kop">'
+      +   (logos.mubaSrc ? '<img src="' + logos.mubaSrc + '" alt="Logo Muba">' : '<div></div>')
+      +   '<div>'
+      +     '<div class="ssc-a4-kop-l1">PEMERINTAH KABUPATEN MUSI BANYUASIN</div>'
+      +     '<div class="ssc-a4-kop-l2">RSUD SUNGAI LILIN &bull; INSTALASI BEDAH SENTRAL</div>'
+      +     '<div class="ssc-a4-kop-l3">Jl. Palembang - Jambi KM 117, Kec. Sungai Lilin, Kab. Musi Banyuasin, Sumatera Selatan 30755</div>'
+      +   '</div>'
+      +   (logos.rsudSrc ? '<img src="' + logos.rsudSrc + '" alt="Logo RSUD">' : '<div></div>')
+      + '</div>'
+      // 2. Judul
+      + '<div class="ssc-a4-title-wrap">'
+      +   '<h2>Surgical Safety Checklist (SSC)</h2>'
+      +   '<div class="ssc-a4-sub">RSUD Sungai Lilin</div>'
+      + '</div>'
+      // 3. Identitas Pasien & Tim (Rapi, Sejajar 4 Kolom, Efektif & Efisien)
+      + '<table class="ssc-a4-tbl ssc-a4-meta">'
+      +   '<colgroup><col style="width:28%;"><col style="width:14%;"><col style="width:14%;"><col style="width:44%;"></colgroup>'
+      +   '<tr class="ssc-meta-row-id">'
+      +     '<td><span class="ssc-meta-lbl">Nama Pasien</span><span class="ssc-meta-val">' + esc(form.nama || '-') + '</span></td>'
+      +     '<td><span class="ssc-meta-lbl">No. RM</span><span class="ssc-meta-val">' + esc(form.rm || '-') + '</span></td>'
+      +     '<td><span class="ssc-meta-lbl">Tanggal</span><span class="ssc-meta-val">' + esc(form.tanggal || '-') + '</span></td>'
+      +     '<td><span class="ssc-meta-lbl">Prosedur / Tindakan</span><span class="ssc-meta-val">' + esc(form.tindakan || '-') + '</span></td>'
+      +   '</tr>'
+      +   '<tr>'
+      +     '<td><span class="ssc-meta-lbl">Dokter Operator</span><span class="ssc-meta-val">' + esc(form.operator || '-') + '</span></td>'
+      +     '<td colspan="2"><span class="ssc-meta-lbl">Dokter Anestesi</span><span class="ssc-meta-val">' + esc(form.anestesi || '-') + '</span></td>'
+      +     '<td><span class="ssc-meta-lbl">Penata Anestesi</span><span class="ssc-meta-val">' + esc(form.penata || '-') + '</span></td>'
+      +   '</tr>'
+      +   '<tr>'
+      +     '<td><span class="ssc-meta-lbl">Asisten</span><span class="ssc-meta-val">' + esc(form.asisten || '-') + '</span></td>'
+      +     '<td colspan="2"><span class="ssc-meta-lbl">Instrumen</span><span class="ssc-meta-val">' + esc(form.instrumen || '-') + '</span></td>'
+      +     '<td><span class="ssc-meta-lbl">Perawat Sirkuler</span><span class="ssc-meta-val">' + esc(form.perawat || '-') + '</span></td>'
+      +   '</tr>'
+      + '</table>'
+      // 4. Sign In, Time Out, Sign Out dalam 1 Kertas (3 Kolom Resmi WHO 2009)
+      + '<div class="ssc-who-grid">'
+      +   '<div class="ssc-who-col">'
+      +     '<div class="ssc-who-hdr si"><div><strong>SIGN IN</strong><span>Sebelum induksi anestesi</span></div><div class="ssc-who-time">Jam: ' + esc(form.jamSignIn || '__:__') + '</div></div>'
+      +     '<div class="ssc-who-body">' + signInHtml + '</div>'
+      +   '</div>'
+      +   '<div class="ssc-who-col">'
+      +     '<div class="ssc-who-hdr to"><div><strong>TIME OUT</strong><span>Sebelum insisi kulit</span></div><div class="ssc-who-time">Jam: ' + esc(form.jamTimeOut || '__:__') + '</div></div>'
+      +     '<div class="ssc-who-body">' + timeOutHtml + '</div>'
+      +   '</div>'
+      +   '<div class="ssc-who-col">'
+      +     '<div class="ssc-who-hdr so"><div><strong>SIGN OUT</strong><span>Sebelum pasien keluar OK</span></div><div class="ssc-who-time">Jam: ' + esc(form.jamSignOut || '__:__') + '</div></div>'
+      +     '<div class="ssc-who-body">' + signOutHtml + '</div>'
+      +   '</div>'
+      + '</div>'
+      // Tanda Tangan Tim
+      + '<table class="ssc-a4-sig"><tr>'
+      +   '<td>Dokter Operator<br><br><br>( ' + esc(form.operator || '____________________') + ' )</td>'
+      +   '<td>Dokter Anestesi<br><br><br>( ' + esc(form.anestesi || '____________________') + ' )</td>'
+      +   '<td>Perawat Sirkuler<br><br><br>( ' + esc(form.perawat || '____________________') + ' )</td>'
+      + '</tr></table>'
+      + '<div class="ssc-a4-foot">Berdasarkan WHO Surgical Safety Checklist (edisi 1), &copy; World Health Organization 2009. Seluruh fase terintegrasi dalam 1 lembar A4 Landscape.</div>'
+      + '</div>';
+
+    // Render directly inside native in-app #printPreviewModal
     const modal = document.getElementById('printPreviewModal');
     const vp = document.getElementById('printViewport');
     const titleEl = document.getElementById('printModalTitle');
     if (modal && vp) {
-      if (titleEl) titleEl.textContent = 'Pratinjau Formulir SSC WHO (A4 Portrait)';
+      document.body.classList.add('pab-print-ssc-landscape');
+      if (titleEl) titleEl.textContent = 'Pratinjau SSC WHO — 1 Lembar (A4 Landscape)';
       window.__pabPrintDocTitle = 'SSC_WHO_' + (form.nama || 'Pasien').replace(/[^a-zA-Z0-9_-]+/g, '_');
       vp.innerHTML = '<div class="print-paper-a4 ssc-print-paper" id="activePrintPaper">' + bodyHtml + '</div>';
       modal.classList.add('open');
@@ -25419,6 +25983,12 @@ window.JadwalMod = (function () {
         selectPatientFromInput(parseInt(pickCard.getAttribute('data-ssc-pick'), 10));
         return;
       }
+      const tglTeam = e.target.closest('[data-ssc-toggle-team]');
+      if (tglTeam) {
+        window.__sscTeamExpanded = !window.__sscTeamExpanded;
+        render();
+        return;
+      }
       const stepBtn = e.target.closest('[data-ssc-step]');
       if (stepBtn) {
         const targetStep = parseInt(stepBtn.getAttribute('data-ssc-step'), 10);
@@ -25432,19 +26002,87 @@ window.JadwalMod = (function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
+      function updateCockpitInPlace() {
+        const allC = countDone();
+        const siC = countDone('signin');
+        const toC = countDone('timeout');
+        const soC = countDone('signout');
+        const pct = Math.round((allC.done / allC.total) * 100);
+        const circ = +(2 * Math.PI * 25).toFixed(2);
+        const dashOff = +(circ * (1 - pct / 100)).toFixed(2);
+
+        const cockpit = root.querySelector('.ssc-cockpit-v27');
+        if (!cockpit) return;
+        cockpit.classList.toggle('st-full', pct === 100);
+        cockpit.classList.toggle('st-mid', pct >= 50 && pct < 100);
+
+        const ringWrap = cockpit.querySelector('.ssc-v27-ring');
+        if (ringWrap) ringWrap.classList.toggle('is-complete', pct === 100);
+        const rfg = cockpit.querySelector('.ssc-v27-rfg');
+        if (rfg) rfg.setAttribute('stroke-dashoffset', dashOff);
+        const rpct = cockpit.querySelector('.ssc-v27-rpct strong');
+        if (rpct) rpct.textContent = pct + '%';
+        const pill = cockpit.querySelector('.ssc-v27-pill');
+        if (pill) pill.textContent = allC.done + ' / ' + allC.total + ' Item';
+        const sub = cockpit.querySelector('.ssc-v27-sub');
+        if (sub && pct === 100) sub.textContent = '✓ Siap Operasi Aman (100%)';
+
+        const pairs = [['.seg-si', siC, 2], ['.seg-to', toC, 3], ['.seg-so', soC, 4]];
+        pairs.forEach(([cls, cnt, stp]) => {
+          const fill = cockpit.querySelector(cls + ' .ssc-v27-seg-fill');
+          if (fill) fill.style.width = Math.round((cnt.done / cnt.total) * 100) + '%';
+          const node = cockpit.querySelector('.ssc-v27-node[data-ssc-step="' + stp + '"]');
+          if (node) {
+            const doneAll = cnt.done === cnt.total;
+            node.classList.toggle('done', doneAll);
+            const dot = node.querySelector('.ssc-v27-dot');
+            if (dot) dot.textContent = doneAll ? '✓' : String(stp);
+            const ncnt = node.querySelector('.ssc-v27-ncnt');
+            if (ncnt) ncnt.textContent = cnt.done + '/' + cnt.total;
+          }
+        });
+      }
+
       const ansBtn = e.target.closest('[data-ssc-ans]');
       if (ansBtn) {
         const id = ansBtn.getAttribute('data-ssc-ans');
         const val = ansBtn.getAttribute('data-ssc-val');
-        form.answers[id] = (form.answers[id] === val) ? '' : val;
-        if (!form.answers[id]) delete form.answers[id];
-        render();
+        const nextVal = (form.answers[id] === val) ? '' : val;
+        if (nextVal) form.answers[id] = nextVal;
+        else delete form.answers[id];
+
+        // Find item definition to apply exact semantic class WITHOUT rebuilding DOM
+        let itemDef = null;
+        for (let pi = 0; pi < WHO_PHASES.length; pi++) {
+          const found = WHO_PHASES[pi].items.find(x => x.id === id);
+          if (found) { itemDef = found; break; }
+        }
+        const row = ansBtn.closest('.ssc-item');
+        if (row && itemDef) {
+          row.classList.remove('checked-ok', 'checked-warn');
+          if (nextVal) {
+            row.classList.add((itemDef.warnVal && nextVal === itemDef.warnVal) ? 'checked-warn' : 'checked-ok');
+          }
+          row.querySelectorAll('[data-ssc-ans="' + id + '"]').forEach(b => {
+            const bVal = b.getAttribute('data-ssc-val');
+            b.classList.remove('active-ya', 'active-warn', 'active-na');
+            if (nextVal === bVal) {
+              if (itemDef.warnVal && bVal === itemDef.warnVal) b.classList.add('active-warn');
+              else if (bVal === 'N/A' || bVal === 'Tidak Ada') b.classList.add('active-na');
+              else b.classList.add('active-ya');
+            }
+          });
+        }
+        updateCockpitInPlace();
         return;
       }
       const nowBtn = e.target.closest('[data-ssc-now]');
       if (nowBtn) {
-        form[nowBtn.getAttribute('data-ssc-now')] = nowHM();
-        render();
+        const field = nowBtn.getAttribute('data-ssc-now');
+        const hm = nowHM();
+        form[field] = hm;
+        const inp = root.querySelector('[data-ssc-time="' + field + '"]');
+        if (inp) inp.value = hm;
         return;
       }
       const allBtn = e.target.closest('[data-ssc-allok]');
@@ -25452,10 +26090,30 @@ window.JadwalMod = (function () {
         const pk = allBtn.getAttribute('data-ssc-allok');
         const ph = WHO_PHASES.find(x => x.key === pk);
         if (ph) {
-          ph.items.forEach(it => { form.answers[it.id] = it.safe; });
+          ph.items.forEach(it => {
+            form.answers[it.id] = it.safe;
+            const firstBtn = root.querySelector('[data-ssc-ans="' + it.id + '"]');
+            const row = firstBtn ? firstBtn.closest('.ssc-item') : null;
+            if (row) {
+              row.classList.remove('checked-warn');
+              row.classList.add('checked-ok');
+              row.querySelectorAll('[data-ssc-ans="' + it.id + '"]').forEach(b => {
+                const bVal = b.getAttribute('data-ssc-val');
+                b.classList.remove('active-ya', 'active-warn', 'active-na');
+                if (bVal === it.safe) {
+                  if (bVal === 'N/A' || bVal === 'Tidak Ada') b.classList.add('active-na');
+                  else b.classList.add('active-ya');
+                }
+              });
+            }
+          });
           const tf = pk === 'signin' ? 'jamSignIn' : (pk === 'timeout' ? 'jamTimeOut' : 'jamSignOut');
-          if (!form[tf]) form[tf] = nowHM();
-          render();
+          if (!form[tf]) {
+            form[tf] = nowHM();
+            const inp = root.querySelector('[data-ssc-time="' + tf + '"]');
+            if (inp) inp.value = form[tf];
+          }
+          updateCockpitInPlace();
         }
         return;
       }
